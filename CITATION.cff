@@ -1,13 +1,14 @@
 cff-version: 1.2.0
-title: "InSites: AI-assisted heritage significance assessment under epistemic notation and expert governance"
+title: "InSites: an AI environment for cultural significance assessment with epistemic notation and expert review"
 abstract: >-
-  InSites is a research instrument for the study of cultural significance
-  assessment. It carries out context-based significance assessment of
-  heritage places as a prose specification executed by a language model
-  stage by stage, with expert review between stages. Every claim carries a mark reporting its distance
-  from the source evidence. This repository holds the current
-  specification, the architecture documentation, and the research record
-  behind the Heritage 4.0 paper.
+  InSites is an AI environment for cultural significance assessment, which
+  the InSites Knowledge Lab uses as a research instrument. Its core is a
+  natural-language specification that a general-purpose language model
+  executes as a human-gated workflow of seven stages of context-based
+  significance assessment (CBSA), with expert review after each stage.
+  Every claim carries its source and a mark reporting its distance from the
+  evidence. This repository holds the current specification, its
+  documentation, and the research records of the lab's studies.
 type: software
 message: >-
   If you use this system or the research record, please cite it. For the
@@ -28,6 +29,8 @@ repository-code: "https://github.com/InSites-Lab/insites"
 keywords:
   - cultural heritage
   - significance assessment
+  - context-based significance assessment
+  - AI environment
   - AI governance
   - epistemic notation
   - human-in-the-loop
