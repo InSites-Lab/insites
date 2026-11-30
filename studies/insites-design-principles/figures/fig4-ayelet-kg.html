@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ayelet Water Tower Graph (tuning)</title>
+<title>Ayelet Hashachar Water Tower Graph</title>
 <style>
   :root { --bg:#ffffff; --fg:#1d2330; --warn:#b45309; --muted:#64748b; }
   html, body { height:100%; margin:0; }
@@ -9,7 +9,7 @@
   #fallback { padding:16px; }
   #fallback p { color:var(--warn); font-weight:700; }
   #fallback i { color:var(--muted); }
-  /* Overrides of the runtime chrome for the screenshot (29.11, Yuval) */
+  /* Overrides of the runtime chrome for the figure */
   #app .kg-legend { display:none; }
   #app .kg-title { font-weight:600; }
   #app .kg-toolbar { flex-wrap:wrap; row-gap:6px; }
@@ -37,37 +37,15 @@
 </div>
 
 <script>
-// Local screenshot shell for the knowledge graph of the 18.11.2026 demonstration session.
-// DATA is copied from ../../html/kg.html (the published page); that file is not touched.
-// Changed here on 26.11 (Yuval): Ehrlich supervised the Ahva group's building, so ehrlich -> ahva "supervised"
-// replaces ehrlich -> tower "supervised"; he reaches the tower through ahva -> tower "built".
-// Added on 26.11 (Yuval): a theme node for the 1920s–30s water towers (Ayelet, Yesod HaMa'ala and Kfar Hittim,
-// the Stage 4 comparators), and Kfar Giladi, where Ahva worked before Ayelet Hashachar [Art:329].
-// The theme carries the similarity: yesod -> tower "similar_to" is removed; both reach it through "example_of".
-// Yesod HaMa'ala was also a post in the signal relay (Yuval, 26.11). The author's knowledge [User]; the session's
-// sources do not name Yesod in the network.
-// Changed on 29.11 (Yuval), for the paper's figure. The rule: another place attaches to a theme or a place, never
-// to a value of the assessed tower. So yesod -> v_security "carries" is removed and yesod -> haganah_net "post_in"
-// replaces it; the two towers now meet in the network. The signal network frames the tower's security value:
-// haganah_net -> v_security, "frames". The water-towers theme frames no value: the decorated tank is particular
-// to Ayelet Hashachar, not a trait of the theme, so towers_theme -> v_tech was removed the same day (Yuval).
-// Added on 29.11: Kibbutz Ayelet Hashachar as a Place (the horseshoe is part of it, the tower its founding
-// infrastructure per the revised Stage 5 statement, Yesod's tower built by its members [Doc:25]); and one node for
-// the later water system (the Stage 2 attribute row; "Protect as one system" in Stage 6).
-// Renamed on 29.11: "Haganah Upper Galilee signal network" -> "Galilee signal network"; the value "Signal relay"
-// -> "Security: signal relay" (its value_label is unchanged); "Kfar Hittim water tower (1924–26)" -> "Kfar Hittim tower".
-// Shortened names on 29.11 (Yuval), to lighten the figure; a detail dropped from a name moved into that node's
-// meaning, except "(Nahal Hazor)" on the spring, whose meaning is the text rewritten in the session and is left as it
-// was. Removed on 29.11 (Yuval): the value node "Dated record of every layer" (the Documentary value of Stage 2) and
-// its edge from the ICA drawing, so this figure shows five of the six approved values.
-// Restored on 29.11 (Yuval): ica -> ica_drawing "drew", the edge of the graph as first written in the session
-// (turn 29), which the assistant dropped in turn 31 to stay within 25 edges.
-// The water-system node is named "Water system" (Yuval, 29.11: it must read as a system, not as a list of parts;
-// the parts are in its meaning), and spring -> water_system "feeds" ties it to the spring: the spring's water
-// was channelled to the "300" pool in 1931–33 [Doc:8, 20].
-// The node positions (ux/uy) are the layout Yuval arranged and froze on 29.11.
-// The tuning panel (the gear, bottom right) is a private aid for arranging a screenshot, not part of
-// the InSites artifact contract. Adapted from the lab's earlier screenshot shell (28.10 and 2.11).
+// Knowledge graph of the Ayelet Hashachar water tower: Figure 4 of Alef and Shafriri, "InSites: Design Principles
+// for Integrating AI into Cultural Significance Assessment" (CAA 2026).
+// It continues the graph of the demonstration session of 18 November 2026 (20 nodes, 25 edges; kept unchanged in
+// studies/cases/ayelet-water-tower/session-2026-11-18/html/kg.html). The authors extended it on 29 November 2026
+// to 24 nodes and 36 edges: Kibbutz Ayelet Hashachar as the place that holds the horseshoe and the tower, the later
+// water system fed by the spring, the 1920s-30s water towers of Stage 4 as a shared theme (with Yesod HaMa'ala and
+// Kfar Hittim), Kfar Giladi, and the signal network that both towers belonged to. Another place attaches to a theme
+// or a place, never to a value of the assessed tower. [User] marks the authors' knowledge outside the session's sources.
+// Node positions (ux/uy) are fixed to reproduce the figure; the edges of the water thread are emphasised (emph: true).
 var RUNTIME_URL = 'https://cdn.jsdelivr.net/npm/atar-runtime@0.3.8/dist/atar-runtime.umd.js';
 
 var DATA = {
@@ -159,7 +137,6 @@ var DATA = {
   }
 
   // Preset positions (ux/uy relative to the drawing centre) become pinned fx/fy. No-op when a node has none.
-  // To keep a layout: "copy layout" in the panel, then add each ux/uy to its node in DATA above.
   function netSize() {
     var r = container.getBoundingClientRect();
     var wide = r.width >= 820 && r.height >= 560;
@@ -174,93 +151,6 @@ var DATA = {
 
   function loadScript(src, cb, err) {
     var s = document.createElement('script'); s.src = src; s.onload = cb; s.onerror = err; document.head.appendChild(s);
-  }
-
-  // ---- private tuning panel (for arranging a screenshot) ----
-  function tuningPanel() {
-    var css = document.createElement('style');
-    css.id = 'tune-css';
-    css.textContent = '';   // empty until a slider moves: the runtime's own sizes (labels 6.5px, names 7.5px)
-    document.head.appendChild(css);
-    var p = document.createElement('div');
-    p.id = 'tune';
-    p.innerHTML =
-      '<button id="tune-toggle" title="tuning">&#9881;</button>' +
-      '<div id="tune-body" hidden>' +
-      '<label>link distance <span data-v="dist">' + LINK_DIST + '</span><input id="t-dist" type="range" min="60" max="420" value="' + LINK_DIST + '"></label>' +
-      '<label>repulsion <span data-v="charge">350</span><input id="t-charge" type="range" min="50" max="1500" value="350"></label>' +
-      '<label>pull to centre <span data-v="grav">6</span><input id="t-grav" type="range" min="0" max="30" value="6"></label>' +
-      '<label>edge label px <span data-v="elab">6.5</span><input id="t-elab" type="range" min="5" max="22" step="0.5" value="6.5"></label>' +
-      '<label>node label px <span data-v="nlab">7.5</span><input id="t-nlab" type="range" min="5" max="24" step="0.5" value="7.5"></label>' +
-      '<label>node radius px <span data-v="nrad">auto</span><input id="t-nrad" type="range" min="3" max="20" step="0.5" value="6"></label>' +
-      '<label class="row"><input id="t-lock" type="checkbox" checked> lock nodes after drag</label>' +
-      '<div class="row"><button id="t-freeze">freeze all</button><button id="t-release">release all</button><button id="t-shake">shake</button></div>' +
-      '<div class="row"><button id="t-fit">fit to frame</button><button id="t-copy">copy layout</button><span id="t-msg"></span></div>' +
-      '<textarea id="t-out" rows="3" hidden></textarea>' +
-      '</div>';
-    document.body.appendChild(p);
-    var st = document.createElement('style');
-    st.textContent = '#tune{position:fixed;right:12px;bottom:12px;z-index:1000;font:12px system-ui,sans-serif;color:#1d2320}' +
-      '#tune-toggle{width:30px;height:30px;border-radius:15px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-size:16px;float:right}' +
-      '#tune-body{clear:both;margin-top:6px;width:230px;background:rgba(255,255,255,.97);border:1px solid #cbd5e1;border-radius:8px;padding:10px;box-shadow:0 2px 8px rgba(15,23,42,.12);display:grid;gap:6px}#tune-body[hidden]{display:none}' +
-      '#tune label{display:grid;gap:2px}#tune label.row{display:flex;gap:6px;align-items:center}#tune .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}' +
-      '#tune input[type=range]{width:100%}#tune button{font:12px system-ui,sans-serif;padding:3px 8px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;cursor:pointer}' +
-      '#tune textarea{width:100%;font:11px monospace}#t-msg{color:#64748b}';
-    document.head.appendChild(st);
-
-    function $(id) { return document.getElementById(id); }
-    function setV(k, v) { p.querySelector('[data-v="' + k + '"]').textContent = v; }
-    function pinned() { var n = SIM ? SIM.nodes() : [], k = n.filter(function (d) { return d.fx != null; }).length; return { k: k, n: n.length }; }
-    function status() { var p0 = pinned(); $('t-msg').textContent = 'pinned ' + p0.k + '/' + p0.n + (p0.k === p0.n && p0.n ? ' (release to let sliders move nodes)' : ''); }
-    function kick() { if (SIM) { SIM.alpha(0.6).restart(); status(); } }
-
-    $('tune-toggle').onclick = function () { $('tune-body').hidden = !$('tune-body').hidden; };
-    $('t-dist').oninput = function () { LINK_DIST = +this.value; setV('dist', this.value); if (SIM && SIM.force('link')) { SIM.force('link').distance(LINK_DIST); kick(); } };
-    $('t-charge').oninput = function () { setV('charge', this.value); if (SIM && SIM.force('charge')) { SIM.force('charge').strength(-this.value); kick(); } };
-    $('t-grav').oninput = function () { setV('grav', this.value); var v = this.value / 100; if (SIM) { if (SIM.force('x')) SIM.force('x').strength(v); if (SIM.force('y')) SIM.force('y').strength(v); kick(); } };
-    $('t-elab').oninput = function () { setV('elab', this.value); refreshCss(); };
-    $('t-nlab').oninput = function () { setV('nlab', this.value); refreshCss(); };
-    // Node radius: one size for every node, through the CSS r property (it overrides the runtime's r attribute,
-    // so the hover growth stops while it is set).
-    $('t-nrad').oninput = function () { NODE_R = +this.value; setV('nrad', this.value); refreshCss(); };
-    function refreshCss() {
-      // #kg .atar-kg: more specific than the runtime's own rules (.atar-kg:not(.kg-compact) …), which otherwise win
-      css.textContent = '#kg .atar-kg svg .kg-edge-label{font-size:' + $('t-elab').value + 'px}#kg .atar-kg .kg-node text{font-size:' + $('t-nlab').value + 'px}' +
-        (NODE_R ? '#kg g.kg-node circle{r:' + NODE_R + 'px}' : '');
-      container.querySelectorAll('g.kg-node text').forEach(function (t) { t.removeAttribute('data-full'); });   // re-space the names
-      fullNames();
-    }
-    $('t-lock').onchange = function () { lockOnDrag = this.checked; };
-    $('t-freeze').onclick = function () { if (SIM) { SIM.nodes().forEach(function (n) { n.fx = n.x; n.fy = n.y; }); SIM.stop(); status(); } };
-    $('t-release').onclick = function () { if (SIM) { SIM.nodes().forEach(function (n) { n.fx = null; n.fy = null; }); kick(); } };
-    $('tune-toggle').addEventListener('click', status);
-    $('t-shake').onclick = function () { if (SIM) SIM.alpha(1).restart(); };
-    $('t-fit').onclick = fit;
-    $('t-copy').onclick = function () {
-      if (!SIM) return;
-      var net = container.querySelector('.kg-network');
-      var r = net ? net.getBoundingClientRect() : { width: netSize().w, height: netSize().h };
-      var cx = r.width / 2, cy = r.height / 2, sx = r.width * 0.30, sy = r.height * 0.36;
-      var out = SIM.nodes().map(function (n) {
-        return { id: n.id, ux: +((n.x - cx) / sx).toFixed(2), uy: +((n.y - cy) / sy).toFixed(2) };
-      });
-      var txt = JSON.stringify(out);
-      $('t-out').value = txt; $('t-out').hidden = false;
-      var done = function () { $('t-msg').textContent = 'copied'; };
-      var fail = function () { $('t-out').select(); $('t-msg').textContent = 'select and copy'; };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fail); else fail();
-    };
-    // Lock after drag: the runtime releases a dragged node on pointer-up; re-pin that node a moment later.
-    var dragged = null;
-    document.addEventListener('pointerdown', function (ev) {
-      var g = ev.target && ev.target.closest ? ev.target.closest('.kg-node') : null;
-      dragged = g && g.__data__ ? g.__data__ : null;
-    }, true);
-    document.addEventListener('pointerup', function () {
-      if (!lockOnDrag || !dragged) return;
-      var d = dragged; dragged = null;
-      setTimeout(function () { d.fx = d.x; d.fy = d.y; status(); fullNames(); }, 30);   // a moved node may swap its name's side
-    }, true);
   }
 
   // ---- node names in full, on up to two lines (the runtime cuts them at 20 characters) ----
@@ -312,17 +202,8 @@ var DATA = {
     });
   }
 
-  // Fit the drawing to the graph area, so a screenshot can be cut tight around the nodes.
-  function fit() {
-    var svg = container.querySelector('.atar-kg svg'), layer = svg && svg.querySelector('.kg-zoom-layer');
-    if (!ZOOM || !layer) return;
-    var b = layer.getBBox(), w = svg.clientWidth, h = svg.clientHeight, pad = 28;   // the legend bar is hidden (29.11)
-    var k = Math.min((w - 2 * pad) / b.width, (h - 2 * pad) / b.height, 4);
-    window.d3.select(svg).call(ZOOM.transform, window.d3.zoomIdentity.translate(w / 2 - k * (b.x + b.width / 2), h / 2 - k * (b.y + b.height / 2)).scale(k));
-  }
-
   function mountRuntime() {
-    try { pinPositions(); window.AtarRuntime.mount(container, DATA, {}); fullNames(); tagEmph(); watch(); tuningPanel(); setTimeout(fullNames, 700); }
+    try { pinPositions(); window.AtarRuntime.mount(container, DATA, {}); fullNames(); tagEmph(); watch(); setTimeout(fullNames, 700); }
     catch (e) { showFallback('Graph runtime failed to start. Node list:'); }
   }
 
@@ -331,7 +212,7 @@ var DATA = {
     loadScript(RUNTIME_URL, mountRuntime, function () { showFallback('Graph runtime unavailable. Node list:'); });
   }
 
-  // Load the same d3 the runtime uses, then wrap forceSimulation and zoom so the panel can reach the runtime's own.
+  // Load the same d3 the runtime uses, then wrap forceSimulation and forceLink to keep the names and the link distance.
   loadScript(D3_URL, function () {
     if (window.d3 && window.d3.forceSimulation) {
       var orig = window.d3.forceSimulation;
