@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Specification excerpts</title>
+<style>
+  html, body { margin: 0; background: #fff; }
+  body { width: 900px; padding: 22px 26px 24px; box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; color: #1e293b; }
+  .label { font-size: 15px; font-weight: 700; color: #1f3a44; margin: 0 0 8px; }
+  .label + pre { margin-top: 0; }
+  pre { margin: 0 0 20px; padding: 14px 16px; background: #f6f7f9; border-left: 4px solid #8aa4ae; border-radius: 3px;
+        font-family: Consolas, "Courier New", monospace; font-size: 15px; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; color: #0f172a; }
+  pre:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<!-- Figure source for the proposed excerpt figure of Section 3.1 (proposal of 25.11.2026, pending the authors' decision).
+     Text inside the two blocks is verbatim, nothing omitted, the specification's markup shown as plain characters:
+     (a) system/modules/11-stage-1.md lines 46 to 49; (b) system/modules/02-core-rules.md line 13 (its two-space indent removed,
+     since the parent line is not quoted). Both identical at tag plugin-0.1.6 and at commit efb813e of branch dev
+     of the insites repository. The two labels are editorial. -->
+<p class="label">(a) From Stage 1, on contexts</p>
+<pre>**Context ≠ Value**:
+- Context = lens, framework, field of examination (Stage 1)
+- Value = cultural significance identified and classified in the assessment (Stage 2)
+- Contexts are descriptive frameworks. Describe the framework and test whether a context effect is supported. Do not evaluate significance — that is Stage 2's job. If you find yourself writing "this is significant because" or "this demonstrates," you are doing Stage 2 work prematurely.</pre>
+<p class="label">(b) From the core rules, on the context effect</p>
+<pre>- **Direction gate**: Assess `context → asset` and `asset → context` separately. Report only the direction or directions supported by the evidence. Two-way and one-way findings, and a "no supported effect identified" outcome, are all valid. Never manufacture a reverse direction to complete a pair.</pre>
+</body>
+</html>

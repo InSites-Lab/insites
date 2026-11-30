@@ -1,0 +1,12 @@
+﻿id,scope,claim,check,finding,evidence
+N1,tab,"All counts in the tab (approaches, condition x approach, threat types, principle totals)",A,holds,"25 counts, 0 differences; 148 blind quotes verbatim"
+C1,tab,"Cluster ""abandoned and decaying"": stabilisation, documentation before intervention, new use","B,C",reading proposes more than cards recommend,"11 cards / 9 sites; new use 11, documentation 4 (02,03,04,06), immediate stabilisation 2 (10,13)"
+C2,tab,"Cluster ""unreadable memory"": testimonies, signage separating known from hypothesis","B,C",reading proposes more than cards recommend,"7 cards; testimonies 0 (screen + blind full read), such signage 1 (19)"
+C3,tab,"Cluster ""in the midst of change"": fix the statutory status","B,C",reading proposes more than cards recommend,"5 cards; protection tagged 3 (09,10,22), in recommendation text 2 (10,22)"
+D1,tab,"Documentation recommended, by recorded condition","B,C",mostly where decay is visible,"stable 6/12; medium 1/8 (22); deteriorating 5/6 (02,03,04,06,28); dangerous 0/2, both propose stabilisation. Tab tag alone: 5, 1, 2, 0"
+M1,tab,Maintenance in the approach matrix,C,not representable,"maintenance or monitoring plans in 9 cards (01,04,07,10,12,14,15,18,25); no such approach token"
+S1,tab,"Statutory threat in three cards, protection recommended in seven","A,B,C",holds; status mostly unrecorded,"threats without change type: 05,10,22; seven confirmed by both coders; most cards do not state status"
+P1,paper 4.3,eleven cards on nine abandoned and decaying sites that call for reversible stabilisation and documentation before any intervention,"A,B,C",count holds; measures are the reading's proposal,see C1
+P2,paper 4.3,five in the midst of change that call for statutory protection,"B,C",3 of 5,see C3
+P3,paper 4.3,"documentation before loss proposed for eight cards, none of them for the two sites at risk (and Fig. 5 caption)","A,B,C",holds as a count; stabilisation entails recording,see D1; the medium band (1/8) is the sharper point
+P4,paper 4.3,statutory threat named in three cards while statutory protection is recommended in seven,"A,C",holds,see S1

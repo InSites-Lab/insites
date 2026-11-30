@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Water thread</title>
+<style>
+  body { margin: 0; background: #fff; font-family: "Segoe UI", system-ui, sans-serif; }
+  svg { display: block; }
+  .k { font-size: 14px; font-weight: 700; fill: #1f3a44; }
+  .s { font-size: 15px; fill: #1e293b; }
+  .b { font-weight: 700; fill: #0f172a; }
+  .n { font-size: 14px; font-weight: 700; text-anchor: middle; }
+  .lg { font-size: 13px; fill: #475569; }
+  /* the two marks exactly as they appear in the session: the emoji 〰️ and 💭 */
+  .e { font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; font-weight: 400; font-size: 19px; }
+</style>
+</head>
+<body>
+<!-- Drawn from Table 2 of the draft of 21.11.2026, with Stage 0 and Stage 4 added from the
+     session transcript (authors, 23.11.2026). One row per stage: the numbered stage on the
+     left, what the evidence on water became on the right. The per-stage questions of Table 2
+     were dropped (authors, 23.11.2026): the workflow figure (Figure 1) says what each stage
+     does, and Section 4.1 says that each stage puts its own question.
+     A sibling of Figure 1: the same seven stages in the same order, light cards, teal
+     numbered circles (filled for the CBSA stages, outlined for the framing Stages 0 and 6)
+     on one vertical line.
+     Tints as in fig4-claim-trace.html: amber = model output carrying a mark, green = after the
+     expert's intervention; a dashed card = the stage did not take the thread up.
+     The marks are the session's own emoji, 〰️ and 💭.
+     Body text is 15 px on a 900 px canvas, about 7.5 pt at a 16 cm page width. -->
+<svg id="fig" width="900" height="548" viewBox="0 0 900 548" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- cards -->
+  <rect x="12" y="10" width="876" height="56" rx="10" fill="#fff" stroke="#c3d0d7" stroke-width="1.5"/>
+  <rect x="12" y="80" width="876" height="78" rx="10" fill="#fff" stroke="#c3d0d7" stroke-width="1.5"/>
+  <rect x="12" y="172" width="876" height="56" rx="10" fill="#fff7ed" stroke="#e0a868" stroke-width="1.5"/>
+  <rect x="12" y="242" width="876" height="56" rx="10" fill="#fff7ed" stroke="#e0a868" stroke-width="1.5"/>
+  <rect x="12" y="312" width="876" height="56" rx="10" fill="#fff" stroke="#9fb0ba" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <rect x="12" y="382" width="876" height="56" rx="10" fill="#ecfdf5" stroke="#5aae93" stroke-width="1.5"/>
+  <rect x="12" y="452" width="876" height="56" rx="10" fill="#fff" stroke="#c3d0d7" stroke-width="1.5"/>
+
+  <!-- the thread -->
+  <line x1="38" y1="38" x2="38" y2="480" stroke="#6f9ba8" stroke-width="2"/>
+
+  <!-- Stage 0 -->
+  <circle cx="38" cy="38" r="13" fill="#fff" stroke="#2d6373" stroke-width="2"/>
+  <text class="n" x="38" y="43" fill="#2d6373">0</text>
+  <text class="k" x="64" y="43">Documentation review</text>
+  <text class="s" x="316" y="32">The tower's supply: “filled by pump from the spring in Wadi Waqqas”</text>
+  <text class="s" x="316" y="53">A documented context: “water scarcity and disputes over the spring”</text>
+
+  <!-- Stage 1 -->
+  <circle cx="38" cy="119" r="13" fill="#2d6373"/>
+  <text class="n" x="38" y="124" fill="#fff">1</text>
+  <text class="k" x="64" y="124">Contexts</text>
+  <text class="s" x="316" y="102">A context: “water as the settlement's limiting resource”</text>
+  <text class="s" x="316" y="123">Its planning implication: “interpret the tower together with the parts of</text>
+  <text class="s" x="316" y="144">that system still visible in 2012”</text>
+
+  <!-- Stage 2 -->
+  <circle cx="38" cy="200" r="13" fill="#2d6373"/>
+  <text class="n" x="38" y="205" fill="#fff">2</text>
+  <text class="k" x="64" y="205">Values and their meanings</text>
+  <text class="s" x="316" y="194">A value, ranked fifth of six: “The tower is fully understood only together</text>
+  <text class="s" x="316" y="215">with the spring, the channel and the pools” <tspan class="b" dx="8">inferred <tspan class="e">〰️</tspan><tspan dx="-5">, as first written</tspan></tspan></text>
+
+  <!-- Stage 3 -->
+  <circle cx="38" cy="270" r="13" fill="#2d6373"/>
+  <text class="n" x="38" y="275" fill="#fff">3</text>
+  <text class="k" x="64" y="275">Authenticity and integrity</text>
+  <text class="s" x="316" y="264">A line of its own in the Nara Grid, the water system:</text>
+  <text class="s" x="316" y="285">“The household-supply system could be read in 2012” <tspan class="b" dx="8">interpretive <tspan class="e">💭</tspan></tspan></text>
+
+  <!-- Stage 4 -->
+  <circle cx="38" cy="340" r="13" fill="#2d6373"/>
+  <text class="n" x="38" y="345" fill="#fff">4</text>
+  <text class="k" x="64" y="345">Comparison: what is distinctive</text>
+  <text class="s" x="316" y="334">The water system was not taken up: the tower was compared with other</text>
+  <text class="s" x="316" y="355">water towers on design, security role and documentation</text>
+
+  <!-- Stage 5 -->
+  <circle cx="38" cy="410" r="13" fill="#2d6373"/>
+  <text class="n" x="38" y="415" fill="#fff">5</text>
+  <text class="k" x="64" y="415">Significance</text>
+  <text class="s" x="316" y="404">After the expert's correction, the statement opens: “significant first as</text>
+  <text class="s" x="316" y="425">the founding infrastructure of the permanent settlement”</text>
+
+  <!-- Stage 6 -->
+  <circle cx="38" cy="480" r="13" fill="#fff" stroke="#2d6373" stroke-width="2"/>
+  <text class="n" x="38" y="485" fill="#2d6373">6</text>
+  <text class="k" x="64" y="485">Quality check</text>
+  <text class="s" x="316" y="474">“Protect as one system”: the tower with the spring and its pump house,</text>
+  <text class="s" x="316" y="495">the channel and the pools</text>
+
+  <!-- legend -->
+  <rect x="12" y="524" width="14" height="14" rx="3" fill="#fff7ed" stroke="#e0a868"/>
+  <text class="lg" x="33" y="536">model output carrying a mark</text>
+  <rect x="250" y="524" width="14" height="14" rx="3" fill="#ecfdf5" stroke="#5aae93"/>
+  <text class="lg" x="271" y="536">after the expert's intervention</text>
+  <rect x="500" y="524" width="14" height="14" rx="3" fill="#fff" stroke="#9fb0ba" stroke-dasharray="4 3"/>
+  <text class="lg" x="521" y="536">thread not taken up</text>
+</svg>
+</body>
+</html>

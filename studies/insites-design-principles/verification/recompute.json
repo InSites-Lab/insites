@@ -1,0 +1,1151 @@
+{
+ "counts": [
+  {
+   "what": "approach preserve-in-situ",
+   "published": 26,
+   "recomputed": 26
+  },
+  {
+   "what": "approach adaptive-reuse",
+   "published": 22,
+   "recomputed": 22
+  },
+  {
+   "what": "approach interpretation",
+   "published": 17,
+   "recomputed": 17
+  },
+  {
+   "what": "approach restoration",
+   "published": 14,
+   "recomputed": 14
+  },
+  {
+   "what": "approach community-engagement",
+   "published": 13,
+   "recomputed": 13
+  },
+  {
+   "what": "approach document-before-loss",
+   "published": 8,
+   "recomputed": 8
+  },
+  {
+   "what": "approach protection-regulation",
+   "published": 7,
+   "recomputed": 7
+  },
+  {
+   "what": "approach other",
+   "published": 6,
+   "recomputed": 6
+  },
+  {
+   "what": "approach further-research",
+   "published": 4,
+   "recomputed": 4
+  },
+  {
+   "what": "threat fabric",
+   "published": 43,
+   "recomputed": 43
+  },
+  {
+   "what": "threat setting",
+   "published": 16,
+   "recomputed": 16
+  },
+  {
+   "what": "threat use",
+   "published": 16,
+   "recomputed": 16
+  },
+  {
+   "what": "threat unclassified",
+   "published": 3,
+   "recomputed": 3
+  },
+  {
+   "what": "threat infrastructure",
+   "published": 3,
+   "recomputed": 3
+  },
+  {
+   "what": "threat interpretation",
+   "published": 2,
+   "recomputed": 2
+  },
+  {
+   "what": "principle 1 sums to n",
+   "published": 28,
+   "recomputed": 28
+  },
+  {
+   "what": "principle 2 sums to n",
+   "published": 28,
+   "recomputed": 28
+  },
+  {
+   "what": "principle 3 sums to n",
+   "published": 28,
+   "recomputed": 28
+  },
+  {
+   "what": "principle 4 sums to n",
+   "published": 28,
+   "recomputed": 28
+  },
+  {
+   "what": "principle 5 sums to n",
+   "published": 28,
+   "recomputed": 28
+  },
+  {
+   "what": "principle 6 sums to n",
+   "published": 28,
+   "recomputed": 28
+  },
+  {
+   "what": "principle 7 sums to n",
+   "published": 28,
+   "recomputed": 28
+  },
+  {
+   "what": "principle 8 sums to n",
+   "published": 28,
+   "recomputed": 28
+  },
+  {
+   "what": "principle 9 sums to n",
+   "published": 28,
+   "recomputed": 28
+  },
+  {
+   "what": "principle 10 sums to n",
+   "published": 28,
+   "recomputed": 28
+  }
+ ],
+ "clusters": [
+  {
+   "id": "m1",
+   "label": "נטושים ומתבלים: ייצוב, תיעוד ושימוש חוזר",
+   "n": 11,
+   "approach": [
+    "restoration",
+    "document-before-loss",
+    "adaptive-reuse"
+   ],
+   "tagSupport": {
+    "restoration": 7,
+    "document-before-loss": 3,
+    "adaptive-reuse": 11
+   },
+   "elementSupport": {
+    "stabilise": 6,
+    "document": 7,
+    "newUse": 8
+   },
+   "rows": [
+    {
+     "id": "card_02",
+     "name": "קולנוע הדר",
+     "condition": "מעורער",
+     "tags": [
+      "adaptive-reuse",
+      "document-before-loss",
+      "community-engagement"
+     ],
+     "el": {
+      "stabilise": false,
+      "document": true,
+      "newUse": true
+     }
+    },
+    {
+     "id": "card_23",
+     "name": "קולנוע הדר",
+     "condition": "יציבות בינונית",
+     "tags": [
+      "adaptive-reuse",
+      "restoration",
+      "preserve-in-situ",
+      "community-engagement"
+     ],
+     "el": {
+      "stabilise": false,
+      "document": false,
+      "newUse": false
+     }
+    },
+    {
+     "id": "card_03",
+     "name": "יהודה הלוי 30",
+     "condition": "מעורער",
+     "tags": [
+      "preserve-in-situ",
+      "restoration",
+      "adaptive-reuse",
+      "protection-regulation"
+     ],
+     "el": {
+      "stabilise": false,
+      "document": true,
+      "newUse": false
+     }
+    },
+    {
+     "id": "card_04",
+     "name": "סדנאות המשטרה",
+     "condition": "מעורער",
+     "tags": [
+      "preserve-in-situ",
+      "adaptive-reuse",
+      "document-before-loss",
+      "interpretation",
+      "further-research"
+     ],
+     "el": {
+      "stabilise": true,
+      "document": true,
+      "newUse": false
+     }
+    },
+    {
+     "id": "card_06",
+     "name": "בניין סדנאות המשטרה",
+     "condition": "מעורער",
+     "tags": [
+      "adaptive-reuse",
+      "preserve-in-situ",
+      "restoration",
+      "interpretation"
+     ],
+     "el": {
+      "stabilise": true,
+      "document": false,
+      "newUse": true
+     }
+    },
+    {
+     "id": "card_07",
+     "name": "בית ICI",
+     "condition": "מעורער",
+     "tags": [
+      "preserve-in-situ",
+      "adaptive-reuse",
+      "interpretation"
+     ],
+     "el": {
+      "stabilise": true,
+      "document": true,
+      "newUse": true
+     }
+    },
+    {
+     "id": "card_10",
+     "name": "בית משה חיון - הבית ביהודה הלוי 54 ",
+     "condition": "מסוכן",
+     "tags": [
+      "preserve-in-situ",
+      "restoration",
+      "adaptive-reuse",
+      "interpretation",
+      "protection-regulation",
+      "other"
+     ],
+     "el": {
+      "stabilise": true,
+      "document": true,
+      "newUse": true
+     }
+    },
+    {
+     "id": "card_11",
+     "name": "מבנה המחסנים מול בניין ה-ICI",
+     "condition": "יציבות בינונית",
+     "tags": [
+      "adaptive-reuse",
+      "restoration",
+      "interpretation",
+      "community-engagement"
+     ],
+     "el": {
+      "stabilise": false,
+      "document": false,
+      "newUse": true
+     }
+    },
+    {
+     "id": "card_13",
+     "name": "בית חמאווי",
+     "condition": "מסוכן",
+     "tags": [
+      "adaptive-reuse",
+      "restoration",
+      "preserve-in-situ",
+      "community-engagement"
+     ],
+     "el": {
+      "stabilise": true,
+      "document": false,
+      "newUse": true
+     }
+    },
+    {
+     "id": "card_20",
+     "name": "בית התעשייה",
+     "condition": "יציב",
+     "tags": [
+      "adaptive-reuse",
+      "preserve-in-situ",
+      "interpretation"
+     ],
+     "el": {
+      "stabilise": false,
+      "document": true,
+      "newUse": true
+     }
+    },
+    {
+     "id": "card_05",
+     "name": "קפה ישראל וצומת הרחובות קיבוץ גלויות וחטיבת גולני",
+     "condition": "יציב",
+     "tags": [
+      "preserve-in-situ",
+      "restoration",
+      "interpretation",
+      "document-before-loss",
+      "adaptive-reuse",
+      "community-engagement"
+     ],
+     "el": {
+      "stabilise": true,
+      "document": true,
+      "newUse": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "label": "פועלים ברצף: תחזוקה מונעת ותמיכה במשתמשים",
+   "n": 8,
+   "approach": [
+    "preserve-in-situ",
+    "community-engagement"
+   ],
+   "tagSupport": {
+    "preserve-in-situ": 8,
+    "community-engagement": 4
+   },
+   "elementSupport": {
+    "maintenance": 5,
+    "minimal": 6,
+    "reversible": 6,
+    "users": 6
+   },
+   "rows": [
+    {
+     "id": "card_01",
+     "name": "מתחם הטחנות הגדולות",
+     "condition": "יציב",
+     "tags": [
+      "preserve-in-situ",
+      "restoration",
+      "document-before-loss",
+      "interpretation",
+      "community-engagement"
+     ],
+     "el": {
+      "maintenance": true,
+      "minimal": true,
+      "reversible": true,
+      "users": true
+     }
+    },
+    {
+     "id": "card_26",
+     "name": "הטחנות הגדולות",
+     "condition": "יציב",
+     "tags": [
+      "preserve-in-situ",
+      "protection-regulation",
+      "adaptive-reuse",
+      "interpretation"
+     ],
+     "el": {
+      "maintenance": true,
+      "minimal": true,
+      "reversible": true,
+      "users": true
+     }
+    },
+    {
+     "id": "card_15",
+     "name": "בית כנסת רשב״י",
+     "condition": "יציב",
+     "tags": [
+      "preserve-in-situ",
+      "community-engagement",
+      "other"
+     ],
+     "el": {
+      "maintenance": true,
+      "minimal": true,
+      "reversible": true,
+      "users": true
+     }
+    },
+    {
+     "id": "card_21",
+     "name": "מסגד אל איסתקלאל חיפה",
+     "condition": "יציב",
+     "tags": [
+      "preserve-in-situ",
+      "restoration",
+      "protection-regulation",
+      "interpretation",
+      "community-engagement",
+      "other"
+     ],
+     "el": {
+      "maintenance": false,
+      "minimal": false,
+      "reversible": false,
+      "users": true
+     }
+    },
+    {
+     "id": "card_19",
+     "name": "מלון \"זאהרת אל-שאם\" (זהרת אלשאם) / השושן הצחור",
+     "condition": "יציב",
+     "tags": [
+      "preserve-in-situ",
+      "document-before-loss",
+      "interpretation"
+     ],
+     "el": {
+      "maintenance": true,
+      "minimal": true,
+      "reversible": false,
+      "users": false
+     }
+    },
+    {
+     "id": "card_17",
+     "name": "מבנים 27+28 מתחם רכבת חיפה מזרח",
+     "condition": "יציבות בינונית",
+     "tags": [
+      "adaptive-reuse",
+      "preserve-in-situ",
+      "interpretation"
+     ],
+     "el": {
+      "maintenance": false,
+      "minimal": true,
+      "reversible": true,
+      "users": false
+     }
+    },
+    {
+     "id": "card_18",
+     "name": "גן בנימין",
+     "condition": "יציב",
+     "tags": [
+      "preserve-in-situ",
+      "adaptive-reuse",
+      "community-engagement",
+      "further-research"
+     ],
+     "el": {
+      "maintenance": true,
+      "minimal": true,
+      "reversible": true,
+      "users": true
+     }
+    },
+    {
+     "id": "card_28",
+     "name": "שוק תלפיות",
+     "condition": "מעורער",
+     "tags": [
+      "preserve-in-situ",
+      "restoration",
+      "adaptive-reuse",
+      "further-research"
+     ],
+     "el": {
+      "maintenance": false,
+      "minimal": false,
+      "reversible": true,
+      "users": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "label": "בעיצומו של שינוי: הגנה סטטוטורית ותיעוד לפני התערבות",
+   "n": 5,
+   "approach": [
+    "protection-regulation",
+    "document-before-loss",
+    "further-research"
+   ],
+   "tagSupport": {
+    "protection-regulation": 3,
+    "document-before-loss": 2,
+    "further-research": 1
+   },
+   "elementSupport": {
+    "status": 1,
+    "document": 4,
+    "noAggressive": 4
+   },
+   "rows": [
+    {
+     "id": "card_14",
+     "name": "מבנה לשימור - וואדי אלסליב",
+     "condition": "יציב",
+     "tags": [
+      "preserve-in-situ",
+      "adaptive-reuse",
+      "document-before-loss",
+      "interpretation",
+      "further-research"
+     ],
+     "el": {
+      "status": false,
+      "document": true,
+      "noAggressive": true
+     }
+    },
+    {
+     "id": "card_22",
+     "name": "מבנה לשימור - וואדי אלסליב",
+     "condition": "יציבות בינונית",
+     "tags": [
+      "protection-regulation",
+      "document-before-loss",
+      "preserve-in-situ",
+      "restoration",
+      "adaptive-reuse"
+     ],
+     "el": {
+      "status": false,
+      "document": true,
+      "noAggressive": false
+     }
+    },
+    {
+     "id": "card_24",
+     "name": "שיבת ציון 64",
+     "condition": "יציבות בינונית",
+     "tags": [
+      "preserve-in-situ",
+      "adaptive-reuse",
+      "interpretation",
+      "restoration"
+     ],
+     "el": {
+      "status": false,
+      "document": true,
+      "noAggressive": true
+     }
+    },
+    {
+     "id": "card_09",
+     "name": "בית טופיק מוחמד רננו",
+     "condition": "יציבות בינונית",
+     "tags": [
+      "preserve-in-situ",
+      "restoration",
+      "protection-regulation",
+      "adaptive-reuse",
+      "other"
+     ],
+     "el": {
+      "status": false,
+      "document": false,
+      "noAggressive": true
+     }
+    },
+    {
+     "id": "card_10",
+     "name": "בית משה חיון - הבית ביהודה הלוי 54 ",
+     "condition": "מסוכן",
+     "tags": [
+      "preserve-in-situ",
+      "restoration",
+      "adaptive-reuse",
+      "interpretation",
+      "protection-regulation",
+      "other"
+     ],
+     "el": {
+      "status": true,
+      "document": true,
+      "noAggressive": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "label": "מכלולים שערכם בהקשר: ניהול הסביבה וצירי המבט",
+   "n": 7,
+   "approach": [
+    "protection-regulation",
+    "interpretation",
+    "other"
+   ],
+   "tagSupport": {
+    "protection-regulation": 3,
+    "interpretation": 7,
+    "other": 2
+   },
+   "elementSupport": {
+    "views": 4,
+    "pedestrian": 5,
+    "buildRules": 4
+   },
+   "rows": [
+    {
+     "id": "card_12",
+     "name": "מתחם תחנת חיפה מזרח",
+     "condition": "יציבות בינונית",
+     "tags": [
+      "preserve-in-situ",
+      "interpretation",
+      "other"
+     ],
+     "el": {
+      "views": false,
+      "pedestrian": true,
+      "buildRules": false
+     }
+    },
+    {
+     "id": "card_17",
+     "name": "מבנים 27+28 מתחם רכבת חיפה מזרח",
+     "condition": "יציבות בינונית",
+     "tags": [
+      "adaptive-reuse",
+      "preserve-in-situ",
+      "interpretation"
+     ],
+     "el": {
+      "views": false,
+      "pedestrian": false,
+      "buildRules": false
+     }
+    },
+    {
+     "id": "card_21",
+     "name": "מסגד אל איסתקלאל חיפה",
+     "condition": "יציב",
+     "tags": [
+      "preserve-in-situ",
+      "restoration",
+      "protection-regulation",
+      "interpretation",
+      "community-engagement",
+      "other"
+     ],
+     "el": {
+      "views": true,
+      "pedestrian": true,
+      "buildRules": false
+     }
+    },
+    {
+     "id": "card_26",
+     "name": "הטחנות הגדולות",
+     "condition": "יציב",
+     "tags": [
+      "preserve-in-situ",
+      "protection-regulation",
+      "adaptive-reuse",
+      "interpretation"
+     ],
+     "el": {
+      "views": true,
+      "pedestrian": false,
+      "buildRules": true
+     }
+    },
+    {
+     "id": "card_01",
+     "name": "מתחם הטחנות הגדולות",
+     "condition": "יציב",
+     "tags": [
+      "preserve-in-situ",
+      "restoration",
+      "document-before-loss",
+      "interpretation",
+      "community-engagement"
+     ],
+     "el": {
+      "views": true,
+      "pedestrian": true,
+      "buildRules": true
+     }
+    },
+    {
+     "id": "card_16",
+     "name": "רקע על אזור ארד אל יהוד",
+     "condition": "יציבות בינונית",
+     "tags": [
+      "preserve-in-situ",
+      "adaptive-reuse",
+      "interpretation",
+      "community-engagement",
+      "protection-regulation"
+     ],
+     "el": {
+      "views": false,
+      "pedestrian": true,
+      "buildRules": true
+     }
+    },
+    {
+     "id": "card_08",
+     "name": "בית הנגאדה",
+     "condition": "יציב",
+     "tags": [
+      "adaptive-reuse",
+      "restoration",
+      "interpretation",
+      "community-engagement",
+      "preserve-in-situ"
+     ],
+     "el": {
+      "views": true,
+      "pedestrian": true,
+      "buildRules": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "label": "זיכרון שאינו קריא: פרשנות ושילוט",
+   "n": 7,
+   "approach": [
+    "interpretation",
+    "community-engagement"
+   ],
+   "tagSupport": {
+    "interpretation": 4,
+    "community-engagement": 5
+   },
+   "elementSupport": {
+    "testimonies": 1,
+    "signage": 3,
+    "layer": 1
+   },
+   "rows": [
+    {
+     "id": "card_20",
+     "name": "בית התעשייה",
+     "condition": "יציב",
+     "tags": [
+      "adaptive-reuse",
+      "preserve-in-situ",
+      "interpretation"
+     ],
+     "el": {
+      "testimonies": false,
+      "signage": true,
+      "layer": false
+     }
+    },
+    {
+     "id": "card_08",
+     "name": "בית הנגאדה",
+     "condition": "יציב",
+     "tags": [
+      "adaptive-reuse",
+      "restoration",
+      "interpretation",
+      "community-engagement",
+      "preserve-in-situ"
+     ],
+     "el": {
+      "testimonies": false,
+      "signage": false,
+      "layer": false
+     }
+    },
+    {
+     "id": "card_19",
+     "name": "מלון \"זאהרת אל-שאם\" (זהרת אלשאם) / השושן הצחור",
+     "condition": "יציב",
+     "tags": [
+      "preserve-in-situ",
+      "document-before-loss",
+      "interpretation"
+     ],
+     "el": {
+      "testimonies": true,
+      "signage": true,
+      "layer": true
+     }
+    },
+    {
+     "id": "card_23",
+     "name": "קולנוע הדר",
+     "condition": "יציבות בינונית",
+     "tags": [
+      "adaptive-reuse",
+      "restoration",
+      "preserve-in-situ",
+      "community-engagement"
+     ],
+     "el": {
+      "testimonies": false,
+      "signage": false,
+      "layer": false
+     }
+    },
+    {
+     "id": "card_02",
+     "name": "קולנוע הדר",
+     "condition": "מעורער",
+     "tags": [
+      "adaptive-reuse",
+      "document-before-loss",
+      "community-engagement"
+     ],
+     "el": {
+      "testimonies": false,
+      "signage": false,
+      "layer": false
+     }
+    },
+    {
+     "id": "card_15",
+     "name": "בית כנסת רשב״י",
+     "condition": "יציב",
+     "tags": [
+      "preserve-in-situ",
+      "community-engagement",
+      "other"
+     ],
+     "el": {
+      "testimonies": false,
+      "signage": false,
+      "layer": false
+     }
+    },
+    {
+     "id": "card_16",
+     "name": "רקע על אזור ארד אל יהוד",
+     "condition": "יציבות בינונית",
+     "tags": [
+      "preserve-in-situ",
+      "adaptive-reuse",
+      "interpretation",
+      "community-engagement",
+      "protection-regulation"
+     ],
+     "el": {
+      "testimonies": false,
+      "signage": true,
+      "layer": false
+     }
+    }
+   ]
+  }
+ ],
+ "statutory": {
+  "threats": [
+   {
+    "id": "card_22",
+    "threat": "מכירת הנכס ללא תיק שימור",
+    "quote": "הצעדים הראשונים הברורים הם פתיחת תיק שימור בעיריית חיפה בטרם מכירה"
+   }
+  ],
+  "protectionTagged": [
+   "card_03",
+   "card_09",
+   "card_10",
+   "card_16",
+   "card_21",
+   "card_22",
+   "card_26"
+  ],
+  "statusMentionInCard": [
+   "card_01",
+   "card_02",
+   "card_03",
+   "card_05",
+   "card_06",
+   "card_07",
+   "card_08",
+   "card_10",
+   "card_11",
+   "card_13",
+   "card_14",
+   "card_15",
+   "card_17",
+   "card_20",
+   "card_21",
+   "card_22",
+   "card_24",
+   "card_25",
+   "card_28"
+  ]
+ },
+ "documentation": {
+  "tagged": [
+   "card_01",
+   "card_02",
+   "card_04",
+   "card_05",
+   "card_14",
+   "card_19",
+   "card_22",
+   "card_25"
+  ],
+  "principleExplicit": [
+   "card_01",
+   "card_02",
+   "card_04",
+   "card_07",
+   "card_14",
+   "card_15",
+   "card_18",
+   "card_19",
+   "card_22",
+   "card_24",
+   "card_25",
+   "card_26",
+   "card_27",
+   "card_28"
+  ],
+  "wordInRecs": [
+   {
+    "id": "card_01",
+    "condition": "יציב",
+    "hits": 4,
+    "snippets": [
+     "ה יכולה לנוע ולהביט אל תוך האתר העובד. 7. עקרון התיעוד בשטח: חסר כיום תיעוד הנדסי ראשוני (תוכניות ארפד גוט נעדרו מהסקי",
+     " תוך האתר העובד. 7. עקרון התיעוד בשטח: חסר כיום תיעוד הנדסי ראשוני (תוכניות ארפד גוט נעדרו מהסקירה) ומצב המבנה דורש תח",
+     "טרם כל פעולת התערבות (אפילו עבודת טיח), חובה לבצע סקר שימור רשמי ומקיף, הכולל סריקת לייזר תלת-ממדית (Photogrammetry) של "
+    ]
+   },
+   {
+    "id": "card_02",
+    "condition": "מעורער",
+    "hits": 2,
+    "snippets": [
+     "מר המקורי של המבנה, ולכן יש לבצע את ההתערבות לאחר תיעוד מלא וסקר מצב קיים. יש לשמר מרכיבים שמאפשרים לזהות את המבנה כבית ",
+     "ל המבנה, ולכן יש לבצע את ההתערבות לאחר תיעוד מלא וסקר מצב קיים. יש לשמר מרכיבים שמאפשרים לזהות את המבנה כבית קולנוע, נפח"
+    ]
+   },
+   {
+    "id": "card_03",
+    "condition": "מעורער",
+    "hits": 1,
+    "snippets": [
+     "את הפתחים ההיסטוריים שנאטמו, בכפוף לבדיקה הנדסית ותיעודית. הענקת משמעות עכשווית לנכס צריכה להתבסס על המשך חייו כמבנה פעי"
+    ]
+   },
+   {
+    "id": "card_04",
+    "condition": "מעורער",
+    "hits": 5,
+    "snippets": [
+     "ן הרחוב הסואן לבין החצר הפנימית השקטה. 7. עקרון התיעוד לפני כל פעולה יש לבצע תיעוד מלא: חזיתות, חצר, שלד, פתחים, תקרות ",
+     "מית השקטה. 7. עקרון התיעוד לפני כל פעולה יש לבצע תיעוד מלא: חזיתות, חצר, שלד, פתחים, תקרות פגועות, סימני שריפה, שילוט, ",
+     "רוטאות ועקבות פיזיים של הפעילות ההיסטורית במבנה. התיעוד צריך לכלול גם תיעוד חווייתי של מסלול הכניסה: מן הרחוב, דרך הדופן"
+    ]
+   },
+   {
+    "id": "card_05",
+    "condition": "יציב",
+    "hits": 2,
+    "snippets": [
+     "אדריכליים המקוריים המאפיינים את הסגנון הבינלאומי. תיעוד ושיקום פרטי הבנייה המקוריים, תוך שמירה על חומרי הגמר והפרופורציו",
+     "סק בהתפתחות נמל חיפה, מערכת התחבורה והעיר התחתית. תיעוד עדויות, צילומים וסיפורי תושבים כחלק משימור המורשת הבלתי־מוחשית ש"
+    ]
+   },
+   {
+    "id": "card_06",
+    "condition": "מעורער",
+    "hits": 0,
+    "snippets": []
+   },
+   {
+    "id": "card_07",
+    "condition": "מעורער",
+    "hits": 1,
+    "snippets": [
+     "ודות ממשק מינימליות הניתנות להסרה בעתיד, תוך המשך תיעוד המבנה לאורך כל שלבי העבודה. ההתערבות הפנימית והשימוש החדש שיוצע"
+    ]
+   },
+   {
+    "id": "card_08",
+    "condition": "יציב",
+    "hits": 0,
+    "snippets": []
+   },
+   {
+    "id": "card_09",
+    "condition": "יציבות בינונית",
+    "hits": 0,
+    "snippets": []
+   },
+   {
+    "id": "card_10",
+    "condition": "מסוכן",
+    "hits": 1,
+    "snippets": [
+     "ות ה-30 ככיתות לימוד וכ\"ישיבת משה חיון\" - לתצוגה ותיעוד היסטורי של סיפור היציאה מן החומות, של יזמותו של משה חיון, ושל הי"
+    ]
+   },
+   {
+    "id": "card_11",
+    "condition": "יציבות בינונית",
+    "hits": 0,
+    "snippets": []
+   },
+   {
+    "id": "card_12",
+    "condition": "יציבות בינונית",
+    "hits": 0,
+    "snippets": []
+   },
+   {
+    "id": "card_13",
+    "condition": "מסוכן",
+    "hits": 0,
+    "snippets": []
+   },
+   {
+    "id": "card_14",
+    "condition": "יציב",
+    "hits": 7,
+    "snippets": [
+     "פרופורציות הקיימות של החזית. מאחר שלא קיים בידינו תיעוד מלא המאפשר לקבוע אילו רכיבים מקוריים ואילו עברו שינוי, מומלץ לתע",
+     "לקבוע אילו רכיבים מקוריים ואילו עברו שינוי, מומלץ לתעד ולבדוק אותם לפני ביצוע התערבויות נוספות. 3. הבחנה בין ישן לחדש ",
+     "י שעלול לטשטש את ההבדל בין שכבות הזמן השונות. 4. תיעוד המבנה ועבודות השיקום מומלץ להשלים תיק תיעוד מקיף הכולל תצלומים,"
+    ]
+   },
+   {
+    "id": "card_15",
+    "condition": "יציב",
+    "hits": 2,
+    "snippets": [
+     "פיסה חיצונית של מהו \"שימור נכון\". בהתאם לעקרונות התיעוד, התחזוקה השוטפת, מומלץ ליצור תיעוד מסודר של מצב המבנה ושל ההתערב",
+     "התאם לעקרונות התיעוד, התחזוקה השוטפת, מומלץ ליצור תיעוד מסודר של מצב המבנה ושל ההתערבויות המבוצעות בו, ולפתח סדר עדיפויו"
+    ]
+   },
+   {
+    "id": "card_16",
+    "condition": "יציבות בינונית",
+    "hits": 0,
+    "snippets": []
+   },
+   {
+    "id": "card_17",
+    "condition": "יציבות בינונית",
+    "hits": 0,
+    "snippets": []
+   },
+   {
+    "id": "card_18",
+    "condition": "יציב",
+    "hits": 1,
+    "snippets": [
+     "למנטים ההיסטוריים. לצד זאת, השימור יתבסס על מחקר, תיעוד ותכנון מבוסס ערכים, כך שכל התערבות עתידית תיבחן בהתאם לערכים ההי"
+    ]
+   },
+   {
+    "id": "card_19",
+    "condition": "יציב",
+    "hits": 6,
+    "snippets": [
+     "צף השימושים של המבנה. לפני כל עבודת שיפוץ יש לבצע תיעוד מקצועי מלא של הציור והחלל: צילום איכותי, מדידה, מיפוי נזקים, תיע",
+     "צע תיעוד מקצועי מלא של הציור והחלל: צילום איכותי, מדידה, מיפוי נזקים, תיעוד חומרים, טכניקה וגבולות הציור. במהלך השיפוץ י",
+     "של הציור והחלל: צילום איכותי, מדידה, מיפוי נזקים, תיעוד חומרים, טכניקה וגבולות הציור. במהלך השיפוץ יש לקבוע אזור הגנה סב"
+    ]
+   },
+   {
+    "id": "card_20",
+    "condition": "יציב",
+    "hits": 1,
+    "snippets": [
+     "נפליקט המרכזי בין הערך האדריכלי- אסתטי לבין הערך התיעודי - היסטורי. הרצון לשחזר את הבניין למצבו המקורי והנקי יתנגש עם הצ"
+    ]
+   },
+   {
+    "id": "card_21",
+    "condition": "יציב",
+    "hits": 1,
+    "snippets": [
+     "ם ותורם לחיזוק הקשר בין המורשת לבין חיי היום־יום. לתעד את ההיסטוריה של המסגד באמצעות שילוט, מרכז מידע ואמצעי הסברה דיגיט"
+    ]
+   },
+   {
+    "id": "card_22",
+    "condition": "יציבות בינונית",
+    "hits": 1,
+    "snippets": [
+     "רורים הם פתיחת תיק שימור בעיריית חיפה בטרם מכירה, תיעוד מלא של פנים הקומות העליונות כל עוד יש גישה, וייצוב מונע של האבן "
+    ]
+   },
+   {
+    "id": "card_23",
+    "condition": "יציבות בינונית",
+    "hits": 0,
+    "snippets": []
+   },
+   {
+    "id": "card_24",
+    "condition": "יציבות בינונית",
+    "hits": 2,
+    "snippets": [
+     "כים, שמירה על הקשר בין המבנה לסביבתו, שימוש הולם, תיעוד מלא ותחזוקה ארוכת טווח. הצלחתה לא תימדד רק במידת השתמרות החומר ה",
+     "זור היסטורי מדויק אלא כפרשנות עכשווית המבוססת על התיעוד ההיסטורי ועל עקרונות השימור. המרפסת משחזרת את תפקידה המרחבי והעי"
+    ]
+   },
+   {
+    "id": "card_25",
+    "condition": "יציב",
+    "hits": 3,
+    "snippets": [
+     "וריים. לצד זאת, יש להמשיך בתחזוקה שוטפת של המבנה ולתעד כל התערבות עתידית, בהתאם לעקרונות השימור המקובלים. עם זאת, עיקר ",
+     "והזיכרון התרבותי שנצבר לאורך דורות. במקביל, מומלץ לתעד באופן שיטתי את הידע, את הסיפורים ואת דרכי העבודה של משפחת ג'רג'ור",
+     "ותית ותיירותית המותאמת לאופיו של השוק. במקביל, יש לתעד ולשמר את הידע, שיטות העבודה, המונחים המקומיים והסיפורים הקשורים ל"
+    ]
+   },
+   {
+    "id": "card_26",
+    "condition": "יציב",
+    "hits": 1,
+    "snippets": [
+     "ר רלוונטיים: תכנון מבוסס ערכים, התערבות מינימלית, תיעוד ושימור השימוש ההיסטורי. ## 2. יצירת הבחנה ברורה בין הישן לחדש "
+    ]
+   },
+   {
+    "id": "card_27",
+    "condition": "יציב",
+    "hits": 1,
+    "snippets": [
+     " או התערבות חדשה. כל שינוי עתידי במתחם צריך להיות מתועד, הפיך ככל האפשר, ומבוצע באופן המכבד את אופיו ההיסטורי והאדריכלי "
+    ]
+   },
+   {
+    "id": "card_28",
+    "condition": "מעורער",
+    "hits": 1,
+    "snippets": [
+     "לפגוע בערכיו המקוריים. בנוסף, חשוב להמשיך במחקר, בתיעוד ובמעקב אחר מצבו של המבנה כדי לתמוך בהחלטות שימור עתידיות ולהבטיח"
+    ]
+   }
+  ]
+ }
+}

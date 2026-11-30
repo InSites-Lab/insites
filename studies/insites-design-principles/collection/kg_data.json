@@ -1,0 +1,3034 @@
+{
+  "type": "kg",
+  "title": "גרף ידע: ארד אל-יהוד, הקשרים המשותפים",
+  "nodes": [
+    {
+      "id": "pl_ard_el_yahud",
+      "name": "ארד אל-יהוד",
+      "type": "Place",
+      "meaning": "השכונה בעיר התחתית של חיפה, מוקד הקריאה של האוסף",
+      "epistemic": "sourced",
+      "color": {
+        "background": "#1e293b",
+        "border": "#0f172a"
+      }
+    },
+    {
+      "id": "per_ottoman",
+      "name": "התקופה העות׳מאנית",
+      "type": "Historical Period",
+      "meaning": "תקופה בשדה התקופות של הכרטיס",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "per_mandate",
+      "name": "תקופת המנדט",
+      "type": "Historical Period",
+      "meaning": "תקופה בשדה התקופות של הכרטיס",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "per_1948_1970",
+      "name": "1948–1970",
+      "type": "Historical Period",
+      "meaning": "תקופה בשדה התקופות של הכרטיס",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "per_1970",
+      "name": "מ-1970 ואילך",
+      "type": "Historical Period",
+      "meaning": "תקופה בשדה התקופות של הכרטיס",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "a_card_01",
+      "name": "מתחם הטחנות הגדולות",
+      "type": "Asset",
+      "meaning": "טחנת קמח שממשיכה לטחון קמח במבנה המקורי כבר מאה שנה - \"שימור חי\" שהפך בה בעת ל\"מבצר אטום\" מול העיר",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 2,
+        "מצב": "יציב",
+        "תקופות": "1948–1970 · מ-1970 · מנדטורית"
+      }
+    },
+    {
+      "id": "a_card_02",
+      "name": "קולנוע הדר",
+      "type": "Asset",
+      "meaning": "מרפסת הקולנוע שממנה נאמו בן גוריון ובגין אחרי אירועי ואדי סאליב - מוקד שכונתי שהפך לסימן לדעיכת האזור",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 2,
+        "מצב": "יציבות בינונית / מעורער",
+        "תקופות": "1948–1970"
+      }
+    },
+    {
+      "id": "a_card_03",
+      "name": "יהודה הלוי 30",
+      "type": "Asset",
+      "meaning": "בית מגורים מנדטורי יהודי שתוכנן כבית חלל מרכזי, טיפוס של מסורת מגורים אזורית שאומץ גם בבתי יהודים",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "מעורער",
+        "תקופות": "מנדטורית"
+      }
+    },
+    {
+      "id": "a_card_04",
+      "name": "סדנאות המשטרה",
+      "type": "Asset",
+      "meaning": "\"חצר סף\": מעטפת סגורה לצומת שמסתירה חצר פנימית שקטה ומפתיעה בלב רחוב של נגריות וסדנאות",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 2,
+        "מצב": "מעורער",
+        "תקופות": "מנדטורית"
+      }
+    },
+    {
+      "id": "a_card_05",
+      "name": "קפה ישראל וצומת הרחובות קיבוץ גלויות וחטיבת גולני",
+      "type": "Asset",
+      "meaning": "קפה דרכים על ציר חיפה–ביירות שבו נפגשו פועלי נמל, נהגים, סוחרים ועולים - מפגש שנעלם עם הציר",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "יציב",
+        "תקופות": "1948–1970 · מ-1970 · מנדטורית"
+      }
+    },
+    {
+      "id": "a_card_07",
+      "name": "בית ICI",
+      "type": "Asset",
+      "meaning": "פסאדת ארט-דקו מבטון שהורכבה כמעטפת על בית חלל מרכזי עות'מאני באבן — שתי תקופות בגוף אחד.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "מעורער",
+        "תקופות": "מנדטורית · עות׳מאנית"
+      }
+    },
+    {
+      "id": "a_card_08",
+      "name": "בית הנגאדה",
+      "type": "Asset",
+      "meaning": "מבנה אחד שהיה ועד השכונות הערביות, מפקדת הנג'אדה ומוקד קרב 1948, ומשמש כיום בית כנסת ומגורים.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "יציב",
+        "תקופות": "מנדטורית"
+      }
+    },
+    {
+      "id": "a_card_09",
+      "name": "בית טופיק מוחמד רננו",
+      "type": "Asset",
+      "meaning": "בית דירות פרטי שמתרגם את המדרון ואת רחובות המדרגות למופע כניסה ציבורי וטקסי.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "יציבות בינונית",
+        "תקופות": "מנדטורית"
+      }
+    },
+    {
+      "id": "a_card_10",
+      "name": "בית משה חיון - הבית ביהודה הלוי 54",
+      "type": "Asset",
+      "meaning": "בית חלל מרכזי בסגנון הבנייה הערבית שנבנה בידי יהודי בשכונה יהודית, ושרד כמעט שלם במרחב שנחרב ברובו.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "מסוכן",
+        "תקופות": "מנדטורית"
+      }
+    },
+    {
+      "id": "a_card_11",
+      "name": "מבנה המחסנים מול בניין ה-ICI",
+      "type": "Asset",
+      "meaning": "מבנה המחסנים, יחד עם בניין המשרדים של ICI ממול, מגדיר כיכר עירונית מעוגלת וחלל ציבורי משותף.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "יציבות בינונית",
+        "תקופות": "1948–1970 · מ-1970 · מנדטורית"
+      }
+    },
+    {
+      "id": "a_card_12",
+      "name": "מתחם תחנת חיפה מזרח",
+      "type": "Asset",
+      "meaning": "מכלול רכבת רב־תקופתי שבו מורשת רכבתית ומוזיאון מתקיימים לצד מערכת רכבת פעילה.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "יציבות בינונית",
+        "תקופות": "1948–1970 · מ-1970 · מנדטורית · עות׳מאנית"
+      }
+    },
+    {
+      "id": "a_card_13",
+      "name": "בית חמאווי",
+      "type": "Asset",
+      "meaning": "בית ליוואן מזרחי בשכונת עיר גנים מערבית, אחד המבנים הבודדים בבת גלים המשמרים את תרבות האירוח של בית הליוואן.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "מסוכן",
+        "תקופות": "מנדטורית"
+      }
+    },
+    {
+      "id": "a_card_14",
+      "name": "מבנה לשימור - וואדי אלסליב",
+      "type": "Asset",
+      "meaning": "מבנה אבן מלפני 1919 המתועד ברגע ההסבה למסעדה, בנקודת מפגש בין מבנה היסטורי, שימוש ציבורי חדש ופארק מתפתח.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "יציב",
+        "תקופות": "עות׳מאנית"
+      }
+    },
+    {
+      "id": "a_card_15",
+      "name": "בית כנסת רשב״י",
+      "type": "Asset",
+      "meaning": "בית כנסת שנשרף ב־1948 ושוקם בידי הקהילה, והיום מתקיים בזכות קומץ מתפללים מחוץ לשכונה: 'שימור חי' שבו השימוש הוא שמבטיח את קיומו.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "יציב",
+        "תקופות": "1948–1970 · מ-1970 · מנדטורית · עות׳מאנית"
+      }
+    },
+    {
+      "id": "a_card_16",
+      "name": "רקע על אזור ארד אל יהוד",
+      "type": "Asset",
+      "meaning": "\"חלוצת הקצה\" ששילמה את מחיר הקידמה – ייחודה נובע מהיותה שכונה חלוצית שנקלעה לקונפליקט ונהרסה, בניגוד לשכונות שהצליחו.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "יציבות בינונית",
+        "תקופות": "מנדטורית · עות׳מאנית",
+        "סוג": "קריאת רקע של השכונה כולה"
+      }
+    },
+    {
+      "id": "a_card_17",
+      "name": "מבנים 27+28 מתחם רכבת חיפה מזרח",
+      "type": "Asset",
+      "meaning": "שני מבני שירות צנועים ששרדו מרצף סדנאות עות'מאני שנהרס, וממשיכים לשמש את הרכבת: עדות לשכבה המוקדמת של התחנה.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "יציבות בינונית",
+        "תקופות": "1948–1970 · מ-1970 · עות׳מאנית"
+      }
+    },
+    {
+      "id": "a_card_18",
+      "name": "גן בנימין",
+      "type": "Asset",
+      "meaning": "הגן הציבורי הראשון: ייחודו בעדיפות היסטורית, 'הוא הראשון, לא רק דוגמה נוספת', ובהמשך חייו כמרחב קהילתי פעיל.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "יציב",
+        "תקופות": "מנדטורית"
+      }
+    },
+    {
+      "id": "a_card_19",
+      "name": "מלון \"זאהרת אל-שאם\" (זהרת אלשאם) / השושן הצחור",
+      "type": "Asset",
+      "meaning": "ציור קיר מלחמתי שנותר באתרו בתוך בית קלייה פעיל: העבר אינו מוצג כמוצג מוזיאלי אלא נשאר בתוך החיים של המקום.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "יציב",
+        "תקופות": "מנדטורית · עות׳מאנית"
+      }
+    },
+    {
+      "id": "a_card_20",
+      "name": "בית התעשייה",
+      "type": "Asset",
+      "meaning": "בניין תעשייה זעירה שהפך למשלט הקיצוני של \"ההגנה\" מול בית הנג'אדה, ושזכרו הצבאי אינו קריא עוד ברחוב.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "יציב",
+        "תקופות": "1948–1970 · מ-1970 · מנדטורית"
+      }
+    },
+    {
+      "id": "a_card_21",
+      "name": "מסגד אל איסתקלאל חיפה",
+      "type": "Asset",
+      "meaning": "רוח המקום היא המעבר בין שני קצבי חיים באותו מבנה: מן הרחוב הסואן והמסחרי אל שקט התפילה וההתכנסות.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "יציב",
+        "תקופות": "מנדטורית"
+      }
+    },
+    {
+      "id": "a_card_22",
+      "name": "מבנה לשימור - וואדי אלסליב",
+      "type": "Asset",
+      "meaning": "\"ניסוי טבעי\" בשימור: מבנה בלתי-משופץ לצד שכנו המשופץ (חטיבת גולני 8) באותה חזית רציפה.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "יציבות בינונית",
+        "תקופות": "עות׳מאנית"
+      }
+    },
+    {
+      "id": "a_card_24",
+      "name": "שיבת ציון 64",
+      "type": "Asset",
+      "meaning": "\"צומת מחבר\" בין עבר, הווה ועתיד, עם הצעת התערבות מפלדת קורטן שהופכת את העלייה במדרגות למסלול קריאה של שכבות הזמן.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "יציבות בינונית",
+        "תקופות": "עות׳מאנית"
+      }
+    },
+    {
+      "id": "a_card_25",
+      "name": "״אל-באבור״ - טחנת הגליל",
+      "type": "Asset",
+      "meaning": "טחנה שבה מערך הטחינה ההיסטורי נשמר במקומו והמבנה ממשיך לשמש לטחינה ולמסחר – מורשת חיה ולא מוצג מוזיאלי.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "יציב",
+        "תקופות": "מנדטורית · עות׳מאנית",
+        "מיקום": "מחוץ לתחום הסקר"
+      }
+    },
+    {
+      "id": "a_card_27",
+      "name": "מתחם אל-פאשה",
+      "type": "Asset",
+      "meaning": "מפגש בין מרחב פרטי-משפחתי למרחב ציבורי-חברתי: בית ראשי העיר לצד חמאם ציבורי באותו מכלול.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "יציב",
+        "תקופות": "1948–1970 · מ-1970 · עות׳מאנית"
+      }
+    },
+    {
+      "id": "a_card_28",
+      "name": "שוק תלפיות",
+      "type": "Asset",
+      "meaning": "שוק מודרניסטי מ־1940 שממשיך לפעול כמוקד מסחר ומפגש למרות בלאי והזנחה.",
+      "epistemic": "sourced",
+      "meta": {
+        "קריאות": 1,
+        "מצב": "מעורער",
+        "תקופות": "1948–1970 · מ-1970 · מנדטורית"
+      }
+    },
+    {
+      "id": "ev_1948",
+      "name": "מלחמת 1948 ותוצאותיה",
+      "type": "Event",
+      "meaning": "עמידה תחת אש, נטישה, סגירה והעברת נכסים לבעלות חדשה",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_golani",
+      "name": "דרך חטיבת גולני (דרך נצרת / דרך חיג'אז / Station Road)",
+      "type": "Place",
+      "meaning": "הציר ההיסטורי מהנמל ותחנת הרכבת מזרחה, דופן השכונה",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_kibbutz_galuyot",
+      "name": "רחוב קיבוץ גלויות (רחוב עיראק / Hidjaz–Irak Street)",
+      "type": "Place",
+      "meaning": "רחוב ראשי בשכונה; צומת עם חטיבת גולני",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_wholesale_market",
+      "name": "השוק הסיטונאי",
+      "type": "Place",
+      "meaning": "השוק הסיטונאי הסמוך לטחנות",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_shemen_beach",
+      "name": "חוף שמן",
+      "type": "Place",
+      "meaning": "אזור החוף התעשייתי ממזרח לנמל",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_haifa_port",
+      "name": "נמל חיפה",
+      "type": "Place",
+      "meaning": "הנמל שהאזור התפתח כעורף התעשייתי-לוגיסטי שלו",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "rl_hejaz_railway",
+      "name": "הרכבת החיג'אזית / מסילת הרכבת",
+      "type": "Structure / Building",
+      "meaning": "המסילה העות'מאנית-מנדטורית החוצה את השכונה לאורך חטיבת גולני",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_hadar",
+      "name": "הדר הכרמל",
+      "type": "Place",
+      "meaning": "השכונה שמעל, אליה עלו הצירים מן העיר התחתית",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_haifa_bay",
+      "name": "מפרץ חיפה",
+      "type": "Place",
+      "meaning": "המפרץ הנשקף מן השכונה",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "v_hist_industry",
+      "name": "היסטורי — עדות לתיעוש ולכלכלת הנמל והרכבת של חיפה",
+      "meaning": "טחנות, תחנה וחברות בריטיות מעידים על חיפה כעיר נמל ותעשייה",
+      "value_label": "ערך היסטורי",
+      "mapped_value_category": "Historical",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 7 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "v_tech_construction",
+      "name": "טכנולוגי — שיטות בנייה: מקירות אבן וקמרונות לבטון מזוין",
+      "meaning": "תקופת מעבר המשלבת סתתות מסורתית עם שלד בטון חלוצי",
+      "value_label": "ערך טכנולוגי",
+      "mapped_value_category": "Technological",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 6 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "v_encounter",
+      "name": "סמלי — מפגש בין קהילות, תרבויות ונרטיבים במקום אחד",
+      "meaning": "חיפה רב-תרבותית: ערבים ויהודים, הלכה ומודרניזציה, קשרי הלבנט",
+      "value_label": "מפגש בין שני נרטיבים",
+      "mapped_value_category": "Symbolic",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 5 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "v_living_use",
+      "name": "תפקודי — המשכיות השימוש המקורי: מורשת חיה",
+      "meaning": "טחנות, שוק ומבני רכבת הממשיכים בייעודם המקורי",
+      "value_label": "שימור חי",
+      "mapped_value_category": "Functional",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 6 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "v_aes_modernism",
+      "name": "אדריכלי — הסגנון הבינלאומי ומודרניזם מקומי במבני תעשייה, מסחר ומגורים",
+      "meaning": "קווים נקיים, חזיתות מעוגלות, בטון, מותאם לאקלים ולמגרש",
+      "value_label": "ערך אדריכלי",
+      "mapped_value_category": "Aesthetic",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 10 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "v_landscape",
+      "name": "נופי — נקודת ציון בנוף העיר, נוף היסטורי ושטח פתוח",
+      "meaning": "סילואים, מעטפות אבן, עצי זית וגן כסימני דרך",
+      "value_label": "ערך נופי",
+      "mapped_value_category": "Landscape",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 6 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "pl_wadi_salib",
+      "name": "ואדי סאליב",
+      "type": "Place",
+      "meaning": "השכונה הסמוכה ממערב; זירת אירועי 1959",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_lower_city",
+      "name": "העיר התחתית",
+      "type": "Place",
+      "meaning": "האזור העירוני שהשכונה נמנית עליו",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "v_social_gathering",
+      "name": "חברתי — מקום מפגש, בילוי ופנאי של קהילות שונות",
+      "meaning": "קולנוע, קפה, שוק, גן ומסגד כמוקדי התכנסות ציבורית",
+      "value_label": "ערך חברתי־קהילתי",
+      "mapped_value_category": "Social",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 12 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "v_hist_urban_dev",
+      "name": "היסטורי — עדות להתפתחות העירונית של חיפה מהתקופה העות'מאנית למנדט",
+      "meaning": "מבני מגורים, ציבור וגן המשקפים את צמיחת העיר",
+      "value_label": "ערך היסטורי",
+      "mapped_value_category": "Historical",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 6 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "v_urban_junction",
+      "name": "אורבני — דופן ועוגן בצומת בין הנמל, המסילה והרחובות",
+      "meaning": "חזיתות פינתיות ומעוגלות המגדירות צמתים ומחברות שכונות",
+      "value_label": "ערך אורבני",
+      "mapped_value_category": "Urban",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 14 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "v_symbolic_memory",
+      "name": "סמלי — זיכרון, הנצחה ותקומה",
+      "meaning": "שיקום מתוך האפר, עמודי הנצחה, נוסטלגיה ואובדן",
+      "value_label": "סמל של תקומה",
+      "mapped_value_category": "Symbolic",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 7 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "ev_founding_1891",
+      "name": "הקמת שכונת ארד אל-יהוד (1891)",
+      "type": "Event",
+      "meaning": "רכישת האדמה ממוחמד טאהא והיציאה היהודית הראשונה מהחומות",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "ev_riots_1929_1936",
+      "name": "מאורעות תרפ\"ט ותרצ\"ו–תרצ\"ט (1929, 1936)",
+      "type": "Event",
+      "meaning": "האיצו נטישת משפחות יהודיות ושינוי אופי השכונה",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "sg_sephardi_community",
+      "name": "הקהילה היהודית-ספרדית של חיפה (יוצאי סוריה, לבנון ומרוקו)",
+      "type": "Social Group",
+      "meaning": "מייסדי ארד אל-יהוד ב-1891 ומקימי בית הכנסת",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_yehuda_halevi",
+      "name": "רחוב יהודה הלוי",
+      "type": "Place",
+      "meaning": "רחוב מגורים היסטורי בלב השכונה",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_ibn_gabirol",
+      "name": "רחוב אבן גבירול",
+      "type": "Place",
+      "meaning": "רחוב במדרון השכונה",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_wadi_rushmiya",
+      "name": "ואדי רושמייה",
+      "type": "Place",
+      "meaning": "הוואדי התוחם את השכונה ממזרח",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "v_hist_jewish_origins",
+      "name": "היסטורי — ראשית היציאה היהודית מן החומות והתיישבות מתוכננת",
+      "meaning": "שרידי השכונה היהודית הראשונה מחוץ לחומות (1891) ושכונות הגנים",
+      "value_label": "ערך היסטורי קהילתי",
+      "mapped_value_category": "Historical",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 5 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "v_social_daily_life",
+      "name": "חברתי — חיי היום-יום: מגורים, מלאכה, מסחר ועבודה",
+      "meaning": "סדנאות, מסחר מתחת ומגורים מעל, השקעה פרטית ותעסוקה",
+      "value_label": "מרחבי העבודה היומיומיים",
+      "mapped_value_category": "Social",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 9 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "v_aes_stone",
+      "name": "אדריכלי — מסורת הבנייה המקומית באבן: קשתות, קמרונות וסיתות",
+      "meaning": "מעטפות אבן מסותתת ופתחים קשתיים כעוגן לאדריכלות המאה ה-19",
+      "value_label": "ערך אדריכלי",
+      "mapped_value_category": "Aesthetic",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 12 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "v_typology_central_hall",
+      "name": "טיפולוגי — בית החלל המרכזי והליוואן בגרסאות עירוניות",
+      "meaning": "חדרים סביב אולם מרכזי, מותאם למגורים, מסחר ואירוח",
+      "value_label": "בית חלל מרכזי",
+      "mapped_value_category": "Aesthetic",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 4 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "v_documentary",
+      "name": "תיעודי — היתרים, תיקי בניין, תוכניות וצלקות כמסמך היסטורי",
+      "meaning": "מסמכים ועקבות פיזיים הקושרים תכנון מקורי למצב הקיים",
+      "value_label": "ערך תיעודי",
+      "mapped_value_category": "Documentary",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 5 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "ev_ici_built_1934",
+      "name": "הקמת מתחם הסדנאות של ICI (1934)",
+      "type": "Event",
+      "meaning": "בתכנון רטנר וילן; היתר 6199/34",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "ev_ici_lease_1936",
+      "name": "השכרת מתחם ICI למשטרת המנדט (1936)",
+      "type": "Event",
+      "meaning": "עם פרוץ המרד הערבי; שימוש משטרתי עד 2007",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "sg_ici",
+      "name": "Imperial Chemical Industries (ICI / ICI Levant)",
+      "type": "Social Group",
+      "meaning": "חברה בריטית; יזמת בית ICI והסדנאות",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "sg_mandate_gov",
+      "name": "ממשלת המנדט הבריטי",
+      "type": "Social Group",
+      "meaning": "שכרה את מתחם ICI ב-1936; שיקמה את הסדנאות",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "sg_mandate_police",
+      "name": "משטרת המנדט הבריטי",
+      "type": "Social Group",
+      "meaning": "הפעילה את מתחם ICI מ-1936",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "p_ratner",
+      "name": "יוחנן רטנר",
+      "type": "Person",
+      "meaning": "אדריכל, איש טכניון ומפקד בהגנה; מבנה הסדנאות (ייחוס)",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "p_yalan",
+      "name": "עמנואל ילן (וילנסקי)",
+      "type": "Person",
+      "meaning": "אדריכל שותף לרטנר במבנה הסדנאות (ייחוס)",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "v_hist_security",
+      "name": "היסטורי-ביטחוני — המערך הלוגיסטי-ביטחוני: ICI, משטרת המנדט, משטרת ישראל",
+      "meaning": "מתחם תעשייתי שהפך למוסך ומחסני המשטרה במאה ה-20",
+      "value_label": "ערך היסטורי וביטחוני",
+      "mapped_value_category": "Historical",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 3 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "v_experiential",
+      "name": "חווייתי — חוויית המקום: ניגוד, גילוי ומפגש ממשי",
+      "meaning": "חזות סגורה וחצר נחשפת; מורשת הרכבת בסביבה ממשית",
+      "value_label": "ערך חווייתי",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 2 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "p_gerstel",
+      "name": "משה גרשטל",
+      "type": "Person",
+      "meaning": "אדריכל: קפה ישראל, בית התעשייה, שוק תלפיות",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_bat_galim",
+      "name": "בת גלים",
+      "type": "Place",
+      "meaning": "שכונת עיר-גנים על החוף (קאופמן)",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_haifa_center_station",
+      "name": "תחנת הרכבת חיפה מרכז (השמונה)",
+      "type": "Place",
+      "meaning": "התחנה שנפתחה ב-1937 והחליפה את חיפה מזרח",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "ev_police_left_2007",
+      "name": "פינוי מתחם ICI בידי המשטרה (2007)",
+      "type": "Event",
+      "meaning": "מעבר למטה המחוז החדש ונטישת המבנה",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "sg_israel_police",
+      "name": "משטרת ישראל",
+      "type": "Social Group",
+      "meaning": "מרכז הרכב והמוסך במתחם ICI עד 2007",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "p_muhammad_taha",
+      "name": "מוחמד טאהא (טהא)",
+      "type": "Person",
+      "meaning": "מעשירי חיפה; מכר את אדמת השכונה ב-1891",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_carmel",
+      "name": "הר הכרמל / רכס הכרמל",
+      "type": "Place",
+      "meaning": "הרכס שמעל העיר",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "v_layers",
+      "name": "תיעודי — שכבות זמן ורצף שימושים הנקראים במבנה",
+      "meaning": "השכבה העות'מאנית והמנדטורית, כתובות ושלטים, בדיאלוג",
+      "value_label": "רצף של שכבות זמן",
+      "mapped_value_category": "Documentary",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 7 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "ev_battle_halisa_1948",
+      "name": "הקרב על החליסה וכיבוש בית הנג'אדה (אפריל 1948)",
+      "type": "Event",
+      "meaning": "כוחות ההגנה יצאו מבית התעשייה והשתלטו על בית הנג'אדה",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "sg_haganah",
+      "name": "ההגנה (חטיבת כרמלי)",
+      "type": "Social Group",
+      "meaning": "השתלטה על בית הנג'אדה ב-1948; האדריכלים היו ממפקדיה",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "sg_amidar",
+      "name": "חברת עמידר",
+      "type": "Social Group",
+      "meaning": "ניהלה נכסים לאחר 1948 ואכלסה עולים",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_rushmiya_bridge",
+      "name": "גשר רושמיה",
+      "type": "Place",
+      "meaning": "הגשר בכניסה המזרחית; מוקד תצפית בקרבות 1948",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_halisa",
+      "name": "חליסה",
+      "type": "Place",
+      "meaning": "השכונה הערבית הסמוכה ממזרח; זירת הקרב ב-1948",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "v_hist_war",
+      "name": "היסטורי-פוליטי — מלחמה, שבר וחילופי שלטון: 1948 ומלחמת העולם הראשונה",
+      "meaning": "קרבות, נכסי נפקדים, סגירה והתאוששות כפרק בזהות המקום",
+      "value_label": "ערך היסטורי ופוליטי",
+      "mapped_value_category": "Historical",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 7 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "v_community_identity",
+      "name": "חברתי-קהילתי — זהות, זיכרון והמשכיות של קהילה במקומה",
+      "meaning": "תפילה, ווקף, עסק משפחתי ומורשת בלתי מוחשית הנמשכים בדורות",
+      "value_label": "ערך תרבותי חברתי",
+      "mapped_value_category": "Social",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 9 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "v_urban_topography",
+      "name": "אורבני-נופי — ניצול המדרון, המפלסים והתצפית",
+      "meaning": "מדרגות רחוב, מפלסים ועליונות טופוגרפית המכוונים מבט ותנועה",
+      "value_label": "ערך עירוני־טופוגרפי",
+      "mapped_value_category": "Urban",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 3 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "sg_custodian",
+      "name": "האפוטרופוס לנכסי נפקדים",
+      "type": "Social Group",
+      "meaning": "קיבל נכסים ערביים לאחר 1948",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_eastern_approaches",
+      "name": "המבואות המזרחיים / הכניסה לחיפה ממזרח",
+      "type": "Place",
+      "meaning": "שער הכניסה לעיר ממזרח",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "sg_israel_railways",
+      "name": "רכבת ישראל (ומוזיאון הרכבת)",
+      "type": "Social Group",
+      "meaning": "הבעלים והמפעילה של מתחם התחנה כיום",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_railway_museum",
+      "name": "מוזיאון רכבת ישראל",
+      "type": "Place",
+      "meaning": "המוזיאון במתחם תחנת חיפה מזרח",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "v_tech_infrastructure",
+      "name": "טכנולוגי — תשתיות, מיכון ומערכות תפעול שנשתמרו",
+      "meaning": "מסילות, ממגורות, מערך טחינה ומערכות אולם הנקראים במבנה",
+      "value_label": "ערך טכנולוגי",
+      "mapped_value_category": "Technological",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 5 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "p_kauffmann",
+      "name": "ריכרד קאופמן",
+      "type": "Person",
+      "meaning": "אדריכל; תכנן את בת גלים כעיר גנים ואת גן בנימין",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_flea_market",
+      "name": "שוק הפשפשים (מתחם שוק הרוכלים וסביבתו)",
+      "type": "Place",
+      "meaning": "אזור השוק המתחדש בשולי ואדי סאליב",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "ev_torah_rescue_1948",
+      "name": "חילוץ ספרי התורה תחת אש (1948)",
+      "type": "Event",
+      "meaning": "נערי הקהילה חילצו שלושה ספרי תורה מבית הכנסת הבוער",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "ev_ww1",
+      "name": "מלחמת העולם הראשונה",
+      "type": "Event",
+      "meaning": "הרס באזור הסדנאות; האירוע הצבאי שבציור הקיר",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "v_ensemble",
+      "name": "מכלול — הערך בקשרים בין חלקי המתחם ולא במבנה בודד",
+      "meaning": "מבנים, מסילות ומרחבים פתוחים של התחנה כשלם",
+      "value_label": "ערך המכלול",
+      "epistemic": "sourced",
+      "epistemic_note": "unique value, one card (card_17)",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "sg_haifa_theatre",
+      "name": "תיאטרון חיפה",
+      "type": "Social Group",
+      "meaning": "מוסד תרבות בהדר; הפעיל במה 2 במתחם אל-פאשה",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_herzl",
+      "name": "רחוב הרצל",
+      "type": "Place",
+      "meaning": "הרחוב הראשי של הדר הכרמל",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "v_artwork_mural",
+      "name": "אמנותי — ציור קיר היסטורי שנותר באתרו",
+      "meaning": "היקף הציור, תוכנו הפיגורטיבי והפרטים המזוהים בו",
+      "value_label": "ערך אמנותי",
+      "mapped_value_category": "Aesthetic",
+      "epistemic": "sourced",
+      "epistemic_note": "unique value, one card (card_19)",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "sg_haifa_municipality",
+      "name": "עיריית חיפה",
+      "type": "Social Group",
+      "meaning": "בעלות ושימוש ציבורי במבנים; גורם השימור",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "pl_muslim_cemetery",
+      "name": "בית הקברות המוסלמי",
+      "type": "Place",
+      "meaning": "בית הקברות הסמוך למסגד ולשיבת ציון",
+      "epistemic": "sourced"
+    },
+    {
+      "id": "v_rarity",
+      "name": "נדירות — שריד אחרון במרקם מתחדש",
+      "meaning": "מבנה בלתי משופץ והקולנוע האחרון של תרבות הפנאי",
+      "value_label": "נדירות",
+      "epistemic": "inferred",
+      "epistemic_note": "grouped across 2 cards",
+      "type": "Cultural Value"
+    },
+    {
+      "id": "sg_al_khalil_family",
+      "name": "משפחת אל־חליל",
+      "type": "Social Group",
+      "meaning": "משפחה מוסלמית אמידה; ראשי עירייה, יזמי הקולנוע",
+      "epistemic": "sourced"
+    }
+  ],
+  "edges": [
+    {
+      "source": "a_card_01",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_01",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_01",
+      "target": "per_1948_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_01",
+      "target": "per_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_02",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_02",
+      "target": "per_1948_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_03",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_03",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_04",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_04",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_05",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_05",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_05",
+      "target": "per_1948_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_05",
+      "target": "per_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_07",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_07",
+      "target": "per_ottoman",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_07",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_08",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_08",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_09",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_09",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_10",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_10",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_11",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_11",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_11",
+      "target": "per_1948_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_11",
+      "target": "per_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_12",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_12",
+      "target": "per_1948_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_12",
+      "target": "per_ottoman",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_12",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_12",
+      "target": "per_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_13",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_13",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_14",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_14",
+      "target": "per_ottoman",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_15",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_15",
+      "target": "per_ottoman",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_15",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_15",
+      "target": "per_1948_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_15",
+      "target": "per_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_16",
+      "target": "pl_ard_el_yahud",
+      "label": "describes"
+    },
+    {
+      "source": "a_card_16",
+      "target": "per_ottoman",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_16",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_17",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_17",
+      "target": "per_ottoman",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_17",
+      "target": "per_1948_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_17",
+      "target": "per_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_18",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_18",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_19",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_19",
+      "target": "per_ottoman",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_19",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_20",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_20",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_20",
+      "target": "per_1948_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_20",
+      "target": "per_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_21",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_21",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_22",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_22",
+      "target": "per_ottoman",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_24",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_24",
+      "target": "per_ottoman",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_25",
+      "target": "per_ottoman",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_25",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_27",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_27",
+      "target": "per_1948_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_27",
+      "target": "per_ottoman",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_27",
+      "target": "per_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_28",
+      "target": "pl_ard_el_yahud",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_28",
+      "target": "per_mandate",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_28",
+      "target": "per_1948_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_28",
+      "target": "per_1970",
+      "label": "dates_to"
+    },
+    {
+      "source": "a_card_01",
+      "target": "ev_1948",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_01",
+      "target": "pl_golani",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_01",
+      "target": "pl_kibbutz_galuyot",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_01",
+      "target": "pl_wholesale_market",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_01",
+      "target": "pl_shemen_beach",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_01",
+      "target": "pl_haifa_port",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_01",
+      "target": "rl_hejaz_railway",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_01",
+      "target": "pl_hadar",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_01",
+      "target": "pl_haifa_bay",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_01",
+      "target": "v_hist_industry",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_01",
+      "target": "v_tech_construction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_01",
+      "target": "v_encounter",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_01",
+      "target": "v_living_use",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_01",
+      "target": "v_aes_modernism",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_01",
+      "target": "v_landscape",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_02",
+      "target": "ev_1948",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_02",
+      "target": "pl_kibbutz_galuyot",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_02",
+      "target": "pl_wadi_salib",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_02",
+      "target": "pl_lower_city",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_02",
+      "target": "pl_hadar",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_02",
+      "target": "v_social_gathering",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_02",
+      "target": "v_hist_urban_dev",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_02",
+      "target": "v_urban_junction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_02",
+      "target": "v_aes_modernism",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_02",
+      "target": "v_symbolic_memory",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_03",
+      "target": "ev_founding_1891",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_03",
+      "target": "ev_riots_1929_1936",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_03",
+      "target": "sg_sephardi_community",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_03",
+      "target": "pl_yehuda_halevi",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_03",
+      "target": "pl_ibn_gabirol",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_03",
+      "target": "pl_golani",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_03",
+      "target": "pl_wadi_rushmiya",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_03",
+      "target": "pl_lower_city",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_03",
+      "target": "pl_hadar",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_03",
+      "target": "a_card_15",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_03",
+      "target": "v_hist_jewish_origins",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_03",
+      "target": "v_urban_junction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_03",
+      "target": "v_social_daily_life",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_03",
+      "target": "v_aes_stone",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_03",
+      "target": "v_typology_central_hall",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_03",
+      "target": "v_documentary",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_04",
+      "target": "ev_ici_built_1934",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_04",
+      "target": "ev_ici_lease_1936",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_04",
+      "target": "sg_ici",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_04",
+      "target": "sg_mandate_gov",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_04",
+      "target": "sg_mandate_police",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_04",
+      "target": "p_ratner",
+      "label": "associated_with"
+    },
+    {
+      "source": "a_card_04",
+      "target": "p_yalan",
+      "label": "associated_with"
+    },
+    {
+      "source": "a_card_04",
+      "target": "pl_golani",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_04",
+      "target": "pl_kibbutz_galuyot",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_04",
+      "target": "a_card_12",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_04",
+      "target": "a_card_01",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_04",
+      "target": "pl_wholesale_market",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_04",
+      "target": "a_card_07",
+      "label": "compared_with"
+    },
+    {
+      "source": "a_card_04",
+      "target": "a_card_01",
+      "label": "compared_with"
+    },
+    {
+      "source": "a_card_04",
+      "target": "v_hist_security",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_04",
+      "target": "v_urban_junction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_04",
+      "target": "v_tech_construction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_04",
+      "target": "v_experiential",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_04",
+      "target": "v_social_daily_life",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_05",
+      "target": "p_gerstel",
+      "label": "associated_with"
+    },
+    {
+      "source": "a_card_05",
+      "target": "pl_golani",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_05",
+      "target": "pl_kibbutz_galuyot",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_05",
+      "target": "pl_haifa_port",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_05",
+      "target": "pl_lower_city",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_05",
+      "target": "pl_bat_galim",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_05",
+      "target": "pl_haifa_center_station",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_05",
+      "target": "a_card_28",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_05",
+      "target": "pl_hadar",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_05",
+      "target": "v_hist_industry",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_05",
+      "target": "v_aes_modernism",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_05",
+      "target": "v_social_gathering",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_05",
+      "target": "v_urban_junction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_05",
+      "target": "v_encounter",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_04",
+      "target": "ev_police_left_2007",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_04",
+      "target": "sg_israel_police",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_04",
+      "target": "a_card_07",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_04",
+      "target": "a_card_05",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_04",
+      "target": "pl_lower_city",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_04",
+      "target": "pl_haifa_port",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_04",
+      "target": "v_aes_modernism",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_04",
+      "target": "v_symbolic_memory",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_07",
+      "target": "ev_ici_lease_1936",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_07",
+      "target": "sg_ici",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_07",
+      "target": "sg_mandate_police",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_07",
+      "target": "sg_israel_police",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_07",
+      "target": "p_ratner",
+      "label": "associated_with"
+    },
+    {
+      "source": "a_card_07",
+      "target": "p_muhammad_taha",
+      "label": "associated_with"
+    },
+    {
+      "source": "a_card_07",
+      "target": "pl_golani",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_07",
+      "target": "pl_wadi_rushmiya",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_07",
+      "target": "a_card_04",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_07",
+      "target": "a_card_12",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_07",
+      "target": "pl_lower_city",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_07",
+      "target": "pl_carmel",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_07",
+      "target": "a_card_04",
+      "label": "compared_with"
+    },
+    {
+      "source": "a_card_07",
+      "target": "v_hist_industry",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_07",
+      "target": "v_tech_construction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_07",
+      "target": "v_aes_modernism",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_07",
+      "target": "v_layers",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_08",
+      "target": "ev_battle_halisa_1948",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_08",
+      "target": "sg_haganah",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_08",
+      "target": "sg_amidar",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_08",
+      "target": "p_gerstel",
+      "label": "associated_with"
+    },
+    {
+      "source": "a_card_08",
+      "target": "pl_wadi_rushmiya",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_08",
+      "target": "pl_rushmiya_bridge",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_08",
+      "target": "pl_halisa",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_08",
+      "target": "pl_hadar",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_08",
+      "target": "pl_lower_city",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_08",
+      "target": "a_card_20",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_08",
+      "target": "a_card_20",
+      "label": "compared_with"
+    },
+    {
+      "source": "a_card_08",
+      "target": "v_hist_war",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_08",
+      "target": "v_community_identity",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_08",
+      "target": "v_aes_modernism",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_08",
+      "target": "v_urban_junction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_08",
+      "target": "v_encounter",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_09",
+      "target": "sg_sephardi_community",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_09",
+      "target": "pl_ibn_gabirol",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_09",
+      "target": "pl_hadar",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_09",
+      "target": "pl_halisa",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_09",
+      "target": "pl_wadi_salib",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_09",
+      "target": "v_aes_stone",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_09",
+      "target": "v_urban_topography",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_09",
+      "target": "v_hist_urban_dev",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_09",
+      "target": "v_social_daily_life",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_09",
+      "target": "v_tech_construction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_10",
+      "target": "ev_founding_1891",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_10",
+      "target": "sg_sephardi_community",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_10",
+      "target": "sg_custodian",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_10",
+      "target": "p_muhammad_taha",
+      "label": "associated_with"
+    },
+    {
+      "source": "a_card_10",
+      "target": "pl_yehuda_halevi",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_10",
+      "target": "pl_wadi_rushmiya",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_10",
+      "target": "a_card_15",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_10",
+      "target": "pl_golani",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_10",
+      "target": "pl_wadi_salib",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_10",
+      "target": "rl_hejaz_railway",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_10",
+      "target": "a_card_15",
+      "label": "compared_with"
+    },
+    {
+      "source": "a_card_10",
+      "target": "v_hist_jewish_origins",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_10",
+      "target": "v_community_identity",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_10",
+      "target": "v_tech_construction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_10",
+      "target": "v_typology_central_hall",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_10",
+      "target": "v_landscape",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_11",
+      "target": "ev_ici_built_1934",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_11",
+      "target": "ev_police_left_2007",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_11",
+      "target": "sg_ici",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_11",
+      "target": "sg_mandate_police",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_11",
+      "target": "sg_haganah",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_11",
+      "target": "p_ratner",
+      "label": "associated_with"
+    },
+    {
+      "source": "a_card_11",
+      "target": "p_yalan",
+      "label": "associated_with"
+    },
+    {
+      "source": "a_card_11",
+      "target": "pl_golani",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_11",
+      "target": "a_card_07",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_11",
+      "target": "pl_lower_city",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_11",
+      "target": "rl_hejaz_railway",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_11",
+      "target": "pl_haifa_port",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_11",
+      "target": "pl_eastern_approaches",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_11",
+      "target": "a_card_07",
+      "label": "compared_with"
+    },
+    {
+      "source": "a_card_11",
+      "target": "a_card_01",
+      "label": "compared_with"
+    },
+    {
+      "source": "a_card_11",
+      "target": "v_hist_security",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_11",
+      "target": "v_symbolic_memory",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_11",
+      "target": "v_aes_modernism",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_11",
+      "target": "v_urban_junction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_11",
+      "target": "v_layers",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_12",
+      "target": "sg_israel_railways",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_12",
+      "target": "pl_golani",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_12",
+      "target": "pl_lower_city",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_12",
+      "target": "pl_haifa_port",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_12",
+      "target": "a_card_21",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_12",
+      "target": "pl_railway_museum",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_12",
+      "target": "pl_haifa_center_station",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_12",
+      "target": "pl_haifa_bay",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_12",
+      "target": "v_hist_industry",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_12",
+      "target": "v_tech_infrastructure",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_12",
+      "target": "v_aes_stone",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_12",
+      "target": "v_symbolic_memory",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_12",
+      "target": "v_social_gathering",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_12",
+      "target": "v_experiential",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_13",
+      "target": "p_kauffmann",
+      "label": "associated_with"
+    },
+    {
+      "source": "a_card_13",
+      "target": "pl_bat_galim",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_13",
+      "target": "v_hist_jewish_origins",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_13",
+      "target": "v_community_identity",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_13",
+      "target": "v_typology_central_hall",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_13",
+      "target": "v_social_gathering",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_13",
+      "target": "v_encounter",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_13",
+      "target": "v_landscape",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_14",
+      "target": "pl_wadi_salib",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_14",
+      "target": "pl_flea_market",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_14",
+      "target": "pl_lower_city",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_14",
+      "target": "v_hist_urban_dev",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_14",
+      "target": "v_aes_stone",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_14",
+      "target": "v_urban_junction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_14",
+      "target": "v_social_gathering",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_14",
+      "target": "v_urban_topography",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_15",
+      "target": "ev_riots_1929_1936",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_15",
+      "target": "ev_torah_rescue_1948",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_15",
+      "target": "sg_sephardi_community",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_15",
+      "target": "pl_yehuda_halevi",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_15",
+      "target": "pl_lower_city",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_15",
+      "target": "pl_hadar",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_15",
+      "target": "v_hist_jewish_origins",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_15",
+      "target": "v_hist_war",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_15",
+      "target": "v_symbolic_memory",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_15",
+      "target": "v_aes_stone",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_15",
+      "target": "v_layers",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_15",
+      "target": "v_community_identity",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_16",
+      "target": "ev_founding_1891",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_16",
+      "target": "ev_torah_rescue_1948",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_16",
+      "target": "ev_1948",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_16",
+      "target": "sg_sephardi_community",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_16",
+      "target": "pl_golani",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_16",
+      "target": "pl_lower_city",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_16",
+      "target": "pl_wadi_salib",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_16",
+      "target": "pl_hadar",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_16",
+      "target": "pl_halisa",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_16",
+      "target": "pl_kibbutz_galuyot",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_16",
+      "target": "pl_yehuda_halevi",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_16",
+      "target": "a_card_15",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_16",
+      "target": "a_card_01",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_16",
+      "target": "pl_hadar",
+      "label": "compared_with"
+    },
+    {
+      "source": "a_card_16",
+      "target": "v_hist_jewish_origins",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_16",
+      "target": "v_symbolic_memory",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_16",
+      "target": "v_aes_stone",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_16",
+      "target": "v_community_identity",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_16",
+      "target": "v_hist_industry",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_17",
+      "target": "ev_ww1",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_17",
+      "target": "rl_hejaz_railway",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_17",
+      "target": "sg_mandate_gov",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_17",
+      "target": "sg_israel_railways",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_17",
+      "target": "a_card_12",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_17",
+      "target": "pl_railway_museum",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_17",
+      "target": "rl_hejaz_railway",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_17",
+      "target": "v_hist_industry",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_17",
+      "target": "v_tech_infrastructure",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_17",
+      "target": "v_aes_stone",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_17",
+      "target": "v_layers",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_17",
+      "target": "v_living_use",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_17",
+      "target": "v_ensemble",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_18",
+      "target": "p_kauffmann",
+      "label": "associated_with"
+    },
+    {
+      "source": "a_card_18",
+      "target": "pl_hadar",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_18",
+      "target": "pl_carmel",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_18",
+      "target": "sg_haifa_theatre",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_18",
+      "target": "pl_herzl",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_18",
+      "target": "v_landscape",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_18",
+      "target": "v_hist_urban_dev",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_18",
+      "target": "v_social_gathering",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_19",
+      "target": "ev_ww1",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_19",
+      "target": "pl_kibbutz_galuyot",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_19",
+      "target": "pl_lower_city",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_19",
+      "target": "a_card_12",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_19",
+      "target": "rl_hejaz_railway",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_19",
+      "target": "pl_shemen_beach",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_19",
+      "target": "pl_haifa_port",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_19",
+      "target": "v_hist_war",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_19",
+      "target": "v_artwork_mural",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_19",
+      "target": "v_social_gathering",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_19",
+      "target": "v_social_daily_life",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_19",
+      "target": "v_documentary",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_19",
+      "target": "v_aes_stone",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_19",
+      "target": "v_encounter",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_20",
+      "target": "ev_battle_halisa_1948",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_20",
+      "target": "sg_haganah",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_20",
+      "target": "sg_haifa_municipality",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_20",
+      "target": "p_gerstel",
+      "label": "associated_with"
+    },
+    {
+      "source": "a_card_20",
+      "target": "pl_herzl",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_20",
+      "target": "pl_rushmiya_bridge",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_20",
+      "target": "pl_wadi_rushmiya",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_20",
+      "target": "pl_hadar",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_20",
+      "target": "pl_halisa",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_20",
+      "target": "a_card_08",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_20",
+      "target": "pl_haifa_bay",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_20",
+      "target": "a_card_08",
+      "label": "compared_with"
+    },
+    {
+      "source": "a_card_20",
+      "target": "v_hist_war",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_20",
+      "target": "v_urban_topography",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_20",
+      "target": "v_documentary",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_20",
+      "target": "v_social_daily_life",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_20",
+      "target": "v_aes_modernism",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_21",
+      "target": "ev_1948",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_21",
+      "target": "pl_kibbutz_galuyot",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_21",
+      "target": "pl_lower_city",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_21",
+      "target": "pl_wadi_salib",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_21",
+      "target": "pl_muslim_cemetery",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_21",
+      "target": "a_card_12",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_21",
+      "target": "v_hist_war",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_21",
+      "target": "v_community_identity",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_21",
+      "target": "v_aes_stone",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_21",
+      "target": "v_social_gathering",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_21",
+      "target": "v_urban_junction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_22",
+      "target": "sg_haifa_municipality",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_22",
+      "target": "pl_golani",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_22",
+      "target": "a_card_12",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_22",
+      "target": "pl_haifa_port",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_22",
+      "target": "pl_wadi_salib",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_22",
+      "target": "pl_lower_city",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_22",
+      "target": "pl_hadar",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_22",
+      "target": "v_living_use",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_22",
+      "target": "v_aes_stone",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_22",
+      "target": "v_urban_junction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_22",
+      "target": "v_documentary",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_22",
+      "target": "v_rarity",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_22",
+      "target": "v_social_gathering",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_02",
+      "target": "sg_al_khalil_family",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_02",
+      "target": "sg_custodian",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_02",
+      "target": "pl_halisa",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_02",
+      "target": "pl_haifa_bay",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_02",
+      "target": "v_hist_war",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_02",
+      "target": "v_tech_infrastructure",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_02",
+      "target": "v_documentary",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_02",
+      "target": "v_rarity",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_24",
+      "target": "ev_1948",
+      "label": "influenced_by"
+    },
+    {
+      "source": "a_card_24",
+      "target": "sg_amidar",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_24",
+      "target": "pl_kibbutz_galuyot",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_24",
+      "target": "a_card_21",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_24",
+      "target": "pl_flea_market",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_24",
+      "target": "pl_wadi_salib",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_24",
+      "target": "pl_muslim_cemetery",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_24",
+      "target": "v_typology_central_hall",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_24",
+      "target": "v_tech_construction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_24",
+      "target": "v_hist_war",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_24",
+      "target": "v_urban_junction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_24",
+      "target": "v_layers",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_24",
+      "target": "v_social_daily_life",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_25",
+      "target": "v_tech_infrastructure",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_25",
+      "target": "v_hist_urban_dev",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_25",
+      "target": "v_aes_stone",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_25",
+      "target": "v_community_identity",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_25",
+      "target": "v_urban_junction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_25",
+      "target": "v_living_use",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_01",
+      "target": "pl_eastern_approaches",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_01",
+      "target": "v_tech_infrastructure",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_01",
+      "target": "v_social_daily_life",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_27",
+      "target": "sg_al_khalil_family",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_27",
+      "target": "sg_haifa_theatre",
+      "label": "used_by"
+    },
+    {
+      "source": "a_card_27",
+      "target": "pl_lower_city",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_27",
+      "target": "pl_wadi_salib",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_27",
+      "target": "v_hist_urban_dev",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_27",
+      "target": "v_layers",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_27",
+      "target": "v_aes_stone",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_27",
+      "target": "v_social_gathering",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_27",
+      "target": "v_urban_junction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_28",
+      "target": "p_gerstel",
+      "label": "associated_with"
+    },
+    {
+      "source": "a_card_28",
+      "target": "pl_hadar",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_28",
+      "target": "pl_wadi_salib",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_28",
+      "target": "pl_eastern_approaches",
+      "label": "located_in"
+    },
+    {
+      "source": "a_card_28",
+      "target": "v_aes_modernism",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_28",
+      "target": "v_hist_urban_dev",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_28",
+      "target": "v_social_gathering",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_28",
+      "target": "v_urban_junction",
+      "label": "expresses_value"
+    },
+    {
+      "source": "a_card_28",
+      "target": "v_living_use",
+      "label": "expresses_value"
+    }
+  ]
+}
