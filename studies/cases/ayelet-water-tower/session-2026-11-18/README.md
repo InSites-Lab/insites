@@ -44,7 +44,7 @@ Two files were uploaded at the start:
 
 | File | What it is | SHA-256 |
 |---|---|---|
-| [`ayelet-water-tower-documentation-without-assessment.pdf`](../ayelet-water-tower-documentation-without-assessment.pdf) | The 2014 documentation file of the tower without its three assessment chapters (Hebrew, 48 pages), in this case folder | `F72C8AD983556E3283B36E8E78B0C2CD97D85FE52B64EC64F449D5E2FC4DECC2` |
+| [`ayelet-water-tower-documentation-without-assessment.pdf`](../ayelet-water-tower-documentation-without-assessment.pdf) | The 2012 documentation file of the tower without its three assessment chapters (Hebrew, 48 pages; archival drawings appendix added 2016), in this case folder | `F72C8AD983556E3283B36E8E78B0C2CD97D85FE52B64EC64F449D5E2FC4DECC2` |
 | `amit-cohen-alef-2017-kfar-giladi-ayelet-hashachar.pdf` | A published article, cited here and not distributed in this repository: Amit-Cohen, I., & Alef, Y. (2017). Cultural built heritage in Kfar Giladi and Ayelet Hashachar: Shaping and preserving the identity of the two kibbutzim. *Horizons in Geography*, 91–92, 317–333 [in Hebrew]. https://www.jstor.org/stable/26598026 | `B0379123B0654BBFF0C77E4D49EC6A7ED9C006EAEB5A6276564B4BC6969F41B8` |
 
 What else entered the session:
