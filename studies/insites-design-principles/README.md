@@ -4,11 +4,11 @@ Evidence base and index for:
 
 > Alef, Y., & Shafriri, Y. *InSites: Design Principles for Integrating AI into Cultural Significance Assessment*. Submitted to Peer Community in Archaeology (CAA 2026 Proceedings, November 2026).
 
-This folder is a static research record archived in release `caa2026-v1.0` of [`InSites-Lab/insites`](../../README.md). The living *InSites* specification and setup instructions are in [`../../system/`](../../system/README.md) and [`../../docs/`](../../docs/README.md). Licences for specifications, runtime, documentation and research records are set out in [`../../LICENSING.md`](../../LICENSING.md).
+This folder is a static research record archived in release [`caa2026-v1.0.1`](https://github.com/InSites-Lab/insites/tree/caa2026-v1.0.1) of [`InSites-Lab/insites`](../../README.md), on Zenodo as [10.5281/zenodo.24689020](https://doi.org/10.5281/zenodo.24689020). The living *InSites* specification and setup instructions are in [`../../system/`](../../system/README.md) and [`../../docs/`](../../docs/README.md). Licences for specifications, runtime, documentation and research records are set out in [`../../LICENSING.md`](../../LICENSING.md).
 
 ## Index of materials by paper section
 
-| Paper section | Case / Study | Location in release `caa2026-v1.0` | Interactive views | Status & access |
+| Paper section | Case / Study | Location in release `caa2026-v1.0.1` | Interactive views | Status & access |
 |---|---|---|---|---|
 | 1, 3, 5 | *InSites* environment | [`system/`](../../system/README.md), [`docs/architecture.md`](../../docs/architecture.md), [`docs/extensions.md`](../../docs/extensions.md) | — | Open (`LICENSING.md`) |
 | 4.1–4.2 | Ayelet Hashachar water tower | [`studies/cases/ayelet-water-tower/`](../cases/ayelet-water-tower/README.md) (2012 documentation file) and [`session-2026-11-18/`](../cases/ayelet-water-tower/session-2026-11-18/README.md) (transcript, exported report, HTML artefacts) | [Knowledge Graph](https://insites-lab.github.io/demos/ayelet-water-tower-2026-11-18/kg-continued.html), continued after the session ([as produced in the session](https://insites-lab.github.io/demos/ayelet-water-tower-2026-11-18/kg.html)) · [Dashboard](https://insites-lab.github.io/demos/ayelet-water-tower-2026-11-18/dashboard.html) · [Semiotic Reading](https://insites-lab.github.io/demos/ayelet-water-tower-2026-11-18/semiotic-reading.html) | Open; Amit-Cohen & Alef (2017) cited, not redistributed |

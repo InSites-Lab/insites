@@ -5,7 +5,7 @@ Records of research done with [*InSites*](../README.md), an AI environment for c
 | Folder | What it is | State | Cite as |
 |---|---|---|---|
 | [`cases/`](cases/) | Heritage places on which *InSites* is tested | Grows as cases are added | |
-| [`insites-design-principles/`](insites-design-principles/) | Evidence base and index for *InSites: Design Principles for Integrating AI into Cultural Significance Assessment* (PCI Archaeology / CAA 2026) | Submitted | Release pending (`caa2026-v1.0`) |
+| [`insites-design-principles/`](insites-design-principles/) | Evidence base and index for *InSites: Design Principles for Integrating AI into Cultural Significance Assessment* (PCI Archaeology / CAA 2026) | Submitted | The tagged release [`caa2026-v1.0.1`](https://github.com/InSites-Lab/insites/tree/caa2026-v1.0.1), archived as [10.5281/zenodo.24689020](https://doi.org/10.5281/zenodo.24689020) |
 | [`heritage4.0-tuba-2026/`](heritage4.0-tuba-2026/) | Evidence base for the Heritage 4.0 paper, Florence 2026 | Static | The tagged snapshot [`v1.0.0`](https://github.com/InSites-Lab/insites/tree/v1.0.0) |
 | [`digital_heritage-course-study/`](digital_heritage-course-study/) | Course study with non-heritage students: the study in brief | The manuscript is under review | |
 | [`Cultural-InSites-Paper/`](Cultural-InSites-Paper/) | The archived specification used in that study | Static | The tagged snapshot [`cultural-insites-v1.0`](https://github.com/InSites-Lab/insites/tree/cultural-insites-v1.0/studies/Cultural-InSites-Paper) |
