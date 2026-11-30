@@ -1,0 +1,1172 @@
+{
+  "intake": {
+    "n": 28,
+    "contents": "28 survey records on 25 different sites: three sites were read twice (the Grand Mills, Hadar Cinema and the Police Workshops). One survey record is a reading of the whole neighbourhood rather than of a heritage asset, and one deals with a mill in Nazareth, outside the survey area. The types: commercial (8), industrial (6), residential (5), transport (2), religious (2), culture and leisure (2), urban ensemble, public garden and neighbourhood background. Every survey record includes a description, a significance assessment, a Genius Loci and recommendations; 26 include a comparison, 14 attach a document, and together they contain 173 photographs and 132 historical images.",
+    "depth": "Rich"
+  },
+  "collectionReading": "The collection is read mostly along a single axis: Hativat Golani Road (the historic Nazareth Road) and Kibbutz Galuyot Street, from Haifa East Station to al-Mi'ari Junction, with an arm to Yehuda HaLevi Street and Wadi Salib and a few survey records in the adjacent neighbourhoods: Hadar, Halisa and Bat Galim. Most prominent of all is the gap between condition and use: 12 survey records classify the site as stable, but most of the sites in the collection are abandoned or partly in use, and only a handful operate today for their original purpose. The Mandate period dominates (21 survey records), the Ottoman layer appears in 11, and the statehood period appears in most survey records as a period of change of use and abandonment more than as a period of construction. Historical and aesthetic value appear in almost every survey record and social value in most of them, while spiritual value is marked only once, and, of all places, in the background record on the neighbourhood, not in the survey records of the mosque and the synagogue themselves. Three sites were read twice, and the difference between the readings (the experience of the \"threshold courtyard\" versus the dialogue of form with ICI House, for example) is a finding in its own right. The recommendations repeat the same approaches: conservation in situ in almost every survey record, conversion to a new use in most of them, statutory protection in only seven.",
+  "collectionSummary": {
+    "narrative": "Twenty-eight readings of twenty-five sites portray a district that is read from two directions. On one side, a neighbourhood that preceded the infrastructure: stone houses of Jews from Syria and Lebanon from 1891, which were swallowed by the railway, the port and the industry that came after them. On the other, a street that the infrastructure created: a mosque with a commercial storey, the headquarters of a British company, workshops, a wayside café and a cinema designed for the Arab bourgeoisie. The collection documents two waves of departure, of Jewish residents in the 1920s and 1930s and of Arab residents in 1948, each as a detail in the history of a single building; most of the sites are today abandoned or partly in use, and social value is often phrased in the language of memory. Facing them stands a small group of sites that operate for their intended purpose: a mill, a mosque, a synagogue, a roasting house, railway buildings, a garden, and the survey records read in them a continuity of use in which it is the use that sustains the material. Layers of periods in one body recur as a value, and the central-hall house appears as a Jewish house, as an Arab house, as an apartment building and as the basis of a company headquarters. The recommendations repeat the same approaches: conservation in situ in almost every survey record, conversion in most of them, statutory protection in a handful. The collection is almost silent on the voices of those who left, on those who work in the area today and on the space between the buildings.",
+    "patterns": [
+      "The Mandate period dominates (21 survey records); the Ottoman layer in 11; the statehood period (12 survey records for 1948–1970, 10 from 1970) appears mostly as a period of change of use and abandonment, and actual construction only in the mills' silos and in the opening of the cinema.",
+      "Historical value in every survey record, aesthetic in 25, social in 21; spiritual value is marked only once, in the background record on the neighbourhood, and not in the survey records of the mosque and the synagogue themselves.",
+      "12 survey records classify the site as stable, but most of the sites are abandoned or partly in use: stability is not use.",
+      "In most cases the comparison is by contrast (19 of 26): the site is defined through what it is not.",
+      "23 survey records say something about the district as a whole, in two registers: primacy (the first Jewish neighbourhood outside the walls, a crossroads) and decline (disconnection, neglect, a garage district).",
+      "Ten of the 28 survey records mark 1948 as a change in the building's history; four mark a departure of Jewish residents as early as the 1920s and 1930s.",
+      "Conservation in situ in almost every survey record (26) and conversion to a new use in most of them (22); statutory protection in only seven.",
+      "In several survey records the Genius Loci is read as a contrast: a busy street versus a quiet courtyard, commerce versus prayer, silos versus the original building."
+    ],
+    "gaps": [
+      "Voices: the Arab-Palestinian community appears in the survey records as commissioner, builder and property owner (the al-Halil family, the mosque and the waqf, Café Israel, the al-Nasser Cinema), and in the transition of 1948 mainly in administrative language: owners who abandoned their property, the Custodian, Amidar. There is no direct testimony in the collection from those who left, in 1948 or in the 1920s and 1930s, and oral testimonies of former users, from any community, are almost absent.",
+      "Those who are in the area today, the garage workers and craftspeople, the merchants and the homeless people mentioned in two survey records, are not heard; one survey record recommends collecting such testimonies, none collected them.",
+      "Periods: the Ottoman layer of the Lower City before 1891 is represented by the al-Pasha compound almost alone, and the statehood period appears as abandonment and not as construction.",
+      "Types: there is no survey record on the wholesale market, on the active craft workshops and garages, on the Muslim cemetery or on the street itself; inhabited housing appears in only two survey records.",
+      "Open space and landscape: only one garden, and not a single wadi as a site, even though Wadi Rushmiya and Wadi Salib appear as anchors of place in many survey records.",
+      "The space between the sites, the urban continuum, the pavements and the courtyards, is hardly read; most survey records stop at the plot boundary, and Café Israel, the mosque and the warehouses opposite ICI are the exceptions that read the junction itself.",
+      "Statutory status: most survey records do not state whether the site is listed for conservation; six state a listing or inclusion in a conservation area, and one finds that the site is not listed."
+    ],
+    "distinctives": [
+      "The junction opposite ICI House is read three times, from within two buildings: two readings of the Police Workshops see in them a threshold courtyard that closes itself off from the junction, and an industrial building in the International Style whose concave façade answers ICI House; and the warehouse building opposite reads it as a rounded urban square, which it and ICI House frame together.",
+      "A mural from the First World War that has remained inside a working roasting house (the Zahrat al-Sham Hotel).",
+      "A \"natural experiment\" of two typologically identical buildings in the same frontage, one renovated and one not (6 and 8 Hativat Golani Road).",
+      "One building that carries two narratives: the Committee of the Arab Neighbourhoods and the headquarters of the al-Najjada organisation, a focus of battle in 1948, and today a synagogue and housing.",
+      "A cinema designed as \"al-Nasser\" for the Arab bourgeoisie and opened as \"Hadar\" for North African immigrants, and read twice.",
+      "A flour mill that the collection reads as a hundred-year continuity of use and at the same time as a closed factory, visually blocked off from the city."
+    ]
+  },
+  "themes": [
+    {
+      "id": "th1",
+      "label": "Layers and periods in one body",
+      "description": "Buildings in which two or more periods are read together, and the relation between them, not a single layer, is what the survey record identifies as the value: Ottoman stone under Mandate concrete, layers of commemoration on an original frame, commerce under prayer.",
+      "sites": [
+        "card_07",
+        "card_24",
+        "card_15",
+        "card_27",
+        "card_09",
+        "card_21",
+        "card_12",
+        "card_10"
+      ],
+      "evidence": {
+        "card_07": {
+          "quote": "It is precisely the contrast and dialogue between the layers that is the site's central value.",
+          "quote_he": "דווקא הניגוד והדיאלוג בין השכבות הוא הערך המרכזי של האתר.",
+          "field": "recommendations"
+        },
+        "card_24": {
+          "quote": "Its capacity to enable the reading of the time layers of Wadi Salib through the architecture and the space",
+          "quote_he": "ביכולתו לאפשר את קריאת שכבות הזמן של ואדי סאליב דרך האדריכלות והמרחב",
+          "field": "cbsa"
+        },
+        "card_15": {
+          "quote": "The building preserves a continuity of time layers, starting from the original frame of 1906.",
+          "quote_he": "המבנה משמר רצף של שכבות זמן, החל מהשלד המקורי משנת 1906",
+          "field": "cbsa"
+        },
+        "card_27": {
+          "quote": "This continuity makes it possible to identify in the compound not only the Ottoman stage in which it was built",
+          "quote_he": "רצף זה מאפשר לזהות במתחם לא רק את השלב העות'מאני שבו הוקם",
+          "field": "cbsa"
+        },
+        "card_09": {
+          "quote": "Evidence of a transitional period combining the traditional craft of stone dressing and ironwork with modern reinforced-concrete technology.",
+          "quote_he": "עדות לתקופת מעבר המשלבת בין אומנות סתתות אבן ופרזול מסורתיים לבין טכנולוגיית בטון מזוין מודרנית.",
+          "field": "cbsa"
+        },
+        "card_21": {
+          "quote": "Its architectural value derives from the meeting between tradition and modernity and from the combination of different functions in the same building",
+          "quote_he": "ערכו האדריכלי נובע מן המפגש בין מסורת לבין מודרניות ומן השילוב בין פונקציות שונות באותו מבנה",
+          "field": "cbsa"
+        },
+        "card_12": {
+          "quote": "The compound represents infrastructure and transport architecture from the period of transition between Ottoman construction and European-industrial influences at the beginning of the 20th century.",
+          "quote_he": "המתחם מייצג אדריכלות תשתית ותחבורה מתקופת המעבר בין הבנייה העות׳מאנית לבין השפעות אירופיות־תעשייתיות בראשית המאה ה־20",
+          "field": "cbsa"
+        },
+        "card_10": {
+          "quote": "The building represents a transitional period in Mandate-era Haifa: a combination of traditional stone construction and the latest technologies of that period.",
+          "quote_he": "המבנה מייצג תקופת מעבר בחיפה המנדטורית: שילוב בין בנייה מסורתית באבן לבין טכנולוגיות חדישות לאותה תקופה",
+          "field": "cbsa"
+        }
+      }
+    },
+    {
+      "id": "th2",
+      "label": "Infrastructure as a generator of place: railway, port and Nazareth Road",
+      "description": "The survey records explain the existence of many of the sites through their proximity to the station, the railway line, the port or Nazareth Road; the infrastructure is the reason for the location, for the period of construction and for the industrial character of the street.",
+      "sites": [
+        "card_12",
+        "card_17",
+        "card_11",
+        "card_22",
+        "card_01",
+        "card_26",
+        "card_05",
+        "card_07",
+        "card_06"
+      ],
+      "evidence": {
+        "card_12": {
+          "quote": "In this way the railway system was one of the factors that shaped Haifa's regional standing and the development of the Lower City and the port area",
+          "quote_he": "בכך הייתה מערכת הרכבת אחד הגורמים שעיצבו את מעמדה האזורי של חיפה ואת התפתחות העיר התחתית וסביבת הנמל",
+          "field": "cbsa"
+        },
+        "card_17": {
+          "quote": "Haifa East railway station was for decades one of the important operational centres of the railway network in the country",
+          "quote_he": "תחנת רכבת חיפה מזרח הייתה במשך עשרות שנים אחד המרכזים התפעוליים החשובים של רשת הרכבות בארץ",
+          "field": "description"
+        },
+        "card_11": {
+          "quote": "a central historic road junction that connected the Lower City to the city of Nazareth, the Hejaz Railway line and Haifa Port",
+          "quote_he": "צומת דרכים היסטורי מרכזי שחיבר את העיר התחתית לעיר נצרת, מסילת הרכבת החיג'אזית ונמל חיפה",
+          "field": "description"
+        },
+        "card_22": {
+          "quote": "It stands at a key historical point: on the axis of the Nazareth Road, which linked Haifa Port to the east of the country",
+          "quote_he": "ניצב בנקודת מפתח היסטורית: על ציר דרך נצרת, שקישר את נמל חיפה למזרח הארץ",
+          "field": "cbsa"
+        },
+        "card_01": {
+          "quote": "The strategic location of the factory, adjacent to the old port, the wholesale market and the Mandate railway line",
+          "quote_he": "מיקומו האסטרטגי של המפעל, בצמוד לנמל הישן, השוק הסיטונאי ומסילת הרכבת המנדטורית",
+          "field": "cbsa"
+        },
+        "card_26": {
+          "quote": "Its location close to Haifa Port and to the system of railway lines strengthened the link between industry, transport and commerce",
+          "quote_he": "מיקומו בסמוך לנמל חיפה ולמערך מסילות הרכבת חיזק את הקשר בין התעשייה, התחבורה והמסחר",
+          "field": "cbsa"
+        },
+        "card_05": {
+          "quote": "This axis connected the Lower City, Haifa Port, the Bat Galim neighbourhood and the main road north to Acre",
+          "quote_he": "ציר זה חיבר בין העיר התחתית, נמל חיפה, שכונת בת גלים והדרך הראשית צפונה לעכו",
+          "field": "description"
+        },
+        "card_07": {
+          "quote": "The development of the area was linked to the establishment of the Hejaz Railway station (1905) and intensified under the British Mandate",
+          "quote_he": "התפתחות האזור נקשרה בהקמת תחנת הרכבת החיג'אזית (1905) והתעצמה תחת המנדט הבריטי",
+          "field": "description"
+        },
+        "card_06": {
+          "quote": "At that time the city experienced a significant development boom following the construction of Haifa Port and its opening in 1933",
+          "quote_he": "באותה תקופה חוותה העיר תנופת פיתוח משמעותית בעקבות הקמת נמל חיפה ופתיחתו בשנת 1933",
+          "field": "description"
+        }
+      }
+    },
+    {
+      "id": "th3",
+      "label": "1948: change of hands, fire, absentee property",
+      "description": "Ten of the 28 survey records mark 1948 as a change of ownership, audience or use: the Custodian, Amidar, new entrepreneurs, battle, fire and closure. The survey records describe this each on its own, as a fact in the building's history.",
+      "sites": [
+        "card_23",
+        "card_24",
+        "card_08",
+        "card_15",
+        "card_21",
+        "card_20",
+        "card_02",
+        "card_01",
+        "card_10",
+        "card_16"
+      ],
+      "evidence": {
+        "card_23": {
+          "quote": "Following the war and the abandonment by the Arab population, the building passed to the Custodian of Absentee Property.",
+          "quote_he": "בעקבות המלחמה ונטישת האוכלוסייה הערבית, המבנה עבר לידי האפוטרופוס לנכסי נפקדים.",
+          "field": "description"
+        },
+        "card_24": {
+          "quote": "After the 1948 war the building was abandoned by its owner, passed to the management of the Amidar company and was settled by new immigrants.",
+          "quote_he": "לאחר מלחמת 1948 ננטש המבנה על ידי בעליו, עבר לניהול חברת עמידר ואוכלס בעולים חדשים.",
+          "field": "description"
+        },
+        "card_08": {
+          "quote": "It served as the headquarters of the al-Najjada organisation in 1948, and afterwards was declared absentee property and transferred to municipal ownership.",
+          "quote_he": "שימש כמטה ארגון הנג'אדה ב-1948, ולאחר מכן הוכרז כנכסי נפקדים והועבר לבעלות עירונית.",
+          "field": "cbsa"
+        },
+        "card_15": {
+          "quote": "The building survived the events of 1929, and survived a severe fire in the War of Independence in 1948.",
+          "quote_he": "המבנה שרד את מאורעות תרפ\"ט (1929), שרד שריפה קשה במלחמת העצמאות ב-1948",
+          "field": "cbsa"
+        },
+        "card_21": {
+          "quote": "In the 1948 war the mosque was closed and abandoned for a period",
+          "quote_he": "מלחמת 1948 נסגר המסגד וננטש לתקופה",
+          "field": "description"
+        },
+        "card_20": {
+          "quote": "From it a platoon of the Carmeli Brigade set out for the decisive battle for the capture of \"al-Najjada House\"",
+          "quote_he": "ממנו יצאה מחלקה של חטיבת כרמלי לקרב המכריע על כיבוש \"בית הנג'אדה\"",
+          "field": "description"
+        },
+        "card_02": {
+          "quote": "Its construction was halted following the events of the War of Independence, and after the war it was transferred to Jewish entrepreneurs",
+          "quote_he": "בנייתו הופסקה בעקבות אירועי מלחמת העצמאות, ולאחר המלחמה הועבר ליזמים יהודים",
+          "field": "description"
+        },
+        "card_01": {
+          "quote": "including the factory standing under fire in the War of Independence in 1948 and emergency supply to the city",
+          "quote_he": "כולל עמידת המפעל תחת אש במלחמת העצמאות ב-1948 ואספקת חירום לעיר",
+          "field": "cbsa"
+        },
+        "card_10": {
+          "quote": "What makes it unique among other central-hall houses in the city is its association with the Jewish community and the fact that it is one of the few that survived in an area that was largely destroyed.",
+          "quote_he": "ייחודו מול בתי חלל מרכזי אחרים בעיר טמון בשיוכו לקהילה היהודית ובכך שהוא בין הבודדים ששרדו במרחב שנחרב ברובו.",
+          "field": "cbsa"
+        },
+        "card_16": {
+          "quote": "and after the War of Independence most of the buildings were abandoned and neglected.",
+          "quote_he": "ואחרי מלחמת העצמאות מרבית המבנים ננטשו והוזנחו",
+          "field": "description"
+        }
+      }
+    },
+    {
+      "id": "th4",
+      "label": "Continuity of use: ongoing use as a value",
+      "description": "Sites whose value the survey record identifies precisely in the fact that they still operate: milling, prayer, trade, railway work, a garden. The use is presented as what sustains the material, and not as a threat to it.",
+      "sites": [
+        "card_01",
+        "card_26",
+        "card_15",
+        "card_21",
+        "card_19",
+        "card_17",
+        "card_18",
+        "card_28",
+        "card_22"
+      ],
+      "evidence": {
+        "card_01": {
+          "quote": "This is not yet another historical building converted into a workspace or a commercial space, but a site that has continued to function for its original purpose for a hundred years",
+          "quote_he": "זהו אינו עוד מבנה היסטורי שהוסב לחלל עבודה או מסחר, אלא אתר שממשיך לתפקד בייעודו המקורי כבר מאה שנה",
+          "field": "geniusLoci"
+        },
+        "card_26": {
+          "quote": "The continuity of use as a factory for producing flour particularly strengthens the authenticity of the site",
+          "quote_he": "רציפות השימוש כמפעל לייצור קמח מחזקת במיוחד את האותנטיות של האתר",
+          "field": "cbsa"
+        },
+        "card_15": {
+          "quote": "Despite the shrinking of the Jewish population in the neighbourhood and the demographic changes, the synagogue's partial activity attests to a living continuity.",
+          "quote_he": "על אף הצטמצמות האוכלוסייה היהודית בשכונה והשינויים הדמוגרפיים, פעילותו החלקית של בית הכנסת מעידה על המשכיות חיה",
+          "field": "cbsa"
+        },
+        "card_21": {
+          "quote": "It continues to serve as an active place of prayer and a space of meeting, belonging and memory for the Muslim community in Haifa",
+          "quote_he": "ממשיך לשמש מקום תפילה פעיל ומרחב של מפגש, שייכות וזיכרון עבור הקהילה המוסלמית בחיפה",
+          "field": "cbsa"
+        },
+        "card_19": {
+          "quote": "Its local value derives from the fact that the painting was not moved to a museum but remained within an everyday place that continues to be part of the street and the community",
+          "quote_he": "ערכו המקומי נובע מכך שהציור לא הועבר למוזיאון, אלא נשאר בתוך מקום יומיומי שממשיך להיות חלק מהרחוב ומהקהילה",
+          "field": "cbsa"
+        },
+        "card_17": {
+          "quote": "In this way the connection is preserved between their historical purpose as service buildings of the railway system and their present use as part of railway activity.",
+          "quote_he": "כך נשמר הקשר בין ייעודם ההיסטורי כמבני שירות של מערכת הרכבת לבין השימוש העכשווי שלהם כחלק מהפעילות הרכבתית",
+          "field": "cbsa"
+        },
+        "card_18": {
+          "quote": "and its social value derives from its continued function as a public space and a community meeting place over the years",
+          "quote_he": "וערכו החברתי נובע מהמשך תפקודו כמרחב ציבורי ומקום מפגש קהילתי לאורך השנים",
+          "field": "cbsa"
+        },
+        "card_28": {
+          "quote": "The building is not only evidence of a historical period, but a living cultural asset",
+          "quote_he": "המבנה אינו רק עדות לתקופה היסטורית, אלא נכס תרבותי חי",
+          "field": "cbsa"
+        },
+        "card_22": {
+          "quote": "On the ground floor there operates a shop selling religious articles, which continues a commercial continuity of about a hundred years.",
+          "quote_he": "בקומת הקרקע פועלת חנות תשמישי קדושה, המהווה המשך לרציפות מסחרית בת כמאה שנים.",
+          "field": "cbsa"
+        }
+      }
+    },
+    {
+      "id": "th5",
+      "label": "Abandonment as a permanent condition",
+      "description": "Most of the sites in the collection are empty, sometimes for decades: peeling plaster, exposed reinforcement, invasive vegetation, fires, waste and intrusions. The neglect is described as an ongoing condition in which the district finds itself, not as an event.",
+      "sites": [
+        "card_02",
+        "card_23",
+        "card_03",
+        "card_04",
+        "card_06",
+        "card_07",
+        "card_10",
+        "card_05",
+        "card_13",
+        "card_20",
+        "card_11",
+        "card_16"
+      ],
+      "evidence": {
+        "card_02": {
+          "quote": "The neglected state of the building is expressed in the crumbling of parts of the envelope, wear of the finishing materials, exposed openings",
+          "quote_he": "המצב המוזנח של המבנה בא לידי ביטוי בהתפוררות חלקים מן המעטפת, שחיקה של חומרי הגמר, פתחים חשופים",
+          "field": "description"
+        },
+        "card_23": {
+          "quote": "Its façades are peeling and covered in graffiti, the iron railings are rusty, its windows have been sealed or broken into, and vegetation clings to its walls.",
+          "quote_he": "חזיתותיו מתקלפות ומלאות בכתובות גרפיטי, מעקות הברזל חלודים, חלונותיו נאטמו או נפרצו, וצמחייה נאחזת בקירותיו.",
+          "field": "description"
+        },
+        "card_03": {
+          "quote": "Its open surroundings today, the adjacent flight of stairs and the disconnection from the continuous built-up area emphasise its presence in the landscape, but also the loss of the historic fabric that surrounded it",
+          "quote_he": "סביבתו הפתוחה כיום, גרם המדרגות הסמוך והניתוק מן הבינוי הרציף מדגישים את נוכחותו בנוף, אך גם את אובדן הרקמה ההיסטורית שסבבה אותו",
+          "field": "cbsa"
+        },
+        "card_04": {
+          "quote": "The physical condition of parts of the building is unstable because of damp, corrosion, fire, loss of openings, accumulation of waste and invasive vegetation",
+          "quote_he": "מצבם הפיזי של חלקים במבנה מעורער בשל רטיבות, קורוזיה, שריפה, אובדן פתחים, הצטברות פסולת וצמחייה פולשנית",
+          "field": "cbsa"
+        },
+        "card_06": {
+          "quote": "The place suffers from intrusions and is sometimes used as a shelter by homeless people.",
+          "quote_he": "המקום סובל מפלישות ומשמש לעיתים כמחסה לחסרי בית.",
+          "field": "cbsa"
+        },
+        "card_07": {
+          "quote": "The building survived as a whole, including the horizontal cornices, but its physical condition is unstable",
+          "quote_he": "המבנה שרד כמכלול, לרבות הקרניזים האופקיים, אך מצבו הפיזי מעורער",
+          "field": "description"
+        },
+        "card_10": {
+          "quote": "The building was inhabited until around the 1970s and has since been abandoned and stands empty.",
+          "quote_he": "הבניין היה מאוכלס עד סביבות שנות ה-70 ומאז ננטש ועומד ריק.",
+          "field": "description"
+        },
+        "card_05": {
+          "quote": "It shows signs of ageing and neglect. Some of the original elements have been altered or damaged over the years",
+          "quote_he": "ניכרים בו סימני התיישנות והזנחה. חלק מהאלמנטים המקוריים שונו או נפגעו לאורך השנים",
+          "field": "description"
+        },
+        "card_13": {
+          "quote": "Over the years it was abandoned and its condition deteriorated badly because of damp penetration and even a fire that broke out in it",
+          "quote_he": "עם השנים הוא ננטש ומצבו הידרדר קשות בשל חדירת רטיבות ואף שריפה שפרצה בו",
+          "field": "description"
+        },
+        "card_20": {
+          "quote": "Today, Beit HaTa'asiya (Industry House) is neglected, there is no industrial, commercial or office use in it whatsoever, as was originally intended for it.",
+          "quote_he": "כיום, בית התעשיה מוזנח, אין בו שום שימוש תעשייתי, מסחרי, או משרדי כמו שיועד לו במקור.",
+          "field": "description"
+        },
+        "card_11": {
+          "quote": "suffers from severe wear, peeling plaster, corrosion of the exposed reinforcing steel and broken windows",
+          "quote_he": "סובלת מבלאי קשה, התקלפות טיח, קורוזיה של ברזל הזיון חשוף וחלונות שבורים",
+          "field": "description"
+        },
+        "card_16": {
+          "quote": "The neighbourhood today is in a neglected state, with most of the buildings in it abandoned and not in use",
+          "quote_he": "השכונה כיום נמצאת במצב מוזנח, שמרבית המבנים בה נטושים ולא בשימוש",
+          "field": "description"
+        }
+      }
+    },
+    {
+      "id": "th6",
+      "label": "Central-hall house as a shared language",
+      "description": "The same type, rooms around a central hall, appears as a Jewish house, as an Arab house, as an apartment building, as the basis of a British company headquarters and as a liwan house on the seashore. The survey records identify it separately, and only the collection shows the continuity.",
+      "sites": [
+        "card_03",
+        "card_07",
+        "card_09",
+        "card_10",
+        "card_24",
+        "card_13"
+      ],
+      "evidence": {
+        "card_03": {
+          "quote": "Therefore features of a central-hall house can be identified in the building",
+          "quote_he": "לכן ניתן לזהות במבנה מאפיינים של בית חלל מרכזי",
+          "field": "cbsa"
+        },
+        "card_07": {
+          "quote": "It is tangible, physical and material evidence of the transition between traditional Ottoman construction and the industrialisation and modernisation of the British Mandate period.",
+          "quote_he": "הוא מהווה עדות מוחשית, פיזית וחומרית למעבר שבין הבנייה העות'מנית המסורתית לבין התיעוש והמודרניזציה של תקופת המנדט הבריטי.",
+          "field": "cbsa"
+        },
+        "card_09": {
+          "quote": "Compared with the buildings defined in the Wadi Nisnas survey as central-hall houses, 18 Ibn Gabirol Street does not represent the family model",
+          "quote_he": "בהשוואה למבנים המוגדרים בסקר ואדי ניסנאס כבתי חלל מרכזי, אבן גבירול 18 אינו מייצג את הדגם המשפחתי",
+          "field": "cbsa"
+        },
+        "card_10": {
+          "quote": "Compared with the traditional central-hall houses in Wadi Salib, the uniqueness of Moshe Hayun House lies in its having been built by Jews in a Jewish neighbourhood",
+          "quote_he": "לעומת בתי החלל המרכזי המסורתיים בוואדי סאליב, ייחודו של בית משה חיון טמון בכך שנבנה על ידי יהודים בשכונה יהודית",
+          "field": "cbsa"
+        },
+        "card_24": {
+          "quote": "The building represents an urban variation of the central-hall house typology, which was widespread in urban Arab construction",
+          "quote_he": "המבנה מייצג וריאציה עירונית של טיפולוגיית בית החלל המרכזי, שהייתה נפוצה בבנייה הערבית העירונית",
+          "field": "cbsa"
+        },
+        "card_13": {
+          "quote": "Architecturally it represents a unique example of the typology of the traditional liwan house, which combines Eastern building characteristics with the modern planning principles of the Bat Galim neighbourhood.",
+          "quote_he": "מבחינה אדריכלית הוא מייצג דוגמה ייחודית לטיפולוגיית בית ליוואן מסורתי, המשלב מאפייני בנייה מזרחיים עם עקרונות התכנון המודרני של שכונת בת גלים",
+          "field": "cbsa"
+        }
+      }
+    },
+    {
+      "id": "th7",
+      "label": "Corner and junction: the building that defines the street",
+      "description": "Urban value is often phrased through the corner: concave façades that converse with each other, a café at the junction, a shop on the corner of two streets, a market on a triangular plot. It is the building that creates the public space, not the other way round.",
+      "sites": [
+        "card_06",
+        "card_11",
+        "card_05",
+        "card_22",
+        "card_24",
+        "card_28",
+        "card_04",
+        "card_08",
+        "card_02"
+      ],
+      "evidence": {
+        "card_06": {
+          "quote": "Its concave façade was designed specifically to respond to the façade (also concave) of ICI House standing opposite.",
+          "quote_he": "החזית הקעורה שלו תוכננה במיוחד כדי להגיב לחזית (הקעורה אף היא) של בית ICI הניצב ממול.",
+          "field": "cbsa"
+        },
+        "card_11": {
+          "quote": "The rounded façade and the corner junction create an open, square-like forecourt that offers a pause in front of the entrances and redefines the street edge.",
+          "quote_he": "החזית המעוגלת והמפגש הפינתי יוצרים רחבה פתוחה דמוית כיכר המעניקה הפוגה מול הכניסות ומגדירה מחדש את דופן הרחוב",
+          "field": "cbsa"
+        },
+        "card_05": {
+          "quote": "The building's urban value derives from its location at the meeting of traffic axes and central urban foci",
+          "quote_he": "ערכו האורבני של המבנה נובע ממיקומו במפגש בין צירי תנועה ומוקדים עירונים מרכזיים",
+          "field": "cbsa"
+        },
+        "card_22": {
+          "quote": "The small corner street was formerly called Station Street because of its proximity to the old railway station",
+          "quote_he": "הרחוב הפינתי הקטן נקרא בעבר Station Street בשל סמיכותו לתחנת הרכבת הישנה",
+          "field": "description"
+        },
+        "card_24": {
+          "quote": "The building's urban value derives from its location at the meeting point of Shivat Tzion Street and Kibbutz Galuyot Street",
+          "quote_he": "ערכו האורבני של המבנה נובע ממיקומו בנקודת המפגש בין רחוב שיבת ציון לרחוב קיבוץ גלויות",
+          "field": "cbsa"
+        },
+        "card_28": {
+          "quote": "Its location at a central urban junction, between Sirkin Street and Wadi Salib, strengthened its role as a focal point linking different neighbourhoods and populations",
+          "quote_he": "מיקומו בצומת עירוני מרכזי, בין רחוב סירקין לוואדי סאליב, חיזק את תפקידו כמוקד המקשר בין שכונות ואוכלוסיות שונות",
+          "field": "cbsa"
+        },
+        "card_04": {
+          "quote": "It derives from the way the building responds to its location at the junction: the curved edge follows the street, while its wings enclose an inner working yard",
+          "quote_he": "נובע מן האופן שבו המבנה מגיב למיקומו בצומת: הדופן המעוגלת מלווה את הרחוב, בעוד אגפיו מקיפים חצר עבודה פנימית",
+          "field": "cbsa"
+        },
+        "card_08": {
+          "quote": "Its strategic location at the bend of HaGiborim Street (formerly Salah al-Din) at the eastern entrance to Haifa makes it a visual anchor",
+          "quote_he": "מיקומו האסטרטיגי על סיבוב רחוב הגיבורים(סלאח א-דין בעבר) בכניסה המזרחית של חיפה הופך אותו לעוגן חזותי",
+          "field": "cbsa"
+        },
+        "card_02": {
+          "quote": "The site is located in a position with the potential for renewed connection between streets, neighbourhoods and communities",
+          "quote_he": "האתר נמצא במיקום בעל פוטנציאל לחיבור מחודש בין רחובות, שכונות וקהילות",
+          "field": "cbsa"
+        }
+      }
+    },
+    {
+      "id": "th8",
+      "label": "Community that left, memory that stayed",
+      "description": "In many survey records social value is phrased in the past tense or in the language of memory: the community that built, prayed, spent its leisure or worked in the place is no longer there, and the building is read as evidence of those who are gone.",
+      "sites": [
+        "card_16",
+        "card_10",
+        "card_15",
+        "card_08",
+        "card_23",
+        "card_05",
+        "card_02",
+        "card_03"
+      ],
+      "evidence": {
+        "card_16": {
+          "quote": "bridges the loss of the physical fabric and embodies the symbolic survival of the community of those who came from Syria and Lebanon.",
+          "quote_he": "מגשר על אובדן הרקמה הפיזית ומגלם את הישרדותה הסמלית של קהילת יוצאי סוריה ולבנון",
+          "field": "cbsa"
+        },
+        "card_10": {
+          "quote": "Today it has great cultural importance as almost the only memory of the community that lived in the area.",
+          "quote_he": "כיום יש לו חשיבות תרבותית רבה כזיכרון כמעט יחיד לקהילה שחיה באזור.",
+          "field": "cbsa"
+        },
+        "card_15": {
+          "quote": "The survival of historic religious buildings depends not only on their historical or architectural importance, but above all on the existence of a supporting community",
+          "quote_he": "הישרדותם של מבני דת היסטוריים אינה תלויה רק בחשיבותם ההיסטורית או האדריכלית, אלא בעיקר בקיומה של קהילה תומכת",
+          "field": "cbsa"
+        },
+        "card_08": {
+          "quote": "and its historical significance derives also from the meeting of these two narratives in one place.",
+          "quote_he": "והמשמעות ההיסטורית שלו נובעת גם מהמפגש בין שני הנרטיבים האלה במקום אחד.",
+          "field": "description"
+        },
+        "card_23": {
+          "quote": "The population in the area changed and the place was abandoned, which also erodes the memory and the tradition of the legendary Hadar Cinema",
+          "quote_he": "האוכלוסייה באזור השתנתה והמקום ננטש, מה ששוחק גם את הזיכרון והמסורת של קולנוע הדר המיתולוגי",
+          "field": "cbsa"
+        },
+        "card_05": {
+          "quote": "The human feeling that pervaded the area, as bustling, full of life and society, no longer exists at all",
+          "quote_he": "התחושה האנושית שפקדה את האזור כתוסס, מלא חיים וחברה אינה קיימת עוד כלל",
+          "field": "geniusLoci"
+        },
+        "card_02": {
+          "quote": "The remains of the building create a Genius Loci that evokes nostalgia and a sense of loss",
+          "quote_he": "שרידי המבנה ייצר רוח המקום המשרה נוסטלגיה, ותחושת אובדן",
+          "field": "cbsa"
+        },
+        "card_03": {
+          "quote": "The house is part of the memory of a neighbourhood in which Jewish communities of Sephardi origin lived and religious institutions operated",
+          "quote_he": "הבית הוא חלק מזיכרונה של שכונה שבה חיו קהילות יהודיות ממוצא ספרדי ופעלו מוסדות דת",
+          "field": "cbsa"
+        }
+      }
+    }
+  ],
+  "significancePremises": [
+    {
+      "id": "p1",
+      "title": "Infrastructure that created a street and swallowed a neighbourhood",
+      "statement": "The collection holds two chronologies that no survey record sets against each other. The Ard al-Yahud neighbourhood was founded in 1891, before the railway station (1904) and the modern port, and was swallowed by the infrastructure and the industry that came after it. Most of the sites on the Hativat Golani axis, on the other hand, a mill, a company headquarters, workshops, a mosque, a café and a cinema, were built between 1911 and 1948 around the infrastructure and thanks to it. The same junction erased a neighbourhood and created a street.",
+      "sites": [
+        "card_16",
+        "card_10",
+        "card_12",
+        "card_07",
+        "card_11",
+        "card_22",
+        "card_06",
+        "card_03"
+      ],
+      "evidence": [
+        {
+          "siteId": "card_16",
+          "quote": "The location of Ard al-Yahud on the Wadi Salib plain placed it in direct encounter with the development of heavy industry and the railway infrastructure",
+          "quote_he": "מיקומה של ארד אל-יהוד במישור ואדי סאליב מיצב אותה במפגש ישיר מול פיתוח התעשייה הכבדה ותשתיות הרכבת",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_16",
+          "quote": "The uniqueness of Ard al-Yahud stems precisely from its being a pioneer that was caught in conflict and destroyed, unlike the neighbourhoods that succeeded",
+          "quote_he": "ייחודה של ארד אל-יהוד נובע דווקא מהיותה חלוצה שנקלעה לקונפליקט ונהרסה, בניגוד לשכונות שהצליחו",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_10",
+          "quote": "the first Jewish neighbourhood built in 1891 outside the walls of the city of Haifa",
+          "quote_he": "השכונה היהודית הראשונה שנבנתה בשנת 1891 מחוץ לחומות העיר חיפה",
+          "field": "description"
+        },
+        {
+          "siteId": "card_12",
+          "quote": "The station began operating in January 1904 as the western terminus of the Valley Railway.",
+          "quote_he": "התחנה החלה לפעול בינואר 1904 כתחנת הקצה המערבית של רכבת העמק",
+          "field": "description"
+        },
+        {
+          "siteId": "card_12",
+          "quote": "In this way the railway system was one of the factors that shaped Haifa's regional standing and the development of the Lower City and the port area",
+          "quote_he": "בכך הייתה מערכת הרכבת אחד הגורמים שעיצבו את מעמדה האזורי של חיפה ואת התפתחות העיר התחתית וסביבת הנמל",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_07",
+          "quote": "The development of the area was linked to the establishment of the Hejaz Railway station (1905) and intensified under the British Mandate",
+          "quote_he": "התפתחות האזור נקשרה בהקמת תחנת הרכבת החיג'אזית (1905) והתעצמה תחת המנדט הבריטי",
+          "field": "description"
+        },
+        {
+          "siteId": "card_11",
+          "quote": "a central historic road junction that connected the Lower City to the city of Nazareth, the Hejaz Railway line and Haifa Port",
+          "quote_he": "צומת דרכים היסטורי מרכזי שחיבר את העיר התחתית לעיר נצרת, מסילת הרכבת החיג'אזית ונמל חיפה",
+          "field": "description"
+        },
+        {
+          "siteId": "card_22",
+          "quote": "It stands at a key historical point: on the axis of the Nazareth Road, which linked Haifa Port to the east of the country",
+          "quote_he": "ניצב בנקודת מפתח היסטורית: על ציר דרך נצרת, שקישר את נמל חיפה למזרח הארץ",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_06",
+          "quote": "At that time the city experienced a significant development boom following the construction of Haifa Port and its opening in 1933",
+          "quote_he": "באותה תקופה חוותה העיר תנופת פיתוח משמעותית בעקבות הקמת נמל חיפה ופתיחתו בשנת 1933",
+          "field": "description"
+        },
+        {
+          "siteId": "card_03",
+          "quote": "The new construction, the car parks, the crafts and the commerce interrupted the original continuity",
+          "quote_he": "הבנייה החדשה, החניות, המלאכה והמסחר קטעו את הרצף המקורי",
+          "field": "description"
+        }
+      ],
+      "counterEvidence": "Nazareth Road itself preceded the neighbourhood, and al-Istiqlal Mosque and the al-Pasha compound are linked in the survey records to the Old City, the waqf and the cemetery more than to the railway; Gan Binyamin and Talpiot Market in Hadar are not linked to the infrastructure at all; the two readings of the Grand Mills read the same infrastructure as an anchor of continuity and not as a force that swallows.",
+      "epistemic": "inferred",
+      "note": "The dates appear in different survey records; the relation between them is a reading of the collection"
+    },
+    {
+      "id": "p2",
+      "title": "Two waves of departure, not one rupture",
+      "statement": "1948 appears in ten survey records as a change of ownership, use or audience: the Custodian, Amidar, fire, closure, battle. But the collection also documents an earlier wave: Jewish residents left Ard al-Yahud after 1921, 1929 and 1936, and houses were sold to Arab owners before 1948. Each survey record mentions the wave that concerns its own building; only reading them together shows that the district changed its residents twice within thirty years.",
+      "sites": [
+        "card_23",
+        "card_24",
+        "card_08",
+        "card_21",
+        "card_15",
+        "card_03",
+        "card_16",
+        "card_10",
+        "card_02"
+      ],
+      "evidence": [
+        {
+          "siteId": "card_23",
+          "quote": "Following the war and the abandonment by the Arab population, the building passed to the Custodian of Absentee Property.",
+          "quote_he": "בעקבות המלחמה ונטישת האוכלוסייה הערבית, המבנה עבר לידי האפוטרופוס לנכסי נפקדים.",
+          "field": "description"
+        },
+        {
+          "siteId": "card_24",
+          "quote": "After the 1948 war the building was abandoned by its owner, passed to the management of the Amidar company and was settled by new immigrants.",
+          "quote_he": "לאחר מלחמת 1948 ננטש המבנה על ידי בעליו, עבר לניהול חברת עמידר ואוכלס בעולים חדשים.",
+          "field": "description"
+        },
+        {
+          "siteId": "card_08",
+          "quote": "It served as the headquarters of the al-Najjada organisation in 1948, and afterwards was declared absentee property and transferred to municipal ownership.",
+          "quote_he": "שימש כמטה ארגון הנג'אדה ב-1948, ולאחר מכן הוכרז כנכסי נפקדים והועבר לבעלות עירונית.",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_21",
+          "quote": "Its closure took place against the background of the deep demographic and urban change that Haifa and the Wadi Salib area underwent",
+          "quote_he": "סגירתו התרחשה על רקע השינוי הדמוגרפי והעירוני העמוק שעברו חיפה ואזור ואדי סאליב",
+          "field": "description"
+        },
+        {
+          "siteId": "card_02",
+          "quote": "Its construction was halted following the events of the War of Independence, and after the war it was transferred to Jewish entrepreneurs",
+          "quote_he": "בנייתו הופסקה בעקבות אירועי מלחמת העצמאות, ולאחר המלחמה הועבר ליזמים יהודים",
+          "field": "description"
+        },
+        {
+          "siteId": "card_15",
+          "quote": "from the security and social tensions that the neighbourhood experienced throughout the 1920s and 1930s, gradually led to the abandonment of the neighbourhood by its Jewish residents",
+          "quote_he": "מהמתחים הביטחוניים והחברתיים שחוותה השכונה לאורך שנות ה־20 וה־30 של המאה ה־20, הובילו בהדרגה לנטישת תושביה היהודים",
+          "field": "geniusLoci"
+        },
+        {
+          "siteId": "card_03",
+          "quote": "The events of 1929 and 1936 accelerated the abandonment of the neighbourhood by Jewish families and a change in its character",
+          "quote_he": "מאורעות 1929 ו־1936 האיצו נטישה של משפחות יהודיות ושינוי באופי השכונה",
+          "field": "description"
+        },
+        {
+          "siteId": "card_16",
+          "quote": "and with the events of 1921, 1929 and 1936, and the establishment of the Hadar neighbourhood above it, the neighbourhood was abandoned by its residents",
+          "quote_he": "ועם המאורועים של 1921, 1929 ו-1936, וביסוסה של שכונת הדר מעליה, השכונה ננטשה על ידי התושבים",
+          "field": "description"
+        },
+        {
+          "siteId": "card_10",
+          "quote": "In 1942, like many buildings in the neighbourhood, it was sold to Arab owners (Said al-Naji)",
+          "quote_he": "בשנת 1942, נמכר כמו מבנים רבים בשכונה לבעלים ערבים (סעיד אל נאג'י)",
+          "field": "description"
+        }
+      ],
+      "counterEvidence": "The Haifa East Station compound marks 1946 (the Irgun attack) and not 1948 as the rupture; the Grand Mills, Gan Binyamin and Talpiot Market pass through 1948 without interruption, and Rashbi Synagogue was burnt and rehabilitated by the same community; at the al-Pasha compound the change marked is the evacuation of the Talmud Torah in 1938; fourteen survey records do not mention 1948 at all.",
+      "epistemic": "inferred",
+      "note": "Each wave is documented separately, in a few survey records; the continuity between them is a reading of the collection"
+    },
+    {
+      "id": "p3",
+      "title": "Significance in ongoing use, not only in material",
+      "statement": "The sites that the survey records describe as having high authenticity are not infrequently the very ones that are working: a mill that mills, a mosque in which people pray, a synagogue that survives on a handful of worshippers, a mural inside a roasting house, service buildings that returned to the railway. The survey records phrase this as continuity of use: it is the use that sustains the material, and not the other way round.",
+      "sites": [
+        "card_01",
+        "card_26",
+        "card_15",
+        "card_21",
+        "card_19",
+        "card_17",
+        "card_18"
+      ],
+      "evidence": [
+        {
+          "siteId": "card_01",
+          "quote": "The overarching aim of the conservation here is support for \"continuity of use\"",
+          "quote_he": "מטרת העל של השימור כאן היא תמיכה ב\"שימור החי\"",
+          "field": "recommendations"
+        },
+        {
+          "siteId": "card_26",
+          "quote": "The uniqueness of the Grand Mills in Haifa lies in their functional continuity",
+          "quote_he": "ייחודן של הטחנות הגדולות בחיפה הוא ברציפות התפקודית שלהן",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_15",
+          "quote": "Although the building has undergone changes in its materials and in some of its physical details over the years, the authenticity of the place and its spirit have been preserved in full",
+          "quote_he": "אף על פי שהמבנה חווה שינויים בחומריותו ובחלק מפרטיו הפיזיים לאורך השנים, האותנטיות של המקום ורוחו נשמרו במלואן",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_21",
+          "quote": "The authenticity of the building and of its use has been preserved to a higher degree than the integrity of the historic urban context",
+          "quote_he": "האותנטיות של המבנה ושל השימוש בו נשמרה במידה גבוהה יותר משלמותו של ההקשר העירוני ההיסטורי",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_19",
+          "quote": "The mural should be left in place and not detached from the wall, because its significance is tied to the space in which it survived and to the continuity of uses of the building",
+          "quote_he": "יש להשאיר את ציור הקיר במקומו ולא לנתקו מן הקיר, משום שמשמעותו קשורה לחלל שבו השתמר ולרצף השימושים של המבנה",
+          "field": "recommendations"
+        },
+        {
+          "siteId": "card_17",
+          "quote": "In this way the connection is preserved between their historical purpose as service buildings of the railway system and their present use as part of railway activity.",
+          "quote_he": "כך נשמר הקשר בין ייעודם ההיסטורי כמבני שירות של מערכת הרכבת לבין השימוש העכשווי שלהם כחלק מהפעילות הרכבתית",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_18",
+          "quote": "Thus, we propose an active continuity of use, in which every act of restoration or renewal highlights the Genius Loci and its historical story",
+          "quote_he": "כך, אנו מציעים שימור חי ופעיל, שבו כל פעולת שיקום או חידוש מדגישה את רוח המקום ואת סיפורו ההיסטורי",
+          "field": "recommendations"
+        }
+      ],
+      "counterEvidence": "6 Hativat Golani Road explicitly prefers completion and reconstruction over authenticity of condition; one reading of Hadar Cinema proposes opening up the walls and leaving a frame; in both, material and form come before use. The use at the mosque and in the railway buildings was interrupted for years and returned, so the continuity is not always continuous.",
+      "epistemic": "inferred",
+      "note": "The language of the \"living\" appears in the survey records themselves, in at least four survey records"
+    },
+    {
+      "id": "p4",
+      "title": "One building type that preceded the division",
+      "statement": "The central-hall house appears in the collection as a Jewish house (30 Yehuda HaLevi Street, Moshe Hayun House), as an Arab house (64 Shivat Tzion Street), as an apartment building (Rannu House), as an Ottoman house wrapped in the headquarters of a British company (ICI House) and as a liwan house in Bat Galim. Reading them together attests to a single building culture of the Lower City, which preceded the distinction that appears in the survey records between \"Arab construction\" and \"Jewish house\".",
+      "sites": [
+        "card_03",
+        "card_07",
+        "card_09",
+        "card_10",
+        "card_24",
+        "card_13"
+      ],
+      "evidence": [
+        {
+          "siteId": "card_03",
+          "quote": "The comparison highlights the incorporation of a regional type into the design of a Mandate-period residential house",
+          "quote_he": "ההשוואה מדגישה את שילובו של טיפוס אזורי בתכנון בית מגורים מנדטורי",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_07",
+          "quote": "This hybrid engineering solution, well reflected in the property's archival plans and sections",
+          "quote_he": "פתרון הנדסי היברידי זה, המשתקף היטב בתוכניות ובחתכים הארכיוניים של הנכס",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_09",
+          "quote": "Compared with the buildings defined in the Wadi Nisnas survey as central-hall houses, 18 Ibn Gabirol Street does not represent the family model",
+          "quote_he": "בהשוואה למבנים המוגדרים בסקר ואדי ניסנאס כבתי חלל מרכזי, אבן גבירול 18 אינו מייצג את הדגם המשפחתי",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_10",
+          "quote": "Compared with the traditional central-hall houses in Wadi Salib, the uniqueness of Moshe Hayun House lies in its having been built by Jews in a Jewish neighbourhood",
+          "quote_he": "לעומת בתי החלל המרכזי המסורתיים בוואדי סאליב, ייחודו של בית משה חיון טמון בכך שנבנה על ידי יהודים בשכונה יהודית",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_24",
+          "quote": "The building represents an urban variation of the central-hall house typology, which was widespread in urban Arab construction",
+          "quote_he": "המבנה מייצג וריאציה עירונית של טיפולוגיית בית החלל המרכזי, שהייתה נפוצה בבנייה הערבית העירונית",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_13",
+          "quote": "Architecturally it represents a unique example of the typology of the traditional liwan house, which combines Eastern building characteristics with the modern planning principles of the Bat Galim neighbourhood.",
+          "quote_he": "מבחינה אדריכלית הוא מייצג דוגמה ייחודית לטיפולוגיית בית ליוואן מסורתי, המשלב מאפייני בנייה מזרחיים עם עקרונות התכנון המודרני של שכונת בת גלים",
+          "field": "cbsa"
+        }
+      ],
+      "counterEvidence": "The modernist layer in the collection (the Police Workshops, Café Israel, Beit HaTa'asiya, Talpiot Market, Hadar Cinema) is a second language, in concrete, that does not derive from this type; al-Najjada House is described as local-Arab modernism, that is, a bridge between the two; the al-Pasha compound is described as a house and hammam around a courtyard, not as a central-hall house.",
+      "epistemic": "interpretive",
+      "note": "The survey records identify the type separately; the continuity between the versions is a reading of the collection"
+    },
+    {
+      "id": "p5",
+      "title": "Value read through the absence of the residents",
+      "statement": "Most of the sites in the collection are abandoned, and the communities that established them, the Jews from Syria and Lebanon, the Arab bourgeoisie, the patrons of the wayside café, the North African immigrants, are no longer in them. The survey records often phrase social value in the past tense or in the language of memory. The significance of the district, as the collection reads it, derives to a large extent from what is missing: a place that bears witness to those who are no longer in it.",
+      "sites": [
+        "card_16",
+        "card_10",
+        "card_15",
+        "card_07",
+        "card_03",
+        "card_05",
+        "card_23",
+        "card_02"
+      ],
+      "evidence": [
+        {
+          "siteId": "card_16",
+          "quote": "was lost almost entirely, but this fact heightens the significance of the physical and spiritual remains that are left",
+          "quote_he": "אבדה ברובה המוחלט, אך עובדה זו מעצימה את משמעותם של השרידים הפיזיים והרוחניים שנותרו",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_10",
+          "quote": "Today it has great cultural importance as almost the only memory of the community that lived in the area.",
+          "quote_he": "כיום יש לו חשיבות תרבותית רבה כזיכרון כמעט יחיד לקהילה שחיה באזור.",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_15",
+          "quote": "while the whole neighbourhood is defined as a historic ensemble for conservation, but most of its original population has left it",
+          "quote_he": "בעוד השכונה כולה מוגדרת כמכלול היסטורי לשימור אך רוב אוכלוסייתה המקורית עזבה אותה",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_07",
+          "quote": "Although the building lost its historical uses and its original setting was erased with the disappearance of the Ard al-Yahud neighbourhood",
+          "quote_he": "למרות שהמבנה איבד את שימושיו ההיסטוריים וסביבתו המקורית נמחקה עם היעלמותה של שכונת ארד אל יהוד",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_03",
+          "quote": "The value of the house is not only as a remnant of a neighbourhood that has worn away, but as a Mandate-period residential building in which a meeting between regional typology, local construction and community memory can be read",
+          "quote_he": "ערכו של הבית אינו רק כשריד לשכונה שנשחקה, אלא כמבנה מגורים מנדטורי שבו ניתן לקרוא מפגש בין טיפולוגיה אזורית, בנייה מקומית וזיכרון קהילתי",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_05",
+          "quote": "The human feeling that pervaded the area, as bustling, full of life and society, no longer exists at all",
+          "quote_he": "התחושה האנושית שפקדה את האזור כתוסס, מלא חיים וחברה אינה קיימת עוד כלל",
+          "field": "geniusLoci"
+        },
+        {
+          "siteId": "card_23",
+          "quote": "The living social value has been lost and the building no longer has any connection to the community",
+          "quote_he": "הערך החברתי החי נאבד ולמבנה אין עוד קשר לקהילה",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_02",
+          "quote": "The remains of the building create a Genius Loci that evokes nostalgia and a sense of loss",
+          "quote_he": "שרידי המבנה ייצר רוח המקום המשרה נוסטלגיה, ותחושת אובדן",
+          "field": "cbsa"
+        }
+      ],
+      "counterEvidence": "al-Istiqlal Mosque, Rashbi Synagogue, Gan Binyamin and Talpiot Market operate with a community, al-Najjada House and Rannu House are inhabited, and the two readings of the mills read social value in the present; the absence is not absolute, it is the majority.",
+      "epistemic": "interpretive",
+      "note": "Social value appears in 21 survey records, about half of them in the past tense"
+    },
+    {
+      "id": "p6",
+      "title": "The corner creates the public space",
+      "statement": "In a collection that has almost no square or garden, public space is created by corner buildings: concave façades that converse with each other, a café at the junction, a shop on the corner of two streets, a market on a triangular plot. The collection suggests that the urbanity of Ard al-Yahud lies not in the open spaces but in the street edge: it is the building that creates the street, and when it is abandoned, the street is abandoned with it.",
+      "sites": [
+        "card_06",
+        "card_11",
+        "card_05",
+        "card_22",
+        "card_24",
+        "card_28",
+        "card_04"
+      ],
+      "evidence": [
+        {
+          "siteId": "card_06",
+          "quote": "Together, they frame and define the central road junction (Hativat Golani and al-Mi'ari)",
+          "quote_he": "יחד, הם תוחמים ומגדירים את צומת הדרכים המרכזית (חטיבת גולני ואל-מערי)",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_11",
+          "quote": "The rounded façade and the corner junction create an open, square-like forecourt that offers a pause in front of the entrances and redefines the street edge.",
+          "quote_he": "החזית המעוגלת והמפגש הפינתי יוצרים רחבה פתוחה דמוית כיכר המעניקה הפוגה מול הכניסות ומגדירה מחדש את דופן הרחוב",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_05",
+          "quote": "Conservation should not settle for conserving the façade; rather, it should try to bring back to the place the quality of encounter and public activity",
+          "quote_he": "השימור לא צריך להסתפק בשימור החזית, אלא הוא צריך לנסות להחזיר למקום את איכות המפגש והפעילות הציבורית",
+          "field": "recommendations"
+        },
+        {
+          "siteId": "card_22",
+          "quote": "Its importance as a commercial axis has almost disappeared, and the businesses in the area are tyre repair shops, garages and craft workshops.",
+          "quote_he": "החשיבות שלו כציר מסחרי כמעט ונעלמה והעסקים באזור הם פנצ'ריות, מוסכים ובתי מלאכה.",
+          "field": "description"
+        },
+        {
+          "siteId": "card_24",
+          "quote": "The building's urban value derives from its location at the meeting point of Shivat Tzion Street and Kibbutz Galuyot Street",
+          "quote_he": "ערכו האורבני של המבנה נובע ממיקומו בנקודת המפגש בין רחוב שיבת ציון לרחוב קיבוץ גלויות",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_28",
+          "quote": "Its location at a central urban junction, between Sirkin Street and Wadi Salib, strengthened its role as a focal point linking different neighbourhoods and populations",
+          "quote_he": "מיקומו בצומת עירוני מרכזי, בין רחוב סירקין לוואדי סאליב, חיזק את תפקידו כמוקד המקשר בין שכונות ואוכלוסיות שונות",
+          "field": "cbsa"
+        },
+        {
+          "siteId": "card_04",
+          "quote": "It derives from the way the building responds to its location at the junction: the curved edge follows the street, while its wings enclose an inner working yard",
+          "quote_he": "נובע מן האופן שבו המבנה מגיב למיקומו בצומת: הדופן המעוגלת מלווה את הרחוב, בעוד אגפיו מקיפים חצר עבודה פנימית",
+          "field": "cbsa"
+        }
+      ],
+      "counterEvidence": "30 Yehuda HaLevi Street stands alone in open ground after the fabric around it came apart; the railway compound is fenced off and cut off from the city; in these the street edge no longer produces a street. Gan Binyamin is the exception, a planned open space, and the mosque asks for a square that does not exist. Talpiot Market stands on the seam with Hadar, not within the district.",
+      "epistemic": "interpretive",
+      "note": "Urban value appears in 17 survey records; the corner recurs in about eight of them"
+    }
+  ],
+  "managementClusters": [
+    {
+      "id": "m1",
+      "label": "Abandoned and deteriorating: stabilisation, documentation and reuse",
+      "approach": [
+        "restoration",
+        "document-before-loss",
+        "adaptive-reuse"
+      ],
+      "description": "Empty buildings in which the survey records describe peeling plaster, exposed reinforcement, invasive vegetation, fires or collapse, even when the envelope is classified as stable. The shared step proposed: immediate, reversible stabilisation, and then a new use that will bring back routine maintenance; three of the survey records add documentation before intervention. Conversion is proposed as a means of maintaining the building, not as an end.",
+      "sites": [
+        "card_02",
+        "card_23",
+        "card_03",
+        "card_04",
+        "card_06",
+        "card_07",
+        "card_10",
+        "card_11",
+        "card_13",
+        "card_20",
+        "card_05"
+      ],
+      "threatTypes": [
+        "fabric",
+        "use"
+      ]
+    },
+    {
+      "id": "m2",
+      "label": "In continuous operation: preventive maintenance and support for users",
+      "approach": [
+        "preserve-in-situ",
+        "community-engagement"
+      ],
+      "description": "Sites whose use continues, so that the main threat is not wear but the end of the use, or operational adjustments that erase layers. The survey records propose preventive maintenance, minimal and reversible intervention, and support for the existing community of users, sometimes a very small one, as a condition for continuing.",
+      "sites": [
+        "card_01",
+        "card_26",
+        "card_15",
+        "card_21",
+        "card_19",
+        "card_17",
+        "card_18",
+        "card_28"
+      ],
+      "threatTypes": [
+        "use",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "m3",
+      "label": "In the midst of change: statutory protection and documentation before intervention",
+      "approach": [
+        "protection-regulation",
+        "document-before-loss",
+        "further-research"
+      ],
+      "description": "Buildings that are being sold, renovated or converted at the time of the survey, or that are not listed for conservation, without a documentation file. The survey records ask for the status to be determined and for documentation before intervention blurs the distinction between original and new, and for aggressive cleaning, imitation and additions that are not distinguishable to be avoided.",
+      "sites": [
+        "card_14",
+        "card_22",
+        "card_24",
+        "card_09",
+        "card_10"
+      ],
+      "threatTypes": [
+        "fabric",
+        "interpretation"
+      ]
+    },
+    {
+      "id": "m4",
+      "label": "Ensembles whose value lies in context: managing the setting and sightlines",
+      "approach": [
+        "protection-regulation",
+        "interpretation",
+        "other"
+      ],
+      "description": "Sites where the threat comes from the setting: roads and fences that cut them off, additions that hide a dome or silos, development that would erase alleys and scale. The recommendations deal with sightlines, pedestrian access, the link to the Lower City and building rules around the site more than with the building itself.",
+      "sites": [
+        "card_12",
+        "card_17",
+        "card_21",
+        "card_26",
+        "card_01",
+        "card_16",
+        "card_08"
+      ],
+      "threatTypes": [
+        "setting",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "m5",
+      "label": "Memory that cannot be read: interpretation and signage",
+      "approach": [
+        "interpretation",
+        "community-engagement"
+      ],
+      "description": "Sites whose central value is an event or a community that is no longer evident in the material: a battle, a speech, a hidden mural, a community that left. The shared recommendations: collecting testimonies, signage that distinguishes the known from the conjectured, and presenting the rupture as a layer instead of reconstruction.",
+      "sites": [
+        "card_20",
+        "card_08",
+        "card_19",
+        "card_23",
+        "card_02",
+        "card_15",
+        "card_16"
+      ],
+      "threatTypes": [
+        "interpretation",
+        "setting"
+      ]
+    }
+  ],
+  "areaQuestions": [
+    {
+      "id": "q1",
+      "question": "Layers: which survey records claim that the dialogue between the periods is itself the value?",
+      "answer": "Six. ICI House puts it most sharply: the contrast and dialogue between the Ottoman layer and the Mandate layer is the central value, and neither should be preferred. 64 Shivat Tzion Street reads the time layers of Wadi Salib in the building; Rashbi Synagogue asks to respect the layers of commemoration and not to return to a single point in time; Haifa East Station proposes presenting the damage of 1946 as a layer, without reconstruction; the al-Pasha compound reads the continuity of uses as a value, and the mosque reads a meeting of tradition and modernity in one body. Others note layers but prefer the original scheme.",
+      "sites": [
+        "card_07",
+        "card_24",
+        "card_15",
+        "card_12",
+        "card_27",
+        "card_21"
+      ],
+      "epistemic": "sourced"
+    },
+    {
+      "id": "q2",
+      "question": "Infrastructure: to what extent does the collection derive urban significance from the railway, the port and industry?",
+      "answer": "To a large extent. The railway, the port and Nazareth Road appear as anchors of location in more than ten survey records, including buildings that are not infrastructure: a mosque, a café, a hotel, ICI House. Industry is also read as the Genius Loci of the street: garages, workshops, craft workshops. But the significance derives mainly from the location next to the infrastructure, less from the work process itself: only the mills and the railway buildings read production from the inside, and the wholesale market and the active craft workshops are not in the collection.",
+      "sites": [
+        "card_12",
+        "card_17",
+        "card_11",
+        "card_01",
+        "card_26",
+        "card_04",
+        "card_06",
+        "card_22",
+        "card_05",
+        "card_19",
+        "card_21",
+        "card_16"
+      ],
+      "epistemic": "inferred"
+    },
+    {
+      "id": "q3",
+      "question": "1948: rupture, uprooting and disappearance. Whose memory does the collection carry, and whose does it not?",
+      "answer": "Jewish memory is told as an event: youths who rescued Torah scrolls under fire, the platoon that set out for the battle for al-Najjada House, the factory that supplied the city in an emergency, the North African immigrants at the cinema. The departure of the Arab residents in 1948 appears mainly in administrative language, the language of the survey records: \"abandoned by its owner\", the Custodian, Amidar. In three survey records it becomes a story: the al-Nasser Cinema and the Arab bourgeoisie, the closure of the mosque and its return in 1971, and the Committee of the Arab Neighbourhoods at al-Najjada House. The Jewish departure of the 1920s and 1930s, too, appears only as a fact. There is no direct testimony in the collection from a family that left, from any community.",
+      "sites": [
+        "card_15",
+        "card_20",
+        "card_01",
+        "card_23",
+        "card_21",
+        "card_08",
+        "card_24",
+        "card_10",
+        "card_02",
+        "card_03",
+        "card_16"
+      ],
+      "epistemic": "inferred"
+    },
+    {
+      "id": "q4",
+      "question": "Continuity: is functional or social value claimed through continued use?",
+      "answer": "Yes, at eight sites at least: the mills (two readings), Rashbi, the mosque, the roasting house in the Zahrat al-Sham Hotel, railway Buildings 27 and 28, Gan Binyamin, Talpiot Market and the shop at 6 Hativat Golani Road. Functional value is stated explicitly in only seven survey records, but continuity also appears as historical or social value, or as continuity of use. The continuity is mostly one of purpose, of milling, prayer, trade, more than one of community: at the synagogue and in the garden the users come from other neighbourhoods, and the survey records say so; at the mosque the use was interrupted between 1948 and 1971 and returned.",
+      "sites": [
+        "card_01",
+        "card_26",
+        "card_15",
+        "card_21",
+        "card_19",
+        "card_17",
+        "card_18",
+        "card_28",
+        "card_22"
+      ],
+      "epistemic": "sourced"
+    },
+    {
+      "id": "q5",
+      "question": "Threats and the language of the recommendations",
+      "answer": "The dominant threat is to the fabric (43 mentions): plaster, reinforcement, damp, vegetation, fire; after it come setting and use (16 each). A statutory or ownership threat, the absence of designation for conservation, a sale without a conservation file or frequent changes of ownership, appears in only three. The language of the recommendations repeats the same principles: minimal intervention, reversibility, distinguishable addition, distinguishing new from old, continuity of use. Conservation in situ in 26 survey records and conversion in 22; statutory protection in seven, further research in four. The threat is read mainly by eye, the recommendation mainly in planning.",
+      "sites": [
+        "card_22",
+        "card_10",
+        "card_14",
+        "card_16",
+        "card_07",
+        "card_24",
+        "card_04",
+        "card_06"
+      ],
+      "epistemic": "inferred"
+    },
+    {
+      "id": "q6",
+      "question": "Name and framing: Ard al-Yahud, Wadi Salib or the Lower City?",
+      "answer": "\"Ard al-Yahud\" is used in the survey records on Yehuda HaLevi Street, on the Hativat Golani axis and in the background record, sometimes as \"Harat al-Yahud\", and for its eastern part \"Ard al-Balan\". \"Wadi Salib\" is used in the survey records around the mosque and the Flea Market, and in the cinema records also as the name for the events of 1959. \"The Lower City\" and \"the eastern approaches\" are used for the industrial axis. A few survey records, in Bat Galim, in Hadar and in the railway compound, use none of the names. The name itself, an Arabic name for a Jewish neighbourhood, and the tension between the names are not discussed in any survey record, and that is itself a finding.",
+      "sites": [
+        "card_16",
+        "card_09",
+        "card_07",
+        "card_03",
+        "card_10",
+        "card_15",
+        "card_24",
+        "card_14",
+        "card_02",
+        "card_23",
+        "card_06",
+        "card_12",
+        "card_11",
+        "card_19"
+      ],
+      "epistemic": "inferred"
+    }
+  ],
+  "coverageBias": "This is a collection of 28 student readings, each group having chosen its own site, within one semester and through a field visit. The choice leaned towards large, abandoned buildings with a story on the Hativat Golani and Kibbutz Galuyot axis; three sites were chosen twice, while the active craft workshops, the wholesale market and the street itself were not chosen, and inhabited housing appears in only two survey records. Five survey records lie outside the district: three in Hadar, one in Bat Galim and one in Nazareth (the al-Babour mill), which is not included in the claims about the district. About half of the source lines are links, most of them to general websites; archival and academic sources are few, and oral testimonies are almost absent. The collection therefore reflects what can be seen from the street and read online more than what residents and users remember.",
+  "contextFrame": {
+    "source": "Teaching team, the context text for the survey app",
+    "text": "Haifa's Lower City was refounded in 1761 by Dahir al-Umar as a walled city between the slopes of the Carmel and the sea. The characteristic building is late Ottoman Arab-Palestinian, from the 19th century to the 1930s: houses of local stone (limestone or kurkar) of the central-hall house type, arched windows and sometimes a triple window, stone ornament, iron grilles and railings, narrow alleys, a central mosque and a market. A considerable part of the fabric was destroyed in 1948, so the remains are especially sensitive for conservation. The climate is Mediterranean, hot and humid, close to the sea and the port."
+  }
+}

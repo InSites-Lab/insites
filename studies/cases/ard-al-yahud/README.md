@@ -12,8 +12,10 @@ Students in a Technion conservation course surveyed the neighbourhood and wrote 
 
 | Item | Where |
 |---|---|
-| The Collection Analysis and its Knowledge Graph, in English. Questions to the graph are answered live by AI from the graph alone | [Knowledge Graph (English)](https://alephplace.com/tec26/portfolio/#/final-card?analysis=kg) |
-| The same analysis in Hebrew, with all its tabs | [Collection Analysis (Hebrew)](https://alephplace.com/tec26/portfolio/#/final-card/he?analysis=overview) |
+| The Collection Analysis in English: the significance premises of the neighbourhood, the other tabs, and its method | [Collection Analysis (English)](https://alephplace.com/tec26/portfolio/#/final-card?analysis=district) |
+| Its Knowledge Graph. Questions to the graph are answered live by AI from the graph alone | [Knowledge Graph (English)](https://alephplace.com/tec26/portfolio/#/final-card?analysis=kg) |
+| The same analysis in Hebrew | [Collection Analysis (Hebrew)](https://alephplace.com/tec26/portfolio/#/final-card/he?analysis=overview) |
 | The survey records themselves, in Hebrew | [Survey records](https://alephplace.com/tec26/portfolio/#/final-card) |
+| The archived data, and a guide from each claim of the CAA 2026 paper (Section 4.3) to its evidence | [`studies/insites-design-principles/collection/`](../../insites-design-principles/collection/README.md) |
 
-In the English edition only the Knowledge Graph tab is translated; the other tabs open in Hebrew. Quotations from the records are translated, with the Hebrew original one click away.
+Quotations from the records are translated in the English edition, with the Hebrew original one click away.
