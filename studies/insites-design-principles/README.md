@@ -23,7 +23,7 @@ This folder is a static research record archived in release `caa2026-v1.0` of [`
 |---|---|---|
 | [`collection/`](collection/README.md) | De-identified collection-analysis outputs (`collection_insights.json`, including the six significance premises, verbatim quotes and counter-evidence), machine-readable cross-tabulations (`crosstabs.json`), Knowledge Graph data (`kg_data.json`, 104 nodes and 419 edges) and pipeline method (`method.json`) for the 28 Ard el-Yahud student survey records | Section 4.3, Section 5, Figure 6 |
 | [`verification/`](verification/README.md) | Supplementary independent audit of the collection's management and recommendations layer: narrative report (`recommendations-tab-verification.en.md`), per-claim audit table (`recommendations-tab-claims.csv`), script recomputation (`recompute.json`), blind re-coding protocol and dataset (`blind-coding-protocol.md`, `blind_coding.json`, 148 verbatim quotes), and pipeline-versus-blind comparison (`compare.json`) | Supplementary collection audit (not cited in Figure 6) |
-| [`figures/`](figures/README.md) | Final manuscript figures (Figures 1–6, including the Figure 6 significance-premises matrix) and reproducible HTML sources for Figures 2, 3, 5 and 6 | Figures 1–6 |
+| [`figures/`](figures/README.md) | Final manuscript figures (Figures 1–6, including the Figure 6 significance-premises matrix) and reproducible HTML sources for Figures 2–6 | Figures 1–6 |
 
 ## De-identification and provenance
 
