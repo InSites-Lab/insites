@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Claim trace</title>
+<style>
+  body { margin: 0; background: #fff; font-family: "Segoe UI", system-ui, sans-serif; }
+  svg { display: block; }
+  .k { font-size: 14px; font-weight: 700; fill: #1f3a44; }
+  .s { font-size: 15px; fill: #1e293b; }
+  .b { font-weight: 700; fill: #0f172a; }
+  .n { font-size: 14px; font-weight: 700; text-anchor: middle; }
+  .lg { font-size: 13px; fill: #475569; }
+  /* the mark as the paper writes it, the emoji 〰️; the dolmen session wrote it ° */
+  .e { font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; font-weight: 400; font-size: 19px; }
+</style>
+</head>
+<body>
+<!-- Redrawn in rows (authors, 23.11.2026), replacing the six-box version of 24.10.2026.
+     A sibling of Figure 2 (fig2-water-thread.html): light cards on one vertical line, the same
+     tints and the same legend wording. Amber = model output carrying a mark, green = after
+     the expert's intervention. Numbered circles are stages; the small dots are the two rows
+     that are not a stage output, the sources and the expert's addition.
+     Checked against the session record, studies/heritage4.0-tuba-2026/session/transcript.md
+     (tag v1.0.0): the Stage 1 context "Social" (the two cited facts and the joining sentence,
+     which carries no mark of its own there), the Stage 2 value "Social Value" (marked, with
+     the qualification), the expert's "Add Social: continuity" after Stage 6, and the revised
+     statement of significance. Quotations are verbatim. The session wrote the inferred mark
+     as °; the figure shows it as the paper does, 〰️.
+     Dropped from the earlier version: the Stage 0 box, the source letters, the tag "(+add)"
+     and the record's tag in the legend. The note on the ° sign stays in the legend, and the
+     first source fact says "linked to", as the session output does (separate review, 23.11).
+     Stages 1 and 2 share one row (the author's decision, 23.11.2026, confirmed when he
+     approved the wording trim of this three-row version; a four-row version with separate
+     Stage 1 and Stage 2 rows failed the separate review on this point): the earlier version said of
+     Stage 1 "mark implicit here, explicit at Stage 2", and the coding counts the Stage 1 claim
+     as "° (implicit in context)". In which stage the mark was written is a detail of the
+     session that does not serve the figure's point, so the row shows the reading and its
+     mark together, in the order the stages produced them.
+     LIM pass on the wording (author's approval, 23.11.2026), 99 words to about 75: the
+     quotation from the revised statement dropped from the expert row; the connecting words
+     dropped from the Stage 1–2 row; "semi-nomadic" and "the area" dropped from the sources.
+     The expert's row names no stage number (gate 0, item 6, 23.11.2026), replacing "The expert,
+     after Stage 6": she added the reading after the first run of the assessment had ended,
+     and then asked for the statement to be regenerated (transcript, lines 557–606). "After the
+     first run" in place of "after the initial assessment", which the separate review found
+     could be read as her manual assessment, done before the session (23.11.2026).
+     Body text is 15 px on a 900 px canvas, about 7.5 pt at a 16 cm page width. -->
+<svg id="fig" width="900" height="272" viewBox="0 0 900 272" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- cards -->
+  <rect x="12" y="10" width="876" height="56" rx="10" fill="#fff" stroke="#c3d0d7" stroke-width="1.5"/>
+  <rect x="12" y="80" width="876" height="78" rx="10" fill="#fff7ed" stroke="#e0a868" stroke-width="1.5"/>
+  <rect x="12" y="172" width="876" height="56" rx="10" fill="#ecfdf5" stroke="#5aae93" stroke-width="1.5"/>
+
+  <!-- the thread -->
+  <line x1="38" y1="38" x2="38" y2="200" stroke="#6f9ba8" stroke-width="2"/>
+
+  <!-- The sources -->
+  <circle cx="38" cy="38" r="6" fill="#2d6373"/>
+  <text class="k" x="64" y="43">The sources</text>
+  <text class="s" x="316" y="32">Stated separately: dolmen builders linked to pastoralists;</text>
+  <text class="s" x="316" y="53">Bedouin tribes grazing the dolmen field until recently</text>
+
+  <!-- Stages 1 and 2, in one row -->
+  <rect x="19" y="106" width="38" height="26" rx="13" fill="#2d6373"/>
+  <text class="n" x="38" y="124" fill="#fff">1–2</text>
+  <text class="k" x="64" y="124">Contexts, then values</text>
+  <text class="s" x="316" y="102">Joined into one reading: “pastoralist populations using the same</text>
+  <text class="s" x="316" y="123">landscape over four millennia”, qualified as</text>
+  <text class="s" x="316" y="144">“cultural-geographic rather than demonstrated lineage” <tspan class="b" dx="8">inferred <tspan class="e">〰️</tspan></tspan></text>
+
+  <!-- The expert, after the first run -->
+  <circle cx="38" cy="200" r="6" fill="#2d6373"/>
+  <text class="k" x="64" y="205">The expert, after the first run</text>
+  <text class="s" x="316" y="194">At her instruction the reading enters the planning implications and</text>
+  <text class="s" x="316" y="215">the statement of significance</text>
+
+  <!-- legend -->
+  <rect x="12" y="246" width="14" height="14" rx="3" fill="#fff7ed" stroke="#e0a868"/>
+  <text class="lg" x="33" y="258">model output carrying a mark</text>
+  <rect x="250" y="246" width="14" height="14" rx="3" fill="#ecfdf5" stroke="#5aae93"/>
+  <text class="lg" x="271" y="258">after the expert's intervention</text>
+  <text class="lg" x="500" y="258">in the session record <tspan class="e" style="font-size:15px">〰️</tspan> is written °</text>
+</svg>
+</body>
+</html>

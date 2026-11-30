@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Water thread</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: #1e293b;
+  }
+  .fig {
+    width: 900px;
+    padding: 12px 12px 12px;
+    background: #fff;
+  }
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .title-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 0 4px;
+  }
+  .title-main {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #1f3a44;
+    letter-spacing: -0.01em;
+  }
+  .title-dot {
+    color: #6f9ba8;
+    font-weight: 700;
+  }
+  .title-sub {
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
+  }
+  .rail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 16px;
+    border-radius: 7px;
+    background: #f1f6f8;
+    border: 1px solid #d5e2e7;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2d6373;
+  }
+  .rail-arrow {
+    color: #7ea3b0;
+    font-weight: 700;
+  }
+
+  .stages {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  /* Vertical thread connecting the stage circles (1.5px border + 14px pad + 13px radius - 1px half-width = 27.5px) */
+  .thread-line {
+    position: absolute;
+    left: 27.5px;
+    top: 22px;
+    bottom: 22px;
+    width: 2px;
+    background: #6f9ba8;
+    z-index: 1;
+  }
+
+  .card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 234px 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 16px 8px 14px;
+    border-radius: 9px;
+    border: 1.5px solid #c3d0d7;
+    background: #fff;
+  }
+  .card.amber {
+    background: #fff7ed;
+    border-color: #e0a868;
+  }
+  .card.green {
+    background: #ecfdf5;
+    border-color: #5aae93;
+  }
+  .card.dashed {
+    background: #fff;
+    border: 1.5px dashed #9fb0ba;
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    position: relative;
+    z-index: 2;
+  }
+  .badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    flex: 0 0 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13.5px;
+    font-weight: 700;
+    background: #2d6373;
+    color: #fff;
+  }
+  .badge.outline {
+    background: #fff;
+    color: #2d6373;
+    border: 2px solid #2d6373;
+  }
+  .stage-name {
+    font-size: 13.8px;
+    font-weight: 700;
+    color: #1f3a44;
+    line-height: 1.25;
+  }
+
+  .right {
+    display: block;
+  }
+  .lead {
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .detail {
+    font-size: 14px;
+    color: #1e293b;
+    line-height: 1.38;
+  }
+  .card.dashed .detail {
+    color: #475569;
+  }
+
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+    margin-left: 4px;
+  }
+  .icon-wave {
+    width: 17px;
+    height: 11px;
+    vertical-align: -1px;
+    flex-shrink: 0;
+  }
+  .icon-cloud {
+    width: 16px;
+    height: 14px;
+    vertical-align: -2px;
+    flex-shrink: 0;
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-top: 10px;
+    padding: 0 2px;
+    font-size: 12.8px;
+    color: #475569;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .swatch {
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .swatch.amber { background: #fff7ed; border: 1.2px solid #e0a868; }
+  .swatch.green { background: #ecfdf5; border: 1.2px solid #5aae93; }
+  .swatch.dashed { background: #fff; border: 1.2px dashed #9fb0ba; }
+  .legend-inline-icon {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+  }
+</style>
+</head>
+<body>
+<!-- Compacted 29.11.2026 (authors): inline bold lead-ins on Stages 1, 2, 3 and 5 so every card
+     stays within 1-2 lines; tightened vertical padding and left-to-right gutter while keeping
+     clear breathing room between stage names and details. -->
+<div class="fig" id="fig">
+  <div class="header">
+    <div class="title-line">
+      <span class="title-main">Water thread</span>
+      <span class="title-dot">&middot;</span>
+      <span class="title-sub">Ayelet Hashachar Water Tower (1923)</span>
+    </div>
+    <div class="rail">
+      <span>Context (lens)</span>
+      <span class="rail-arrow">&rarr;</span>
+      <span>Attribute &amp; value</span>
+      <span class="rail-arrow">&rarr;</span>
+      <span>Integrity</span>
+      <span class="rail-arrow">&rarr;</span>
+      <span>Significance as a system</span>
+      <span class="rail-arrow">&rarr;</span>
+      <span>Audit</span>
+    </div>
+  </div>
+
+  <div class="stages">
+    <div class="thread-line"></div>
+
+    <!-- Stage 0 -->
+    <div class="card">
+      <div class="left">
+        <span class="badge outline">0</span>
+        <span class="stage-name">Data review and gaps</span>
+      </div>
+      <div class="right">
+        <div class="detail">Wadi Waqqas spring pumped amid water scarcity. Records stop in 2012.</div>
+      </div>
+    </div>
+
+    <!-- Stage 1 -->
+    <div class="card amber">
+      <div class="left">
+        <span class="badge">1</span>
+        <span class="stage-name">Description and contexts</span>
+      </div>
+      <div class="right">
+        <div class="detail">
+          <span class="lead">Water scarcity.</span> Environmental lens: scarcity and the Wadi Waqqas spring frame the tower as &ldquo;the first pressurised point in a water system&rdquo;.<span class="mark">inferred
+            <svg class="icon-wave" viewBox="0 0 22 12" aria-label="inferred">
+              <path d="M1.5 7.5 C4 2.5, 7 2.5, 9 6 C11 9.5, 13.5 9.5, 15.5 6 C17.5 2.5, 19.5 3.5, 20.5 5.5" fill="none" stroke="#6d4fc2" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 2 -->
+    <div class="card amber">
+      <div class="left">
+        <span class="badge">2</span>
+        <span class="stage-name">Values analysis</span>
+      </div>
+      <div class="right">
+        <div class="detail">
+          <span class="lead">Spring as lifeline.</span> Environmental-economic value: spring, tower, channel and pools sustained daily life and livestock.<span class="mark">inferred
+            <svg class="icon-wave" viewBox="0 0 22 12" aria-label="inferred">
+              <path d="M1.5 7.5 C4 2.5, 7 2.5, 9 6 C11 9.5, 13.5 9.5, 15.5 6 C17.5 2.5, 19.5 3.5, 20.5 5.5" fill="none" stroke="#6d4fc2" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 3 -->
+    <div class="card amber">
+      <div class="left">
+        <span class="badge">3</span>
+        <span class="stage-name">Authenticity and integrity</span>
+      </div>
+      <div class="right">
+        <div class="detail">
+          <span class="lead">Out of use.</span> Water supply ended in the 1960s. Dedicated Nara Grid row for the wider system: &ldquo;could be read in 2012&rdquo;<span class="mark">interpretive
+            <svg class="icon-cloud" viewBox="0 0 22 20" aria-label="interpretive">
+              <path d="M6.2 13.5 C3.5 13.5, 2 11.7, 2.3 9.4 C2.5 7.7, 3.8 6.5, 5.4 6.2 C6.2 3.8, 8.6 2.5, 11.2 3 C13.1 3.3, 14.5 4.6, 15 6.1 C17.3 6.2, 19.2 7.8, 19.2 10 C19.2 12.1, 17.5 13.5, 15.2 13.5 Z" fill="#fff" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="5.2" cy="16.2" r="1.4" fill="#fff" stroke="#334155" stroke-width="1.3"/>
+              <circle cx="2.7" cy="18.3" r="0.9" fill="#334155"/>
+            </svg>
+          </span>, condition unknown since.
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 4 -->
+    <div class="card dashed">
+      <div class="left">
+        <span class="badge">4</span>
+        <span class="stage-name">Comparative evaluation</span>
+      </div>
+      <div class="right">
+        <div class="detail">Focused on the political and security threads. Fuller comparison deferred.</div>
+      </div>
+    </div>
+
+    <!-- Stage 5 -->
+    <div class="card green">
+      <div class="left">
+        <span class="badge">5</span>
+        <span class="stage-name">Significance statement</span>
+      </div>
+      <div class="right">
+        <div class="detail"><span class="lead">Significant as one system.</span> &ldquo;First piped, pressurised water&rdquo;: as the tower&rsquo;s source of life, the spring and pump house become worth conserving alongside it.</div>
+      </div>
+    </div>
+
+    <!-- Stage 6 -->
+    <div class="card">
+      <div class="left">
+        <span class="badge outline">6</span>
+        <span class="stage-name">Quality check and summary</span>
+      </div>
+      <div class="right">
+        <div class="detail">Flags unread archives and the 2012 water-system gap.<br>Session report logs expert interventions.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span class="legend-item">
+      <span class="swatch amber"></span>
+      <span>model output carrying a mark (<span class="legend-inline-icon"><svg class="icon-wave" style="width:15px;height:10px" viewBox="0 0 22 12"><path d="M1.5 7.5 C4 2.5, 7 2.5, 9 6 C11 9.5, 13.5 9.5, 15.5 6 C17.5 2.5, 19.5 3.5, 20.5 5.5" fill="none" stroke="#6d4fc2" stroke-width="2.4" stroke-linecap="round"/></svg></span> inferred &middot; <span class="legend-inline-icon"><svg class="icon-cloud" style="width:14px;height:13px" viewBox="0 0 22 20"><path d="M6.2 13.5 C3.5 13.5, 2 11.7, 2.3 9.4 C2.5 7.7, 3.8 6.5, 5.4 6.2 C6.2 3.8, 8.6 2.5, 11.2 3 C13.1 3.3, 14.5 4.6, 15 6.1 C17.3 6.2, 19.2 7.8, 19.2 10 C19.2 12.1, 17.5 13.5, 15.2 13.5 Z" fill="#fff" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/><circle cx="5.2" cy="16.2" r="1.4" fill="#fff" stroke="#334155" stroke-width="1.4"/><circle cx="2.7" cy="18.3" r="0.9" fill="#334155"/></svg></span> interpretive)</span>
+    </span>
+    <span class="legend-item">
+      <span class="swatch green"></span>
+      <span>after the expert&rsquo;s intervention</span>
+    </span>
+    <span class="legend-item">
+      <span class="swatch dashed"></span>
+      <span>thread not taken up</span>
+    </span>
+  </div>
+</div>
+</body>
+</html>

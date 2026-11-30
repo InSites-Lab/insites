@@ -1,0 +1,782 @@
+{
+  "meta": {
+    "n": 28,
+    "basis": "occurrences in the students' cards; not a quality measure",
+    "source": "survey_cards-2026-09-30_08-00-03.json"
+  },
+  "sites": {
+    "distinct": 25,
+    "sharedSiteGroups": [
+      [
+        "card_01",
+        "card_26"
+      ],
+      [
+        "card_02",
+        "card_23"
+      ],
+      [
+        "card_04",
+        "card_06"
+      ]
+    ]
+  },
+  "condition": {
+    "יציב": 12,
+    "יציבות בינונית": 8,
+    "מעורער": 6,
+    "מסוכן": 2
+  },
+  "periods": {
+    "מנדטורית": 21,
+    "1948–1970": 12,
+    "עות׳מאנית": 11,
+    "מ-1970": 10
+  },
+  "periodsPerCard": {
+    "1": 14,
+    "2": 4,
+    "3": 8,
+    "4": 2
+  },
+  "typeCategory": {
+    "commercial": 8,
+    "industrial": 6,
+    "residential": 5,
+    "cultural-leisure": 2,
+    "transport": 2,
+    "religious": 2,
+    "district": 1,
+    "open-space": 1,
+    "urban-ensemble": 1
+  },
+  "values": {
+    "cardsPerCaV": {
+      "Historical": 28,
+      "Aesthetic": 25,
+      "Social": 21,
+      "Urban": 17,
+      "Technological": 11,
+      "Symbolic": 9,
+      "Documentary": 7,
+      "Functional": 7,
+      "Landscape": 5,
+      "Scientific": 1,
+      "Spiritual": 1
+    },
+    "explicit": {
+      "Historical": 28,
+      "Technological": 11,
+      "Social": 20,
+      "Functional": 7,
+      "Urban": 17,
+      "Aesthetic": 24,
+      "Documentary": 6,
+      "Symbolic": 8,
+      "Landscape": 3,
+      "Spiritual": 1,
+      "Scientific": 1
+    },
+    "implied": {
+      "Aesthetic": 1,
+      "Landscape": 2,
+      "Symbolic": 1,
+      "Documentary": 1,
+      "Social": 1
+    },
+    "matrix": {
+      "card_01": {
+        "Historical": "e",
+        "Technological": "e",
+        "Social": "e",
+        "Functional": "e",
+        "Aesthetic": "i",
+        "Landscape": "i"
+      },
+      "card_02": {
+        "Social": "e",
+        "Historical": "e",
+        "Urban": "e",
+        "Aesthetic": "e"
+      },
+      "card_03": {
+        "Historical": "e",
+        "Urban": "e",
+        "Social": "e",
+        "Aesthetic": "e",
+        "Documentary": "e"
+      },
+      "card_04": {
+        "Historical": "e",
+        "Urban": "e",
+        "Technological": "e",
+        "Functional": "e"
+      },
+      "card_05": {
+        "Historical": "e",
+        "Aesthetic": "e",
+        "Social": "e",
+        "Urban": "e",
+        "Symbolic": "i"
+      },
+      "card_06": {
+        "Aesthetic": "e",
+        "Urban": "e",
+        "Historical": "e",
+        "Symbolic": "e"
+      },
+      "card_07": {
+        "Historical": "e",
+        "Technological": "e",
+        "Aesthetic": "e",
+        "Functional": "e"
+      },
+      "card_08": {
+        "Historical": "e",
+        "Social": "e",
+        "Aesthetic": "e",
+        "Urban": "e"
+      },
+      "card_09": {
+        "Aesthetic": "e",
+        "Urban": "e",
+        "Historical": "e",
+        "Social": "e",
+        "Technological": "e"
+      },
+      "card_10": {
+        "Historical": "e",
+        "Social": "e",
+        "Technological": "e",
+        "Symbolic": "e"
+      },
+      "card_11": {
+        "Historical": "e",
+        "Symbolic": "e",
+        "Aesthetic": "e",
+        "Urban": "e",
+        "Documentary": "i"
+      },
+      "card_12": {
+        "Historical": "e",
+        "Technological": "e",
+        "Aesthetic": "e",
+        "Symbolic": "e",
+        "Social": "e"
+      },
+      "card_13": {
+        "Historical": "e",
+        "Social": "e",
+        "Aesthetic": "e",
+        "Symbolic": "e",
+        "Landscape": "e"
+      },
+      "card_14": {
+        "Historical": "e",
+        "Aesthetic": "e",
+        "Urban": "e",
+        "Social": "e",
+        "Landscape": "i"
+      },
+      "card_15": {
+        "Historical": "e",
+        "Symbolic": "e",
+        "Aesthetic": "e",
+        "Documentary": "e",
+        "Social": "e"
+      },
+      "card_16": {
+        "Historical": "e",
+        "Symbolic": "e",
+        "Aesthetic": "e",
+        "Spiritual": "e"
+      },
+      "card_17": {
+        "Historical": "e",
+        "Technological": "e",
+        "Aesthetic": "e",
+        "Documentary": "e",
+        "Functional": "e"
+      },
+      "card_18": {
+        "Urban": "e",
+        "Historical": "e",
+        "Aesthetic": "e",
+        "Landscape": "e",
+        "Social": "e"
+      },
+      "card_19": {
+        "Historical": "e",
+        "Aesthetic": "e",
+        "Social": "e",
+        "Scientific": "e"
+      },
+      "card_20": {
+        "Historical": "e",
+        "Landscape": "e",
+        "Documentary": "e",
+        "Functional": "e",
+        "Aesthetic": "e"
+      },
+      "card_21": {
+        "Historical": "e",
+        "Aesthetic": "e",
+        "Social": "e",
+        "Symbolic": "e",
+        "Urban": "e"
+      },
+      "card_22": {
+        "Historical": "e",
+        "Aesthetic": "e",
+        "Urban": "e",
+        "Documentary": "e",
+        "Social": "e"
+      },
+      "card_23": {
+        "Historical": "e",
+        "Social": "e",
+        "Technological": "e",
+        "Aesthetic": "e",
+        "Documentary": "e"
+      },
+      "card_24": {
+        "Aesthetic": "e",
+        "Technological": "e",
+        "Historical": "e",
+        "Urban": "e",
+        "Social": "i"
+      },
+      "card_25": {
+        "Technological": "e",
+        "Historical": "e",
+        "Aesthetic": "e",
+        "Social": "e",
+        "Urban": "e",
+        "Functional": "e"
+      },
+      "card_26": {
+        "Historical": "e",
+        "Technological": "e",
+        "Social": "e",
+        "Urban": "e",
+        "Functional": "e"
+      },
+      "card_27": {
+        "Historical": "e",
+        "Aesthetic": "e",
+        "Social": "e",
+        "Urban": "e"
+      },
+      "card_28": {
+        "Aesthetic": "e",
+        "Historical": "e",
+        "Social": "e",
+        "Urban": "e"
+      }
+    },
+    "cooccurrence": [
+      {
+        "a": "Aesthetic",
+        "b": "Historical",
+        "n": 25
+      },
+      {
+        "a": "Historical",
+        "b": "Social",
+        "n": 21
+      },
+      {
+        "a": "Aesthetic",
+        "b": "Social",
+        "n": 19
+      },
+      {
+        "a": "Historical",
+        "b": "Urban",
+        "n": 17
+      },
+      {
+        "a": "Aesthetic",
+        "b": "Urban",
+        "n": 15
+      },
+      {
+        "a": "Social",
+        "b": "Urban",
+        "n": 14
+      },
+      {
+        "a": "Historical",
+        "b": "Technological",
+        "n": 11
+      },
+      {
+        "a": "Historical",
+        "b": "Symbolic",
+        "n": 9
+      },
+      {
+        "a": "Aesthetic",
+        "b": "Technological",
+        "n": 8
+      },
+      {
+        "a": "Social",
+        "b": "Technological",
+        "n": 8
+      },
+      {
+        "a": "Aesthetic",
+        "b": "Symbolic",
+        "n": 8
+      },
+      {
+        "a": "Functional",
+        "b": "Historical",
+        "n": 7
+      },
+      {
+        "a": "Aesthetic",
+        "b": "Documentary",
+        "n": 7
+      },
+      {
+        "a": "Documentary",
+        "b": "Historical",
+        "n": 7
+      },
+      {
+        "a": "Functional",
+        "b": "Technological",
+        "n": 6
+      },
+      {
+        "a": "Social",
+        "b": "Symbolic",
+        "n": 6
+      },
+      {
+        "a": "Aesthetic",
+        "b": "Functional",
+        "n": 5
+      },
+      {
+        "a": "Aesthetic",
+        "b": "Landscape",
+        "n": 5
+      },
+      {
+        "a": "Historical",
+        "b": "Landscape",
+        "n": 5
+      },
+      {
+        "a": "Technological",
+        "b": "Urban",
+        "n": 5
+      },
+      {
+        "a": "Landscape",
+        "b": "Social",
+        "n": 4
+      },
+      {
+        "a": "Documentary",
+        "b": "Social",
+        "n": 4
+      },
+      {
+        "a": "Symbolic",
+        "b": "Urban",
+        "n": 4
+      },
+      {
+        "a": "Functional",
+        "b": "Social",
+        "n": 3
+      },
+      {
+        "a": "Documentary",
+        "b": "Urban",
+        "n": 3
+      },
+      {
+        "a": "Functional",
+        "b": "Urban",
+        "n": 3
+      },
+      {
+        "a": "Functional",
+        "b": "Landscape",
+        "n": 2
+      },
+      {
+        "a": "Symbolic",
+        "b": "Technological",
+        "n": 2
+      },
+      {
+        "a": "Documentary",
+        "b": "Symbolic",
+        "n": 2
+      },
+      {
+        "a": "Landscape",
+        "b": "Urban",
+        "n": 2
+      },
+      {
+        "a": "Documentary",
+        "b": "Functional",
+        "n": 2
+      },
+      {
+        "a": "Documentary",
+        "b": "Technological",
+        "n": 2
+      },
+      {
+        "a": "Landscape",
+        "b": "Technological",
+        "n": 1
+      },
+      {
+        "a": "Landscape",
+        "b": "Symbolic",
+        "n": 1
+      },
+      {
+        "a": "Aesthetic",
+        "b": "Spiritual",
+        "n": 1
+      },
+      {
+        "a": "Historical",
+        "b": "Spiritual",
+        "n": 1
+      },
+      {
+        "a": "Spiritual",
+        "b": "Symbolic",
+        "n": 1
+      },
+      {
+        "a": "Aesthetic",
+        "b": "Scientific",
+        "n": 1
+      },
+      {
+        "a": "Historical",
+        "b": "Scientific",
+        "n": 1
+      },
+      {
+        "a": "Scientific",
+        "b": "Social",
+        "n": 1
+      },
+      {
+        "a": "Documentary",
+        "b": "Landscape",
+        "n": 1
+      }
+    ],
+    "epistemic": {
+      "sourced": 151,
+      "inferred": 9
+    },
+    "labelsInCardTerms": {
+      "ערך היסטורי": 13,
+      "ערך אדריכלי": 13,
+      "ערך חברתי": 7,
+      "ערך אורבני": 5,
+      "ערך עירוני": 5,
+      "ערך טכנולוגי": 5,
+      "ערך תרבותי": 2,
+      "ערך חווייתי": 2,
+      "ערך אדריכלי וטכנולוגי": 2,
+      "ערך חברתי ותרבותי": 2,
+      "ההיבט ההיסטורי-חלוצי": 1,
+      "ההיבט הטכנולוגי": 1,
+      "ההיבט החברתי-דתי": 1,
+      "שימור חי": 1,
+      "סגנון אקלקטי": 1,
+      "נקודת ציון בנוף העיר": 1,
+      "ערך חברתי־קהילתי": 1,
+      "ערך זיכרוני־רגשי": 1,
+      "בית חלל מרכזי": 1,
+      "ערך תיעודי": 1,
+      "ערך אדריכלי – עירוני": 1,
+      "מרחבי העבודה היומיומיים": 1,
+      "ערך חברתי קהילתי": 1,
+      "חיפה כעיר רב־תרבותית": 1,
+      "אדריכלי ואסתטי": 1,
+      "אורבני": 1,
+      "היסטורי": 1,
+      "סמל להתפתחות התעשייה והביטחון (פרשנות אישית)": 1,
+      "זיכרון המלאכה והעבודה": 1,
+      "ערך טכנולוגי ומדעי": 1,
+      "ערך אומנותי": 1,
+      "ערך שימושי": 1,
+      "עדות לתמורות בזהות התרבותית והכלכלית": 1,
+      "הניגוד והדיאלוג בין השכבות": 1,
+      "ערך היסטורי ופוליטי": 1,
+      "ערך תרבותי חברתי": 1,
+      "ערך אדריכלי אסתטי (מודרניזם מקומי מול מסורת)": 1,
+      "הקשר אורבני — עוגן חזותי": 1,
+      "מפגש בין שני נרטיבים": 1,
+      "ערך עירוני־טופוגרפי": 1,
+      "ערך היסטורי־עירוני": 1,
+      "ערך חומרי־טכנולוגי": 1,
+      "ערך כלכלי־עירוני": 1,
+      "ערך תרבותי וחברתי": 1,
+      "ייחוד טיפולוגי־קהילתי": 1,
+      "מעמד נופי וסמלי של ציון דרך עירוני": 1,
+      "ערך היסטורי וביטחוני": 1,
+      "ערך ביטחוני": 1,
+      "ערך היסטורי-ביטחוני ולאומי": 1,
+      "ערך אדריכלי תעשייתי": 1,
+      "שכבות הזמן והכתובות": 1,
+      "ערך היסטורי־אורבני": 1,
+      "מגדל השעון": 1,
+      "חשיבות היסטורית": 1,
+      "חשיבות חברתית – הקהילה המקומית וזהותה": 1,
+      "חשיבות אדריכלית": 1,
+      "חשיבות תרבותית – תרבות האירוח והגיוון התרבותי": 1,
+      "חזון קהילתי מכיל": 1,
+      "נוף היסטורי וזיכרון קהילתי": 1,
+      "ערך עירוני וסביבתי": 1,
+      "ערך חברתי וציבורי": 1,
+      "הקשר לטופוגרפיה": 1,
+      "ערך היסטורי קהילתי": 1,
+      "עדות למשבר, התאוששות והתחדשות": 1,
+      "סמל של תקומה": 1,
+      "ערך אדריכלי וחומרי": 1,
+      "רצף של שכבות זמן": 1,
+      "ערך של זיכרון והנצחה": 1,
+      "ערך חברתי, תרבותי": 1,
+      "שריד חלוצי": 1,
+      "אנדרטאות חזותיות נדירות": 1,
+      "אותנטיות חומרית – אדריכלות מזרחית ערבית-יהודית": 1,
+      "בית הכנסת רשב\"י – הלב הפועם": 1,
+      "חוליה חסרה בהיסטוריוגרפיה של חיפה": 1,
+      "האופי היצרני והתעשייתי": 1,
+      "שרידי מערך הסדנאות העות'מאני": 1,
+      "קשר לפעילות ממשית במתחם": 1,
+      "קריאת השכבה המוקדמת של התחנה": 1,
+      "המשכיות השימוש": 1,
+      "ערך המכלול": 1,
+      "ערך נופי": 1,
+      "ערך אמנותי": 1,
+      "ערך מקומי": 1,
+      "ערך מחקרי": 1,
+      "חזית אבן ניאו־קלאסית וחלון השושנה": 1,
+      "קשר לרשת מלונות לבנטינית": 1,
+      "ערך היסטורי-גיאוגרפי": 1,
+      "מיקום, עליונות טופוגרפית ותצפית": 1,
+      "ערך תיעודי-היסטורי (צלקות הקרב)": 1,
+      "שילוב פרוגרמטי יוצא דופן": 1,
+      "ערך אדריכלי-אסתטי": 1,
+      "ערך היסטורי – צמיחה, שבר והמשכיות": 1,
+      "הקשר לווקף": 1,
+      "ערך חברתי-קהילתי": 1,
+      "רציפות מסחרית": 1,
+      "איכויות אדריכליות של סיתות אבן אותנטי": 1,
+      "מיקום בנקודת מפתח היסטורית": 1,
+      "תיקי הבניין כמסמך היסטורי": 1,
+      "נדירות": 1,
+      "משמעות היסטורית-פוליטית": 1,
+      "משמעות חברתית": 1,
+      "עדות תיעודית": 1,
+      "שריד תרבות הפנאי": 1,
+      "ערך אדריכלי (טיפולוגיית בית החלל המרכזי)": 1,
+      "ערך היסטורי-חברתי": 1,
+      "קריאת שכבות הזמן": 1,
+      "חיי יומיום של מסחר מתחת ומגורים מעל": 1,
+      "רציפות השימוש": 1,
+      "מורשת בלתי מוחשית": 1,
+      "ערך חברתי־כלכלי": 1,
+      "ערך אורבני ונופי": 1,
+      "מורשת תעשייתית חיה": 1,
+      "רצף השימושים": 1,
+      "נכס תרבותי חי": 1
+    },
+    "unmappedLabels": {
+      "ערך חווייתי": 2,
+      "ערך תרבותי": 1,
+      "ערך זיכרוני־רגשי": 1,
+      "בית חלל מרכזי": 1,
+      "זיכרון המלאכה והעבודה": 1,
+      "עדות לתמורות בזהות התרבותית והכלכלית": 1,
+      "הניגוד והדיאלוג בין השכבות": 1,
+      "מפגש בין שני נרטיבים": 1,
+      "ערך כלכלי־עירוני": 1,
+      "ייחוד טיפולוגי־קהילתי": 1,
+      "ערך ביטחוני": 1,
+      "האופי היצרני והתעשייתי": 1,
+      "ערך המכלול": 1,
+      "ערך מקומי": 1,
+      "נדירות": 1,
+      "שריד תרבות הפנאי": 1,
+      "קריאת שכבות הזמן": 1,
+      "מורשת בלתי מוחשית": 1,
+      "נכס תרבותי חי": 1
+    }
+  },
+  "contexts": {
+    "Urban": 25,
+    "Historical": 20,
+    "Social": 14,
+    "Political": 11,
+    "Geographic": 11,
+    "Technological": 5,
+    "Thematic": 3,
+    "Landscape": 2,
+    "Environmental": 1
+  },
+  "management": {
+    "approaches": {
+      "preserve-in-situ": 26,
+      "adaptive-reuse": 22,
+      "interpretation": 17,
+      "restoration": 14,
+      "community-engagement": 13,
+      "document-before-loss": 8,
+      "protection-regulation": 7,
+      "other": 6,
+      "further-research": 4
+    },
+    "conditionByApproach": {
+      "יציב": {
+        "preserve-in-situ": 12,
+        "document-before-loss": 5,
+        "interpretation": 8,
+        "restoration": 4,
+        "community-engagement": 8,
+        "adaptive-reuse": 7,
+        "further-research": 2,
+        "other": 3,
+        "protection-regulation": 2
+      },
+      "מעורער": {
+        "document-before-loss": 2,
+        "community-engagement": 1,
+        "adaptive-reuse": 6,
+        "preserve-in-situ": 5,
+        "protection-regulation": 1,
+        "restoration": 3,
+        "interpretation": 3,
+        "further-research": 2
+      },
+      "יציבות בינונית": {
+        "preserve-in-situ": 7,
+        "protection-regulation": 3,
+        "other": 2,
+        "restoration": 5,
+        "adaptive-reuse": 7,
+        "interpretation": 5,
+        "community-engagement": 3,
+        "document-before-loss": 1
+      },
+      "מסוכן": {
+        "preserve-in-situ": 2,
+        "interpretation": 1,
+        "protection-regulation": 1,
+        "other": 1,
+        "restoration": 2,
+        "adaptive-reuse": 2,
+        "community-engagement": 1
+      }
+    },
+    "threatChangeTypes": {
+      "fabric": 43,
+      "setting": 16,
+      "use": 16,
+      "unclassified": 3,
+      "infrastructure": 3,
+      "interpretation": 2
+    },
+    "integrityChangeTypes": {
+      "fabric": 41,
+      "unclassified": 30,
+      "use": 24,
+      "setting": 14,
+      "infrastructure": 6,
+      "interpretation": 2
+    },
+    "cardsWithThreats": 28
+  },
+  "evidence": {
+    "cardsWithComparison": 26,
+    "comparisonBasis": {
+      "contrast": 19,
+      "typicality": 3,
+      "other": 2,
+      "rarity": 2
+    },
+    "comparators": {
+      "קולנוע אורה": 2,
+      "הטחנות הגדולות": 2,
+      "טחנות דגון": 1,
+      "מכרות זולבריין (גרמניה)": 1,
+      "קולנוע רון": 1,
+      "קולנוע אוריון": 1,
+      "מבנים נטושים אחרים באזור": 1,
+      "טיפוס הבית הערבי הארץ ישראלי (בית חלל מרכזי) כפי שמתואר בספרות": 1,
+      "בית ICI": 1,
+      "שרידי התשתיות באזור": 1,
+      "מלון תלפיות": 1,
+      "מבני התעשייה המקבילים בעיר": 1,
+      "מבנה הסדנאות שממול": 1,
+      "מבני המגורים המונוליטיים שעל רכס הכרמל": 1,
+      "בית התעשייה (משה גרשטל, 1946)": 1,
+      "בתי חלל מרכזי בסקר ואדי ניסנאס": 1,
+      "בי\"ס אל־חיוואר, רחוב צהיון 5": 1,
+      "התשעים ושלוש 14 / אלנבי 7": 1,
+      "בית הכנסת הרשב\"י": 1,
+      "בית אסתר שטרית": 1,
+      "בתי החלל המרכזי המסורתיים בוואדי סאליב": 1,
+      "בניין המשרדים של ICI": 1,
+      "תחנת הרכבת ההיסטורית בירושלים": 1,
+      "תחנת באר שבע": 1,
+      "בית רוזנפלד": 1,
+      "בית פנחס מרגולין": 1,
+      "בית הכנסת הדרת קודש (הדר הכרמל)": 1,
+      "מבנים היסטוריים העוברים שימור ביוזמות ממוסדות": 1,
+      "נווה צדק": 1,
+      "הדר הכרמל המאוחרת": 1,
+      "מבנה המצברייה (מבנה 40)": 1,
+      "גן העצמאות בתל אביב": 1,
+      "בית הנג'אדה": 1,
+      "מסגד אל־ג'רינה": 1,
+      "מסגד א־זע'יר": 1,
+      "חטיבת גולני 8": 1,
+      "קולנוע עין דור": 1,
+      "קולנוע ארמון": 1,
+      "שיבת ציון 66": 1,
+      "טחנת הרוח במשכנות שאננים בירושלים": 1,
+      "טחנות המים ההיסטוריות בנחל ציפורי": 1,
+      "טחנת הקמח מלחתה": 1,
+      "מבני מגורים עות'מאניים": 1,
+      "חמאמים היסטוריים העומדים כמבנים עצמאיים": 1
+    },
+    "cardsWithDistrictClaim": 23,
+    "sources": {
+      "lines": 148,
+      "urls": 68,
+      "nonUrlLines": 80
+    },
+    "sourceKinds": {
+      "other-web": 40,
+      "encyclopedic": 8,
+      "municipal-gov": 7,
+      "archive": 5,
+      "academic": 3,
+      "heritage-org": 3,
+      "news-media": 2
+    },
+    "photos": 173,
+    "historicalImages": 132,
+    "cardsWithDocument": 14
+  }
+}

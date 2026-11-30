@@ -1,0 +1,907 @@
+{
+ "per": {
+  "preserve-in-situ": {
+   "both": 25,
+   "pipelineOnly": [
+    "card_22"
+   ],
+   "blindOnly": [
+    "card_02",
+    "card_11"
+   ]
+  },
+  "adaptive-reuse": {
+   "both": 20,
+   "pipelineOnly": [
+    "card_18",
+    "card_24"
+   ],
+   "blindOnly": []
+  },
+  "restoration": {
+   "both": 14,
+   "pipelineOnly": [],
+   "blindOnly": [
+    "card_04",
+    "card_14",
+    "card_15",
+    "card_19",
+    "card_20"
+   ]
+  },
+  "document-before-loss": {
+   "both": 8,
+   "pipelineOnly": [],
+   "blindOnly": [
+    "card_03",
+    "card_06",
+    "card_18",
+    "card_28"
+   ]
+  },
+  "interpretation": {
+   "both": 15,
+   "pipelineOnly": [
+    "card_04",
+    "card_11"
+   ],
+   "blindOnly": []
+  },
+  "protection-regulation": {
+   "both": 7,
+   "pipelineOnly": [],
+   "blindOnly": [
+    "card_17"
+   ]
+  },
+  "community-engagement": {
+   "both": 8,
+   "pipelineOnly": [
+    "card_02",
+    "card_11",
+    "card_13",
+    "card_23",
+    "card_27"
+   ],
+   "blindOnly": [
+    "card_04",
+    "card_26"
+   ]
+  },
+  "further-research": {
+   "both": 4,
+   "pipelineOnly": [],
+   "blindOnly": []
+  },
+  "other": {
+   "both": 6,
+   "pipelineOnly": [],
+   "blindOnly": [
+    "card_01",
+    "card_04",
+    "card_05",
+    "card_06",
+    "card_07",
+    "card_11",
+    "card_14",
+    "card_16",
+    "card_18",
+    "card_19",
+    "card_20",
+    "card_23",
+    "card_24",
+    "card_26"
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "card_01",
+   "name": "מתחם הטחנות הגדולות",
+   "condition": "יציב",
+   "pipeline": [
+    "preserve-in-situ",
+    "restoration",
+    "document-before-loss",
+    "interpretation",
+    "community-engagement"
+   ],
+   "blind": [
+    "preserve-in-situ",
+    "restoration",
+    "document-before-loss",
+    "interpretation",
+    "community-engagement",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": true,
+   "docQuote": "בטרם כל פעולת התערבות (אפילו עבודת טיח), חובה לבצע סקר שימור רשמי ומקיף",
+   "blindQuotes": {
+    "preserve-in-situ": "יש לשמר ולתחזק את הממגורות כחלק בלתי נפרד מהאבולוציה של האתר",
+    "restoration": "יתמקד בייצוב שלד הבטון ושיקום הטיח המתקלף",
+    "document-before-loss": "בטרם כל פעולת התערבות (אפילו עבודת טיח), חובה לבצע סקר שימור רשמי ומקיף",
+    "interpretation": "הקמת שילוט חוץ אינטראקטיבי (AR) על חומות המתחם, המציג את תמונות הפועלות ההיסטוריות.",
+    "community-engagement": "יש לפתח תוכנית קהילתית המאפשרת דיאלוג חזותי ללא חדירה מסוכנת לפס הייצור",
+    "other": "גיבוש פרוטוקול תחזוקה שנתי (Maintenance Plan) ייעודי למבני בטון תעשייתיים היסטוריים"
+   },
+   "note": "other = annual maintenance protocol; also continued original use (milling) and night lighting. Stabilisation of the concrete frame is proposed but not as urgent. Miller's house as meeting point not coded as adaptive reuse (main thrust is continued use)."
+  },
+  {
+   "id": "card_02",
+   "name": "קולנוע הדר",
+   "condition": "מעורער",
+   "pipeline": [
+    "adaptive-reuse",
+    "document-before-loss",
+    "community-engagement"
+   ],
+   "blind": [
+    "adaptive-reuse",
+    "preserve-in-situ",
+    "document-before-loss"
+   ],
+   "stab": false,
+   "docBefore": true,
+   "docQuote": "יש לבצע את ההתערבות לאחר תיעוד מלא וסקר מצב קיים",
+   "blindQuotes": {
+    "adaptive-reuse": "הצעת השימור מבקשת להפוך את קולנוע הדר הישן ממרחב נטוש וסגור לליבת תרבות שכונתית פתוחה",
+    "preserve-in-situ": "יש לשמר מרכיבים שמאפשרים לזהות את המבנה כבית קולנוע",
+    "document-before-loss": "יש לבצע את ההתערבות לאחר תיעוד מלא וסקר מצב קיים"
+   },
+   "note": "Free community events are a programme of the new use, not coded as community engagement."
+  },
+  {
+   "id": "card_03",
+   "name": "יהודה הלוי 30",
+   "condition": "מעורער",
+   "pipeline": [
+    "preserve-in-situ",
+    "restoration",
+    "adaptive-reuse",
+    "protection-regulation"
+   ],
+   "blind": [
+    "preserve-in-situ",
+    "restoration",
+    "adaptive-reuse",
+    "protection-regulation",
+    "document-before-loss"
+   ],
+   "stab": false,
+   "docBefore": true,
+   "docQuote": "בכפוף לבדיקה הנדסית ותיעודית",
+   "blindQuotes": {
+    "preserve-in-situ": "אנו ממליצות לשמר את הבית יהודה הלוי 30 קרוב ככל האפשר לצורתו המקורית",
+    "restoration": "ויש לשקם את הפתחים ההיסטוריים שנאטמו, בכפוף לבדיקה הנדסית ותיעודית",
+    "adaptive-reuse": "ניתן לשלב שימוש מגורים, שימוש קהילתי עדין או שימוש משולב",
+    "protection-regulation": "תוך הימנעות מהוספת קומות נוספות",
+    "document-before-loss": "בכפוף לבדיקה הנדסית ותיעודית"
+   },
+   "note": "protection-regulation = building restriction (no added floors). Documentation is a condition on reopening blocked openings."
+  },
+  {
+   "id": "card_04",
+   "name": "סדנאות המשטרה",
+   "condition": "מעורער",
+   "pipeline": [
+    "preserve-in-situ",
+    "adaptive-reuse",
+    "document-before-loss",
+    "interpretation",
+    "further-research"
+   ],
+   "blind": [
+    "preserve-in-situ",
+    "restoration",
+    "adaptive-reuse",
+    "document-before-loss",
+    "community-engagement",
+    "further-research",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": true,
+   "docQuote": "לפני כל פעולה יש לבצע תיעוד מלא: חזיתות, חצר, שלד, פתחים",
+   "blindQuotes": {
+    "preserve-in-situ": "יש לשמר ככל האפשר את שלד הבטון המזוין, העמודים, הקורות",
+    "restoration": "כל התערבות תתמקד בייצוב, מניעת המשך הידרדרות ושמירה על קריאות המבנה",
+    "adaptive-reuse": "שימוש עתידי צריך להתאים לאופי הסדנאי-תעשייתי של המבנה: מלאכה, יצירה, לימוד, תצוגה",
+    "document-before-loss": "לפני כל פעולה יש לבצע תיעוד מלא: חזיתות, חצר, שלד, פתחים",
+    "community-engagement": "מומלץ לאתר ולתעד עדויות של משתמשים לשעבר, אנשי משטרה, בעלי מלאכה",
+    "further-research": "איסוף העדויות יכול לסייע לבחון אם קיים ערך כזה ולהרחיב את הבנת משמעותו התרבותית של המקום",
+    "other": "יש לקבוע תכנית תחזוקה שתעצור רטיבות, קורוזיה, חדירת מים"
+   },
+   "note": "other = maintenance plan. Stabilisation is the focus of interventions but not framed as urgent or first."
+  },
+  {
+   "id": "card_05",
+   "name": "קפה ישראל וצומת הרחובות קיבוץ גלויות וחטיבת גולני",
+   "condition": "יציב",
+   "pipeline": [
+    "preserve-in-situ",
+    "restoration",
+    "interpretation",
+    "document-before-loss",
+    "adaptive-reuse",
+    "community-engagement"
+   ],
+   "blind": [
+    "preserve-in-situ",
+    "restoration",
+    "document-before-loss",
+    "interpretation",
+    "community-engagement",
+    "adaptive-reuse",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "preserve-in-situ": "שימור נפח המבנה, חזיתותיו והאלמנטים האדריכליים המקוריים המאפיינים את הסגנון הבינלאומי.",
+    "restoration": "תיעוד ושיקום פרטי הבנייה המקוריים, תוך שמירה על חומרי הגמר",
+    "document-before-loss": "תיעוד ושיקום פרטי הבנייה המקוריים",
+    "interpretation": "הצבת שילוט או אמצעי פרשנות שיספרו את סיפורו של קפה ישראל",
+    "community-engagement": "תיעוד עדויות, צילומים וסיפורי תושבים",
+    "adaptive-reuse": "התאמת המבנה לשימוש ציבורי או תרבותי שימשיך את ייעודו ההיסטורי כמקום מפגש",
+    "other": "פיתוח המרחב סביב המבנה כחלק ממערך עירוני רחב יותר"
+   },
+   "note": "other = development of surrounding public space. Documentation is paired with restoration but not explicitly placed before it, so documentationBeforeIntervention left false. Heritage trail counted under interpretation."
+  },
+  {
+   "id": "card_06",
+   "name": "בניין סדנאות המשטרה",
+   "condition": "מעורער",
+   "pipeline": [
+    "adaptive-reuse",
+    "preserve-in-situ",
+    "restoration",
+    "interpretation"
+   ],
+   "blind": [
+    "adaptive-reuse",
+    "restoration",
+    "preserve-in-situ",
+    "interpretation",
+    "document-before-loss",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": true,
+   "docQuote": "ביצוע בדיקה קונסטרוקטיבית מקיפה להערכת יציבות השלד לאחר שנים של הזנחה ופלישות",
+   "blindQuotes": {
+    "adaptive-reuse": "חלוקת המחסנים והמוסכים הישנים לחללי עבודה למלאכה זעירה, עיצוב תעשייתי, או אמנות שימושית",
+    "restoration": "שחזור מדויק של קווי הבניין בחזית זו",
+    "preserve-in-situ": "שימור חזותו המאסיבית והנקייה מבטון, שמירה על חלוקת שלוש המסות המדורגות",
+    "interpretation": "יש לשלב אותם בעיצוב הפנים החדש כעדות לגלגוליו של הנכס",
+    "document-before-loss": "ביצוע בדיקה קונסטרוקטיבית מקיפה להערכת יציבות השלד לאחר שנים של הזנחה ופלישות",
+    "other": "ניצול המיקום האסטרטגי ליצירת צומת תחבורה ציבורית"
+   },
+   "note": "other = urban mixed-use and transport-hub planning. The structural survey is an assessment, not stabilisation itself, so stabilisationFirst false; it is counted as a survey before intervention."
+  },
+  {
+   "id": "card_07",
+   "name": "בית ICI",
+   "condition": "מעורער",
+   "pipeline": [
+    "preserve-in-situ",
+    "adaptive-reuse",
+    "interpretation"
+   ],
+   "blind": [
+    "preserve-in-situ",
+    "adaptive-reuse",
+    "interpretation",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "preserve-in-situ": "יש לשמר בקפדנות את החומריות הדואלית של המבנה",
+    "adaptive-reuse": "ההתערבות הפנימית והשימוש החדש שיוצע למבנה (Adaptive Reuse) חייבים להיות תואמים לאופיו ההיסטורי",
+    "interpretation": "חללים אלו ישלבו אמצעי פרשנות (Interpretation) שינגישו לציבור ולבעלי העניין את תולדות המבנה",
+    "other": "יש לנהל ולתחזק את המבנה בראייה של קיימות ארוכת טווח"
+   },
+   "note": "other = long-term maintenance and management. Documentation is proposed during the works, not before, so not coded."
+  },
+  {
+   "id": "card_08",
+   "name": "בית הנגאדה",
+   "condition": "יציב",
+   "pipeline": [
+    "adaptive-reuse",
+    "restoration",
+    "interpretation",
+    "community-engagement",
+    "preserve-in-situ"
+   ],
+   "blind": [
+    "adaptive-reuse",
+    "restoration",
+    "preserve-in-situ",
+    "interpretation",
+    "community-engagement"
+   ],
+   "stab": false,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "adaptive-reuse": "בית הנגאדה יכול להפוך ממבנה נטוש למרכז קהילתי-תרבותי פעיל ודינמי",
+    "restoration": "מומלץ לשקם את הפתחים המקוריים של המבנה באמצעות הסרת חסימות הבטון והבלוקים",
+    "preserve-in-situ": "חשוב לשמור על שכבות הזמן של המבנה- מתקופת ועד השכונות הערביות",
+    "interpretation": "תצוגה המספרת את ההיסטוריה המורכבת של המקום",
+    "community-engagement": "תהליך השימור צריך להתבסס על הצרכים של תושבי שכונת חליסה ולשלב אותם בתכנון השימושים העתידיים של המבנה"
+   },
+   "note": ""
+  },
+  {
+   "id": "card_09",
+   "name": "בית טופיק מוחמד רננו",
+   "condition": "יציבות בינונית",
+   "pipeline": [
+    "preserve-in-situ",
+    "restoration",
+    "protection-regulation",
+    "adaptive-reuse",
+    "other"
+   ],
+   "blind": [
+    "preserve-in-situ",
+    "restoration",
+    "adaptive-reuse",
+    "protection-regulation",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "preserve-in-situ": "יש לשמר ככל הניתן את חומרי הבנייה המקוריים וההיסטוריים של המבנה",
+    "restoration": "במקרים שבהם נדרשת החלפת אבן, תיקון סדקים או השלמת פרטים",
+    "adaptive-reuse": "שימושים קהילתיים מצומצמים, או שימושים ציבוריים רכים בקומת הכניסה יכולים להתאים",
+    "protection-regulation": "בינוי אינטנסיבי חדש בסביבה צריך לשמור על מרווח נשימה סביב החזית הראשית",
+    "other": "יש לשלב את המבנה כנקודת עוגן היסטורית לאורך מערכת השבילים והמדרגות"
+   },
+   "note": "other = landscape, green-route and street-frontage design. A conservation review is required before altering openings (ללא בחינה שימורית פרטנית), but it is a review rather than documentation or a survey, so documentationBeforeIntervention left false."
+  },
+  {
+   "id": "card_10",
+   "name": "בית משה חיון - הבית ביהודה הלוי 54 ",
+   "condition": "מסוכן",
+   "pipeline": [
+    "preserve-in-situ",
+    "restoration",
+    "adaptive-reuse",
+    "interpretation",
+    "protection-regulation",
+    "other"
+   ],
+   "blind": [
+    "restoration",
+    "preserve-in-situ",
+    "protection-regulation",
+    "interpretation",
+    "adaptive-reuse",
+    "other"
+   ],
+   "stab": true,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "restoration": "התמקדות בחיזוק, ניקוי ושיקום מעטפת האבן המקומית והפתחים הקשתיים",
+    "preserve-in-situ": "מומלץ לשמור על החללים הפנימיים המקוריים.",
+    "protection-regulation": "הגדרת הנכס כעוגן היסטורי בתוכניות הפיתוח העתידיות של האזור, תוך שמירה על קווי הבניין ההיסטוריים",
+    "interpretation": "לתצוגה ותיעוד היסטורי של סיפור היציאה מן החומות",
+    "adaptive-reuse": "קומת קרקע פעילה למסחר מקומי, אמנות או פעילות קהילתית הפתוחה לרחוב",
+    "other": "גיבוש תוכנית ניטור ותחזוקה קבועה לאחר סיום העבודות"
+   },
+   "note": "other = monitoring and maintenance plan."
+  },
+  {
+   "id": "card_11",
+   "name": "מבנה המחסנים מול בניין ה-ICI",
+   "condition": "יציבות בינונית",
+   "pipeline": [
+    "adaptive-reuse",
+    "restoration",
+    "interpretation",
+    "community-engagement"
+   ],
+   "blind": [
+    "adaptive-reuse",
+    "preserve-in-situ",
+    "restoration",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "adaptive-reuse": "שיקום קונסטרוקטיבי כללי של חללי הפנים ושינוי ייעודם",
+    "preserve-in-situ": "מומלץ על שימור מעטפת המבנה כולל החזית המעוגלת",
+    "restoration": "לצד שיקום אלמנטים מקוריים (חזיתות, גגונים, חלונות רפפה וסורגים מקוריים)",
+    "other": "להקצות אזורים ייעודיים לאמנות רחוב ולגרפיטי בחצר הפנימית ובחללי הפנים"
+   },
+   "note": "other = designated street-art and graffiti zones; also opening the courtyard to the street."
+  },
+  {
+   "id": "card_12",
+   "name": "מתחם תחנת חיפה מזרח",
+   "condition": "יציבות בינונית",
+   "pipeline": [
+    "preserve-in-situ",
+    "interpretation",
+    "other"
+   ],
+   "blind": [
+    "preserve-in-situ",
+    "interpretation",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "preserve-in-situ": "יש לשמר את מבני האבן ואת חומרי הבנייה המקוריים בגישה זהירה",
+    "interpretation": "מומלץ לחזק את מוזיאון רכבת ישראל באמצעות הצגת סיפוריהם של העובדים והנוסעים",
+    "other": "יש לקבוע תוכנית תחזוקה וניטור ארוכת טווח למבנים, למסילות, לרציפים"
+   },
+   "note": "other = maintenance and monitoring plan; also a safe visitor route and pedestrian access. Garages are kept in their railway use (no adaptive reuse); full reconstruction of the 1946 damage is explicitly rejected."
+  },
+  {
+   "id": "card_13",
+   "name": "בית חמאווי",
+   "condition": "מסוכן",
+   "pipeline": [
+    "adaptive-reuse",
+    "restoration",
+    "preserve-in-situ",
+    "community-engagement"
+   ],
+   "blind": [
+    "adaptive-reuse",
+    "restoration",
+    "preserve-in-situ"
+   ],
+   "stab": true,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "adaptive-reuse": "אנו מציעות לייעד את המבנה לשימוש עתידי ציבורי כמרכז תרבות וקהילה",
+    "restoration": "מומלץ לשקם את סביבת המבנה והבוסתן באופן שישחזר את הקשר ההיסטורי",
+    "preserve-in-situ": "יש לשמר את האלמנטים האדריכליים הייחודיים, ובהם חזית האבן, הפתח הקשתי"
+   },
+   "note": "Structural strengthening and roof repair (also restoration) are placed first."
+  },
+  {
+   "id": "card_14",
+   "name": "מבנה לשימור - וואדי אלסליב",
+   "condition": "יציב",
+   "pipeline": [
+    "preserve-in-situ",
+    "adaptive-reuse",
+    "document-before-loss",
+    "interpretation",
+    "further-research"
+   ],
+   "blind": [
+    "restoration",
+    "preserve-in-situ",
+    "document-before-loss",
+    "adaptive-reuse",
+    "interpretation",
+    "further-research",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": true,
+   "docQuote": "מומלץ לתעד ולבדוק אותם לפני ביצוע התערבויות נוספות.",
+   "blindQuotes": {
+    "restoration": "יש לשמר את חזיתות האבן ולבצע פעולות ניקוי ושיקום באופן מבוקר",
+    "preserve-in-situ": "יש לשמר את הפתחים המקושתים והמלבניים, הכניסה הראשית המודגשת",
+    "document-before-loss": "מומלץ להשלים תיק תיעוד מקיף הכולל תצלומים, חזיתות, חתכים, חומרי בנייה",
+    "adaptive-reuse": "יש להתאים את המסעדה למבנה הקיים באופן המצמצם ככל האפשר פגיעה במרכיביו ההיסטוריים",
+    "interpretation": "מומלץ לשלב אמצעי פרשנות צנוע, כגון לוח מידע או אמצעי דיגיטלי",
+    "further-research": "מומלץ לבצע סקר של חללי המבנה ולאתר רכיבים בעלי ערך אפשרי",
+    "other": "יש להכין תוכנית תחזוקה תקופתית הכוללת בדיקה של האבן והמישקים"
+   },
+   "note": "other = periodic maintenance plan; also accessibility and signage and lighting rules."
+  },
+  {
+   "id": "card_15",
+   "name": "בית כנסת רשב״י",
+   "condition": "יציב",
+   "pipeline": [
+    "preserve-in-situ",
+    "community-engagement",
+    "other"
+   ],
+   "blind": [
+    "preserve-in-situ",
+    "restoration",
+    "community-engagement",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "preserve-in-situ": "יש לשמר את מרכיבי ההנצחה והזיכרון, ובהם עמודי השיש סביב ארון הקודש והבימה",
+    "restoration": "יש להעדיף תיקון ותחזוקה של החומרים הקיימים על פני החלפתם",
+    "community-engagement": "הקהילה המשתמשת בבית הכנסת צריכה להיות שותפה בקבלת החלטות הנוגעות לעתידו",
+    "other": "ולפתח סדר עדיפויות לתחזוקה מונעת"
+   },
+   "note": "other = preventive maintenance priorities; continued religious use. A record of condition and of interventions is proposed (מומלץ ליצור תיעוד מסודר של מצב המבנה) but not explicitly before intervention, so not coded as document-before-loss."
+  },
+  {
+   "id": "card_16",
+   "name": "רקע על אזור ארד אל יהוד",
+   "condition": "יציבות בינונית",
+   "pipeline": [
+    "preserve-in-situ",
+    "adaptive-reuse",
+    "interpretation",
+    "community-engagement",
+    "protection-regulation"
+   ],
+   "blind": [
+    "preserve-in-situ",
+    "protection-regulation",
+    "adaptive-reuse",
+    "interpretation",
+    "community-engagement",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "preserve-in-situ": "יש לשמור ולהציל את בתי האבן המקוריים ששרדו",
+    "protection-regulation": "אל תאפשר בנייה של מגדלי ענק שימחקו לחלוטין את תחושת המרחב האינטימית",
+    "adaptive-reuse": "יש לאפשר למבנים ההיסטוריים עומק פונקציונלי אמיתי",
+    "interpretation": "שילוט היסטורי, שחזור תוואי רכבת היסטורי או אלמנטים גרפיים",
+    "community-engagement": "שלב בה מגורים מגוונים, שטחי עבודה ומרחבים ציבוריים שמשרתים את הקהילה החיה במקום כיום",
+    "other": "שמור על קנה המידה האנושי ועל תוואי הסמטאות ההיסטוריות הצרות"
+   },
+   "note": "Neighbourhood-scale text. other = preservation of urban morphology and pedestrian links; community-engagement here is support for the existing community rather than participation."
+  },
+  {
+   "id": "card_17",
+   "name": "מבנים 27+28 מתחם רכבת חיפה מזרח",
+   "condition": "יציבות בינונית",
+   "pipeline": [
+    "adaptive-reuse",
+    "preserve-in-situ",
+    "interpretation"
+   ],
+   "blind": [
+    "adaptive-reuse",
+    "preserve-in-situ",
+    "interpretation",
+    "protection-regulation"
+   ],
+   "stab": false,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "adaptive-reuse": "באמצעות התאמתם לצרכים עכשוויים של רכבת ישראל",
+    "preserve-in-situ": "יש לשמר ככל האפשר את קירות אבן הגיר המקוריים, מרקם האבן, הפתחים",
+    "interpretation": "ניתן גם להמחיש במרחב את תוואי מסילת השירות ואת רצף הסדנאות שאבד",
+    "protection-regulation": "יש להימנע מתוספות בנייה או מפיתוח סביבתי שיחסמו את הקשר ביניהם"
+   },
+   "note": "protection-regulation = restriction on surrounding building and development."
+  },
+  {
+   "id": "card_18",
+   "name": "גן בנימין",
+   "condition": "יציב",
+   "pipeline": [
+    "preserve-in-situ",
+    "adaptive-reuse",
+    "community-engagement",
+    "further-research"
+   ],
+   "blind": [
+    "preserve-in-situ",
+    "community-engagement",
+    "further-research",
+    "document-before-loss",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": true,
+   "docQuote": "השימור יתבסס על מחקר, תיעוד ותכנון מבוסס ערכים, כך שכל התערבות עתידית תיבחן",
+   "blindQuotes": {
+    "preserve-in-situ": "אנו רוצים לשמור על זהותו ההיסטורית והנופית של הגן ועל האלמנטים המרכזיים",
+    "community-engagement": "הקהילה תהיה שותפה בהמשך התהליך באמצעות הקשבה לצרכים ולרצונות של המשתמשים",
+    "further-research": "השימור יתבסס על מחקר, תיעוד ותכנון מבוסס ערכים",
+    "document-before-loss": "השימור יתבסס על מחקר, תיעוד ותכנון מבוסס ערכים, כך שכל התערבות עתידית תיבחן",
+    "other": "באמצעות תוספת של מתקנים, אזורי משחק, מים, ישיבה ופעילות קהילתית"
+   },
+   "note": "other = new park facilities (play areas, water features) and ongoing maintenance. Research and documentation are stated as the basis for future interventions (a weak 'before')."
+  },
+  {
+   "id": "card_19",
+   "name": "מלון \"זאהרת אל-שאם\" (זהרת אלשאם) / השושן הצחור",
+   "condition": "יציב",
+   "pipeline": [
+    "preserve-in-situ",
+    "document-before-loss",
+    "interpretation"
+   ],
+   "blind": [
+    "preserve-in-situ",
+    "document-before-loss",
+    "restoration",
+    "interpretation",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": true,
+   "docQuote": "לפני כל עבודת שיפוץ יש לבצע תיעוד מקצועי מלא של הציור והחלל",
+   "blindQuotes": {
+    "preserve-in-situ": "יש להשאיר את ציור הקיר במקומו ולא לנתקו מן הקיר",
+    "document-before-loss": "לפני כל עבודת שיפוץ יש לבצע תיעוד מקצועי מלא של הציור והחלל",
+    "restoration": "ולבצע תיקונים נקודתיים בחומרים המתאימים לאבן המקורית",
+    "interpretation": "מומלץ להוסיף ליד הציור שילוט פרשני קצר",
+    "other": "במהלך השיפוץ יש לקבוע אזור הגנה סביב הציור"
+   },
+   "note": "other = a protection zone around the mural during works, plus periodic monitoring. Continued use as a roastery, not adaptive reuse."
+  },
+  {
+   "id": "card_20",
+   "name": "בית התעשייה",
+   "condition": "יציב",
+   "pipeline": [
+    "adaptive-reuse",
+    "preserve-in-situ",
+    "interpretation"
+   ],
+   "blind": [
+    "adaptive-reuse",
+    "restoration",
+    "preserve-in-situ",
+    "interpretation",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "adaptive-reuse": "לדעתנו, שימורו של המבנה צריך בשימוש מחדש תוך מתן דגש על ההיסטוריה שהתרחשה בו",
+    "restoration": "עם שיפוץ מסיבי והתאמה פנימית מלאה לצורכי התעשיה המודרנית של ימינו",
+    "preserve-in-situ": "החזיתות החיצוניות שמדברות את הסגנון הבין לאומי האופייני לשכונת הדר הכרמל ישארו וישמרו כפי שהן.",
+    "interpretation": "מערך שילוט והסברה מושקע הממחיש לעוברי האורח את השתלשלות האירועים",
+    "other": "דרך פיתוח נופי אחיד משני צידי הואדי"
+   },
+   "note": "other = unified landscape development on both sides of the wadi."
+  },
+  {
+   "id": "card_21",
+   "name": "מסגד אל איסתקלאל חיפה",
+   "condition": "יציב",
+   "pipeline": [
+    "preserve-in-situ",
+    "restoration",
+    "protection-regulation",
+    "interpretation",
+    "community-engagement",
+    "other"
+   ],
+   "blind": [
+    "preserve-in-situ",
+    "restoration",
+    "protection-regulation",
+    "community-engagement",
+    "interpretation",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "preserve-in-situ": "לשמר את כל המרכיבים האדריכליים המקוריים של המסגד, לרבות הכיפה, המינרט וחזיתות האבן",
+    "restoration": "ולבצע כל עבודת שימור או שיקום באמצעות חומרים וטכניקות התואמים את המבנה המקורי",
+    "protection-regulation": "לשמור על צירי המבט אל המסגד ולמנוע הקמת מבנים, תוספות או מתקנים",
+    "community-engagement": "לעודד קיום אירועים קהילתיים, תרבותיים וחינוכיים במרחבים הציבוריים הסמוכים למסגד",
+    "interpretation": "לתעד את ההיסטוריה של המסגד באמצעות שילוט, מרכז מידע ואמצעי הסברה דיגיטליים",
+    "other": "להסדיר את השוק והפעילות המסחרית סביב המסגד באמצעות דוכנים מעוצבים ואחידים"
+   },
+   "note": "other = market regulation, public square, greening and mobility. The text's 'לתעד' means presenting the history (signage), so it is coded as interpretation, not documentation."
+  },
+  {
+   "id": "card_22",
+   "name": "מבנה לשימור - וואדי אלסליב",
+   "condition": "יציבות בינונית",
+   "pipeline": [
+    "protection-regulation",
+    "document-before-loss",
+    "preserve-in-situ",
+    "restoration",
+    "adaptive-reuse"
+   ],
+   "blind": [
+    "protection-regulation",
+    "document-before-loss",
+    "restoration",
+    "adaptive-reuse"
+   ],
+   "stab": true,
+   "docBefore": true,
+   "docQuote": "תיעוד מלא של פנים הקומות העליונות כל עוד יש גישה",
+   "blindQuotes": {
+    "protection-regulation": "פתיחת תיק שימור בעיריית חיפה בטרם מכירה",
+    "document-before-loss": "תיעוד מלא של פנים הקומות העליונות כל עוד יש גישה",
+    "restoration": "החשיבות של השלמות והאפשרות להחזיר את החיים והשימוש למבנה גוברים על הערך שבאותנטיות שימור המצב",
+    "adaptive-reuse": "הערך החברתי שבשיקום האזור והחזרת החיים והמסחר"
+   },
+   "note": "Restoration/completion is preferred over keeping the building as found; renewed use is implied, not specified."
+  },
+  {
+   "id": "card_23",
+   "name": "קולנוע הדר",
+   "condition": "יציבות בינונית",
+   "pipeline": [
+    "adaptive-reuse",
+    "restoration",
+    "preserve-in-situ",
+    "community-engagement"
+   ],
+   "blind": [
+    "adaptive-reuse",
+    "restoration",
+    "preserve-in-situ",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "adaptive-reuse": "תוך שילוב פרוגרמות תרבות ומגורים במבנה",
+    "restoration": "ראוי לשמר ולשקם אותן",
+    "preserve-in-situ": "כלפי הרחוב המבנה יישמר כמו שהיה בעבר",
+    "other": "הוספת רובד מגורים מעל המבנה תאפשר משיכה של תושבים נוספים"
+   },
+   "note": "other = a residential addition above the building; the open area kept as an urban garden."
+  },
+  {
+   "id": "card_24",
+   "name": "שיבת ציון 64",
+   "condition": "יציבות בינונית",
+   "pipeline": [
+    "preserve-in-situ",
+    "adaptive-reuse",
+    "interpretation",
+    "restoration"
+   ],
+   "blind": [
+    "preserve-in-situ",
+    "restoration",
+    "interpretation",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "preserve-in-situ": "אנו משמרים את המבנה, אך ההתערבות החדשה אינה נועדה להשלים את החסר",
+    "restoration": "ההתערבות מציעה להשיב את המרפסת האורכית שאפיינה את חזית המבנה",
+    "interpretation": "המבקר יוכל לקרוא את ההיסטוריה דרך החומר, דרך המעבר בין ישן לחדש",
+    "other": "ההתערבות כוללת החלפת קונסטרוקציית הפלדה הזמנית בקונסטרוקציה חדשה מפלדת קורטן"
+   },
+   "note": "other = a new Corten structure with a spiral stair and a roof addition. Revival of the shop floor continues the existing use, so not coded as adaptive reuse. 'תיעוד מלא' appears only in a list of principles."
+  },
+  {
+   "id": "card_25",
+   "name": "״אל-באבור״ - טחנת הגליל",
+   "condition": "יציב",
+   "pipeline": [
+    "preserve-in-situ",
+    "document-before-loss",
+    "community-engagement",
+    "other"
+   ],
+   "blind": [
+    "preserve-in-situ",
+    "document-before-loss",
+    "community-engagement",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "preserve-in-situ": "מומלץ לשמר את מרב החומר המקורי, ובהם קירות האבן, מערכת הקמרונות",
+    "document-before-loss": "מומלץ לתעד באופן שיטתי את הידע, את הסיפורים ואת דרכי העבודה",
+    "community-engagement": "באמצעות עידוד מסחר מקומי, תמיכה בעסקים ותיקים, שיפור המרחב הציבורי",
+    "other": "ההמלצה המרכזית היא להבטיח את המשך פעילותה של הטחנה ושל המסחר בתבלינים"
+   },
+   "note": "other = continued traditional use and ongoing maintenance. Documentation here is of intangible knowledge, against loss; documenting each future intervention is during the works, not before."
+  },
+  {
+   "id": "card_26",
+   "name": "הטחנות הגדולות",
+   "condition": "יציב",
+   "pipeline": [
+    "preserve-in-situ",
+    "protection-regulation",
+    "adaptive-reuse",
+    "interpretation"
+   ],
+   "blind": [
+    "preserve-in-situ",
+    "adaptive-reuse",
+    "interpretation",
+    "community-engagement",
+    "protection-regulation",
+    "other"
+   ],
+   "stab": false,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "preserve-in-situ": "יש לשמר לא רק את המבנים והממגורות, אלא גם את קו הייצור, המכונות",
+    "adaptive-reuse": "מומלץ למקם שימושים ציבוריים, תרבותיים או חינוכיים בחלקים שאינם חיוניים לתהליך הייצור",
+    "interpretation": "ניתן, לדוגמה, לשלב מסלול ביקור מבוקר, תצוגה העוסקת בתולדות הטחנות ובתהליך הייצור",
+    "community-engagement": "סדנאות אפייה וחללי לימוד הקשורים לחיטה ולקמח",
+    "protection-regulation": "יש להבטיח כי פיתוח עתידי במתחם ובסביבתו יחזק את נוכחותם ולא יפגע בקריאותם",
+    "other": "מומלץ לשמר גם את המשך השימוש במקום כמפעל פעיל לייצור קמח"
+   },
+   "note": "other = continued industrial use. protection-regulation = planning control over future development and view corridors."
+  },
+  {
+   "id": "card_27",
+   "name": "מתחם אל-פאשה",
+   "condition": "יציב",
+   "pipeline": [
+    "preserve-in-situ",
+    "adaptive-reuse",
+    "community-engagement"
+   ],
+   "blind": [
+    "preserve-in-situ",
+    "adaptive-reuse"
+   ],
+   "stab": false,
+   "docBefore": false,
+   "docQuote": null,
+   "blindQuotes": {
+    "preserve-in-situ": "יש לשמור על קריאות השכבות ההיסטוריות של מתחם אל־פאשה",
+    "adaptive-reuse": "מומלץ להעניק למתחם שימוש עכשווי פעיל בעל אופי ציבורי, קהילתי או תרבותי"
+   },
+   "note": "The text requires changes to be documented (צריך להיות מתועד), but not before the intervention, so not coded."
+  },
+  {
+   "id": "card_28",
+   "name": "שוק תלפיות",
+   "condition": "מעורער",
+   "pipeline": [
+    "preserve-in-situ",
+    "restoration",
+    "adaptive-reuse",
+    "further-research"
+   ],
+   "blind": [
+    "restoration",
+    "preserve-in-situ",
+    "adaptive-reuse",
+    "further-research",
+    "document-before-loss"
+   ],
+   "stab": false,
+   "docBefore": true,
+   "docQuote": "חשוב להמשיך במחקר, בתיעוד ובמעקב אחר מצבו של המבנה כדי לתמוך בהחלטות שימור עתידיות",
+   "blindQuotes": {
+    "restoration": "מומלץ להמשיך בתהליך השימור והשיקום של שוק תלפיות",
+    "preserve-in-situ": "יש לשמר את המאפיינים המקוריים של המבנה, ובהם החזיתות, החלל המרכזי",
+    "adaptive-reuse": "מומלץ לעודד שימושים ציבוריים, מסחריים וקהילתיים שיחזקו את פעילות המבנה",
+    "further-research": "חשוב להמשיך במחקר, בתיעוד ובמעקב אחר מצבו של המבנה כדי לתמוך בהחלטות שימור עתידיות",
+    "document-before-loss": "בתיעוד ובמעקב אחר מצבו של המבנה כדי לתמוך בהחלטות שימור עתידיות"
+   },
+   "note": "Documentation is stated as support for future conservation decisions (a weak 'before')."
+  }
+ ],
+ "badQuotes": []
+}

@@ -1,0 +1,235 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayelet Hashachar Water Tower Graph</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1d2330; --warn:#b45309; --muted:#64748b; }
+  html, body { height:100%; margin:0; }
+  body { background:var(--bg); color:var(--fg); font:14px system-ui, "Segoe UI", Arial, sans-serif; }
+  #app { height:100%; min-height:540px; }
+  #kg { height:100%; }
+  #fallback { padding:16px; }
+  #fallback p { color:var(--warn); font-weight:700; }
+  #fallback i { color:var(--muted); }
+  /* Overrides of the runtime chrome for the figure */
+  #app .kg-legend { display:none; }
+  #app .kg-title { font-weight:600; }
+  #app .kg-toolbar { flex-wrap:wrap; row-gap:6px; }
+  #app .kg-toolbar-controls { display:contents; }
+  /* The type buttons: one row that starts above the sidebar toggle (--o: the toggle's offset from the toolbar's
+     content edge). The font follows the window width, so all eleven fit from about 1200px up. */
+  #app .kg-filter-row { --o:277px; flex:1 0 calc(100% - var(--o)); order:3; gap:0.3em; margin-inline-start:var(--o); transition:margin 0.18s ease; font-size:clamp(8.5px, 0.74vw, 11px); }
+  #app .kg-collapsed .kg-filter-row { --o:-4px; }
+  #app .kg-filter-btn { font-weight:400; font-size:inherit; padding:0.25em 0.55em; gap:0.35em; white-space:nowrap; }
+  #app .atar-status { display:none; }
+  /* A selected node dims the rest only lightly (the runtime's own values: nodes 0.22, edges 0.12, edge labels 0.5).
+     Unrelated edges stay below the runtime's 0.52 for edges that touch a neighbour. */
+  #app g.kg-node[opacity="0.22"] { opacity:0.7; }
+  #app .kg-edge[stroke-opacity="0.12"] { stroke-opacity:0.4; }
+  #app .kg-edge-label[opacity="0.5"] { opacity:0.85; }
+  /* The water thread (edges marked emph: true in DATA; the runtime drops the field, so tagEmph() adds the class).
+     The runtime's selected-edge colour and arrow, a little wider, at full opacity whatever is selected. (29.11) */
+  #app .kg-edge.kg-emph { stroke:#334155; stroke-width:1.6px !important; stroke-opacity:1; marker-end:url(#kg-arrow-sel); }
+  #app .kg-edge-label.kg-emph { fill:#334155; font-weight:600; opacity:1; }
+</style></head><body>
+
+<div id="app">
+  <div id="kg"></div>
+  <div id="fallback" hidden></div>
+</div>
+
+<script>
+// Knowledge graph of the Ayelet Hashachar water tower: Figure 4 of Alef and Shafriri, "InSites: Design Principles
+// for Integrating AI into Cultural Significance Assessment" (CAA 2026).
+// It continues the graph of the demonstration session of 18 November 2026 (20 nodes, 25 edges; kept unchanged in
+// studies/cases/ayelet-water-tower/session-2026-11-18/html/kg.html). The authors extended it on 29 November 2026
+// to 24 nodes and 36 edges: Kibbutz Ayelet Hashachar as the place that holds the horseshoe and the tower, the later
+// water system fed by the spring, the 1920s-30s water towers of Stage 4 as a shared theme (with Yesod HaMa'ala and
+// Kfar Hittim), Kfar Giladi, and the signal network that both towers belonged to. Another place attaches to a theme
+// or a place, never to a value of the assessed tower. [User] marks the authors' knowledge outside the session's sources.
+// Node positions (ux/uy) are fixed to reproduce the figure; the edges of the water thread are emphasised (emph: true).
+var RUNTIME_URL = 'https://cdn.jsdelivr.net/npm/atar-runtime@0.3.8/dist/atar-runtime.umd.js';
+
+var DATA = {
+  type: 'kg',
+  title: 'Ayelet Hashachar Water Tower (1923) — Knowledge Graph',
+  nodes: [
+    { id: 'tower', ux: -0.14, uy: 0.16, name: 'Ayelet Hashachar Water Tower (1923)', type: 'Heritage Asset', meaning: 'Founding infrastructure of the permanent settlement; its first piped, pressurised water.', epistemic: 'sourced' },
+    { id: 'ica', ux: -0.33, uy: 0.54, name: 'ICA', type: 'Social Group', meaning: 'ICA’s Bureau Technique designed the tower (1922) within its horseshoe plan for the settlement.', epistemic: 'sourced' },
+    { id: 'ica_drawing', ux: -0.85, uy: 0.45, name: 'ICA tower drawing', type: 'Artwork / Artefact', meaning: 'Dated 22 June 1922. Half section, half elevation; gabled top, corner posts, thickened column bases.', epistemic: 'sourced' },
+    { id: 'ahva', ux: -0.22, uy: -0.33, name: 'Ahva group', type: 'Social Group', meaning: 'A group of the Labour Battalion. Built the tower in 1923, learning the trade on the job.', epistemic: 'sourced' },
+    { id: 'ehrlich', ux: -0.05, uy: -0.71, name: 'Michael Ehrlich', type: 'Person', meaning: 'Technician who supervised construction in 1923.', epistemic: 'sourced' },
+    { id: 'plaque', ux: -0.62, uy: -0.35, name: 'Concrete plaque', type: 'Artwork / Artefact', meaning: 'On the north face. Names the labour office, Ahva and Ehrlich; omits ICA. Untreated in 2018, anchors rusting.', epistemic: 'sourced' },
+    { id: 'horseshoe', ux: 0, uy: 0.64, name: 'Horseshoe layout', type: 'Place', meaning: 'ICA-planned core of the kibbutz; the tower stands on the hilltop at its centre.', epistemic: 'sourced' },
+    { id: 'spring', ux: -0.8, uy: 0.11, name: 'Wadi Waqqas spring', type: 'Natural Phenomenon', meaning: 'The tower’s natural water source, pumped up from 1923 (6–9 m³ a day) and contested with Arab al-Kirad; the pump house still stands.', epistemic: 'sourced' },
+    { id: 'shelter', ux: 0.4, uy: -0.19, name: 'Signalling shelter', type: 'Architectural Element', meaning: 'Lookout and signalling shelter of 1936–39, built on the tank in place of the gables; kept in the 2018 restoration.', epistemic: 'sourced' },
+    { id: 'haganah_net', ux: 0.79, uy: 0.26, name: 'Galilee signal network', type: 'Social Group', meaning: 'The Haganah’s Upper Galilee network: settlements linked by Morse and light signals; Abba Rabinowitz operated the tower post.', epistemic: 'sourced' },
+    { id: 'room', ux: 0.3, uy: -0.38, name: 'Room between the columns', type: 'Architectural Element', meaning: 'First a security room and armoury, later the bakery oven, still sometimes used.', epistemic: 'sourced' },
+    { id: 'gables', ux: 0.42, uy: 0.01, name: 'Gables', type: 'Architectural Element', meaning: 'Part of the 1923 ICA design; lost in 1936–39; only painted in 2018.', epistemic: 'sourced' },
+    { id: 'restoration', ux: 0.03, uy: -0.34, name: '2018 restoration', type: 'Event', meaning: 'Kibbutz members, the Council for Conservation and the Upper Galilee Regional Council; concrete repairs; reopened with song and a member’s retelling.', epistemic: 'sourced' },
+    { id: 'yesod', ux: 0.74, uy: 0.58, name: 'Yesod HaMa’ala tower', type: 'Structure / Building', meaning: 'A similar water tower built in the 1930s by Ayelet Hashachar members [Doc:25]. Also a post in the signal network [User: the authors’ knowledge, not in the session’s sources].', epistemic: 'sourced' },
+    { id: 'kfar_hittim', ux: 0.6, uy: 0.18, name: 'Kfar Hittim tower', type: 'Structure / Building', meaning: 'A round tank on arches, by Breuer & Alek (1924–26) [Doc:26, fig. 36].', epistemic: 'interpretive', epistemic_note: 'Form read from the documentation report’s photo [Doc:26, fig. 36].' },
+    { id: 'towers_theme', ux: 0.39, uy: 0.29, name: 'Water towers, 1920s–30s', type: 'Historical Period', meaning: 'The comparison set of Stage 4: the reinforced-concrete water towers built for the new settlements, surveyed by Shusterman’s periods [Doc:24–26].', epistemic: 'sourced' },
+    { id: 'kfar_giladi', ux: -0.4, uy: -0.66, name: 'Kfar Giladi', type: 'Place', meaning: 'Upper Galilee kibbutz where Ehrlich supervised building in 1922–23 before moving with Ahva to Ayelet Hashachar [Art:329].', epistemic: 'sourced' },
+    { id: 'kibbutz', ux: 0.31, uy: 0.5, name: 'Kibbutz Ayelet Hashachar', type: 'Place', meaning: 'Founded in 1918; the permanent site was agreed with ICA in 1922 and built from 1923 around the horseshoe. Its members later built the Yesod HaMa’ala tower and restored this one in 2018.', epistemic: 'sourced' },
+    { id: 'water_system', ux: -0.56, uy: -0.11, name: 'Water system', type: 'Structure / Building', meaning: 'The water system that grew from the spring: the concrete channel and “300” pool (1931–33) watered the orchards; Well A (1936) and the “500” pool (1937) fed the tower. The channel, the “500” pool and Well A were still visible in 2012.', epistemic: 'sourced' },
+    { id: 'v_water', ux: -0.61, uy: 0.27, name: 'Household and farmyard water', type: 'Cultural Value', value_label: 'Environmental-economic — Pressurised water for the households and farmyard, while the fields went short', meaning: 'Secured daily life and the livestock economy; irrigation waited for the wells and Mekorot.', epistemic: 'inferred', epistemic_note: 'Household role sourced; contrast with irrigation inferred from Doc pp. 8, 21.' },
+    { id: 'v_political', ux: -0.93, uy: -0.13, name: 'Two authorships', type: 'Cultural Value', value_label: 'Political-historical — ICA’s design for a temporary commune, signed by its labour builders', meaning: 'Drawing and plaque together record the 1920s contest over settlement form.', epistemic: 'interpretive', epistemic_note: 'Reading drawing and plaque together; neither source states the contest.' },
+    { id: 'v_security', ux: 0.78, uy: -0.26, name: 'Security: signal relay', type: 'Cultural Value', value_label: 'Security — A relay post in the Upper Galilee Haganah signal chain', meaning: 'Significance reaching beyond the kibbutz to the regional network it signalled to.', epistemic: 'inferred', epistemic_note: 'Network reach inferred from the news report and Doc p. 21.' },
+    { id: 'v_social', ux: 0.19, uy: -0.66, name: 'Community stewardship', type: 'Cultural Value', value_label: 'Social — Stewarded by the community itself', meaning: 'Members started and celebrated the restoration; the oven is still sometimes used.', epistemic: 'inferred', epistemic_note: 'Identity role inferred from restoration initiative and continued oven use.' },
+    { id: 'v_tech', ux: 0.66, uy: -0.09, name: 'Decorated concrete tank', type: 'Cultural Value', value_label: 'Technological-aesthetic — A decorated concrete tank where water towers were plain', meaning: 'ICA’s gabled top shares the gabled form of the colony-style houses around it.', epistemic: 'inferred', epistemic_note: 'ICA design choice inferred; Stage 4: decoration alone not distinctive.' }
+  ],
+  edges: [
+    { source: 'ica', target: 'tower', label: 'designed' },
+    { source: 'ahva', target: 'tower', label: 'built' },
+    { source: 'ehrlich', target: 'ahva', label: 'supervised' },
+    { source: 'plaque', target: 'tower', label: 'part_of' },
+    { source: 'plaque', target: 'ahva', label: 'names' },
+    { source: 'tower', target: 'horseshoe', label: 'located_in' },
+    { source: 'ica', target: 'horseshoe', label: 'planned' },
+    { source: 'ica', target: 'ica_drawing', label: 'drew' },
+    { source: 'spring', target: 'tower', label: 'supplied', emph: true },
+    { source: 'shelter', target: 'tower', label: 'part_of' },
+    { source: 'shelter', target: 'gables', label: 'replaced' },
+    { source: 'gables', target: 'tower', label: 'part_of' },
+    { source: 'room', target: 'tower', label: 'part_of' },
+    { source: 'tower', target: 'haganah_net', label: 'relay_post_in' },
+    { source: 'yesod', target: 'haganah_net', label: 'post_in' },
+    { source: 'haganah_net', target: 'v_security', label: 'frames' },
+    { source: 'restoration', target: 'tower', label: 'restored' },
+    { source: 'tower', target: 'towers_theme', label: 'example_of' },
+    { source: 'yesod', target: 'towers_theme', label: 'example_of' },
+    { source: 'kfar_hittim', target: 'towers_theme', label: 'example_of' },
+    { source: 'ahva', target: 'kfar_giladi', label: 'worked_at' },
+    { source: 'horseshoe', target: 'kibbutz', label: 'part_of' },
+    { source: 'tower', target: 'kibbutz', label: 'founding_infrastructure_of' },
+    { source: 'yesod', target: 'kibbutz', label: 'built_by_members_of' },
+    { source: 'spring', target: 'water_system', label: 'feeds', emph: true },
+    { source: 'water_system', target: 'tower', label: 'fed_from_1937', emph: true },
+    { source: 'water_system', target: 'v_water', label: 'carries', emph: true },
+    { source: 'tower', target: 'v_water', label: 'expresses_value', emph: true },
+    { source: 'spring', target: 'v_water', label: 'supports', emph: true },
+    { source: 'plaque', target: 'v_political', label: 'carries' },
+    { source: 'ica_drawing', target: 'v_political', label: 'carries' },
+    { source: 'shelter', target: 'v_security', label: 'carries' },
+    { source: 'room', target: 'v_security', label: 'carries' },
+    { source: 'room', target: 'v_social', label: 'carries' },
+    { source: 'restoration', target: 'v_social', label: 'expresses_value' },
+    { source: 'gables', target: 'v_tech', label: 'carries' }
+  ]
+};
+
+(function () {
+  var D3_URL = 'https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js';
+  var container = document.getElementById('kg');
+  var fallback = document.getElementById('fallback');
+  var SIM = null;          // the runtime's own d3 simulation, captured through d3.forceSimulation
+  var ZOOM = null;         // the runtime's d3 zoom, captured through d3.zoom
+  var lockOnDrag = true;
+  var NODE_R = null;       // node radius from the tuning panel; null = the runtime's own sizes
+  var LINK_DIST = 120;     // link distance; overrides the runtime's own (set on mount and again on every resize)
+
+  function showFallback(msg) {
+    var items = DATA.nodes.map(function (n) {
+      return '<li>' + n.name + ' <i>(' + n.type + ')</i></li>';
+    }).join('');
+    fallback.innerHTML = '<p>' + msg + '</p><ul>' + items + '</ul>';
+    fallback.hidden = false;
+    container.hidden = true;
+  }
+
+  // Preset positions (ux/uy relative to the drawing centre) become pinned fx/fy. No-op when a node has none.
+  function netSize() {
+    var r = container.getBoundingClientRect();
+    var wide = r.width >= 820 && r.height >= 560;
+    return { w: Math.max(r.width - (wide ? 280 : 0), 320), h: Math.max(r.height - 110, 320) };
+  }
+  function pinPositions() {
+    var n = netSize(), cx = n.w / 2, cy = n.h / 2, sx = n.w * 0.30, sy = n.h * 0.36;
+    DATA.nodes.forEach(function (d) {
+      if (typeof d.ux === 'number') { d.fx = cx + d.ux * sx; d.fy = cy + d.uy * sy; }
+    });
+  }
+
+  function loadScript(src, cb, err) {
+    var s = document.createElement('script'); s.src = src; s.onload = cb; s.onerror = err; document.head.appendChild(s);
+  }
+
+  // ---- node names in full, on up to two lines (the runtime cuts them at 20 characters) ----
+  // A name longer than 18 characters breaks at the word boundary nearest its middle. It goes above its node
+  // when more of the node's relations lead downward, below it otherwise, so it does not sit on the arrows
+  // that reach the node. Idempotent: re-applied when the runtime redraws, after a drag and when the layout settles.
+  function fullNames() {
+    var svg = container.querySelector('.atar-kg svg');
+    if (!svg) return;
+    var NS = 'http://www.w3.org/2000/svg', pos = {};
+    var rOf = function (g) { if (NODE_R) return NODE_R; var c = g.querySelector('circle'); return c ? +c.getAttribute('r') || 5.5 : 5.5; };
+    svg.querySelectorAll('g.kg-node').forEach(function (g) { if (g.__data__) pos[g.__data__.id] = g.__data__; });
+    svg.querySelectorAll('g.kg-node').forEach(function (g) {
+      var d = g.__data__, t = g.querySelector('text'); if (!d || !t || !d.name) return;
+      var down = 0, up = 0;
+      DATA.edges.forEach(function (e) {
+        var o = e.source === d.id ? e.target : e.target === d.id ? e.source : null;
+        if (o && pos[o]) { if (pos[o].y > d.y) down++; else up++; }
+      });
+      var side = down > up ? 'above' : 'below';
+      if (t.getAttribute('data-full') === d.name && t.getAttribute('data-side') === side && t.querySelector('tspan')) return;
+      var words = d.name.split(' '), lines = [d.name];
+      if (d.name.length > 18 && words.length > 1) {
+        var best = 1, half = d.name.length / 2;
+        for (var i = 1; i < words.length; i++) if (Math.abs(words.slice(0, i).join(' ').length - half) < Math.abs(words.slice(0, best).join(' ').length - half)) best = i;
+        lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+      }
+      var fs = parseFloat(getComputedStyle(t).fontSize) || 12, lh = fs * 1.15, r = rOf(g);
+      var first = side === 'below' ? r + 3 + fs * 0.8 : -(r + 4) - (lines.length - 1) * lh;
+      t.setAttribute('data-full', d.name); t.setAttribute('data-side', side);
+      t.removeAttribute('dy'); t.removeAttribute('y'); t.textContent = '';
+      lines.forEach(function (s, i) { var sp = document.createElementNS(NS, 'tspan'); sp.setAttribute('x', 0); sp.setAttribute('dy', (i ? lh : first).toFixed(1)); sp.textContent = s; t.appendChild(sp); });
+    });
+  }
+  // The runtime draws after mount returns and redraws on filters; fullNames is idempotent, so its own
+  // mutations end the loop on the next pass.
+  function watch() {
+    new MutationObserver(function () { fullNames(); tagEmph(); }).observe(container, { childList: true, subtree: true });
+  }
+  // Edges marked emph: true in DATA get the class kg-emph (and so do their labels). Only the class list changes,
+  // which the childList observer above does not see, so this does not loop.
+  function tagEmph() {
+    var keys = {};
+    DATA.edges.forEach(function (e) { if (e.emph) keys[e.source + '>' + e.target] = 1; });
+    container.querySelectorAll('.kg-edge, text.kg-edge-label').forEach(function (el) {
+      var d = el.__data__; if (!d || !d.from) return;
+      var on = !!keys[d.from + '>' + d.to];
+      if (el.classList.contains('kg-emph') !== on) el.classList.toggle('kg-emph', on);
+    });
+  }
+
+  function mountRuntime() {
+    try { pinPositions(); window.AtarRuntime.mount(container, DATA, {}); fullNames(); tagEmph(); watch(); setTimeout(fullNames, 700); }
+    catch (e) { showFallback('Graph runtime failed to start. Node list:'); }
+  }
+
+  function loadRuntime() {
+    if (window.AtarRuntime) { mountRuntime(); return; }
+    loadScript(RUNTIME_URL, mountRuntime, function () { showFallback('Graph runtime unavailable. Node list:'); });
+  }
+
+  // Load the same d3 the runtime uses, then wrap forceSimulation and forceLink to keep the names and the link distance.
+  loadScript(D3_URL, function () {
+    if (window.d3 && window.d3.forceSimulation) {
+      var orig = window.d3.forceSimulation;
+      // end.names: once the layout settles, names may change side
+      window.d3.forceSimulation = function () { SIM = orig.apply(this, arguments); SIM.on('end.names', function () { fullNames(); }); return SIM; };
+      // forceLink: any distance the runtime sets is replaced by LINK_DIST
+      var origLink = window.d3.forceLink;
+      window.d3.forceLink = function () {
+        var f = origLink.apply(this, arguments), dist = f.distance;
+        f.distance = function () { return arguments.length ? dist.call(f, LINK_DIST) : dist.call(f); };
+        return f;
+      };
+      var origZoom = window.d3.zoom;
+      window.d3.zoom = function () { ZOOM = origZoom.apply(this, arguments); return ZOOM; };
+    }
+    loadRuntime();
+  }, loadRuntime);
+})();
+</script>
+</body></html>
