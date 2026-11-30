@@ -23,7 +23,7 @@ authors:
     given-names: Yuval
     affiliation: "YuValue – EdTech Consultant, Kiryat Tivon, Israel"
     orcid: "https://orcid.org/0009-0003-7866-8289"
-version: caa2026-v1.0
+version: caa2026-v1.0.1
 date-released: "2026-11-30"
 license: Apache-2.0
 repository-code: "https://github.com/InSites-Lab/insites"

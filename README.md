@@ -1,4 +1,4 @@
-<p align="center"><a href="https://insites-lab.github.io/"><img src="site/insites-logo.jpg" alt="InSites" width="220"></a></p>
+<p align="center"><a href="https://insites-lab.github.io/"><img src="https://insites-lab.github.io/insites-logo.jpg" alt="InSites" width="220"></a></p>
 
 # *InSites*: a research instrument for the study of cultural significance assessment
 
@@ -111,7 +111,6 @@ Upload a heritage document first. The system opens with Stage 0, which reports w
 | [`studies/`](studies/README.md) | The test cases and the research records |
 | [`sites-data/`](sites-data/) | Example source documents for practising with *InSites* |
 | [`tools/claim-extractor/`](tools/claim-extractor/) | The protocol that produced the coding in the Heritage 4.0 record |
-| `site/` | The source of the lab's web page, and the logo at the top of this page |
 
 To adapt *InSites* to your own work, fork the repository; the specification is open under Apache-2.0. Start from [`system/README.md`](system/README.md) and [`system/modules/`](system/modules/).
 
