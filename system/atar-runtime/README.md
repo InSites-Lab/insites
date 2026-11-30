@@ -10,7 +10,7 @@ The division of labour is the point. **The specification emits a short shell and
 AtarRuntime.mount(container, data, host)
 //   container : the DOM node to render into
 //   data      : a kg / assessment / collection object — see data-contract.md
-//   host      : { complete?: (prompt) => Promise<string> }
+//   host      : { complete?: (prompt) => Promise<string>, mapTiles?: a local tile pack (unreleased) }
 ```
 
 `host` is a **capability check, never a platform check**. Where the host supplies a `complete` function the AI-query panel runs live; where it does not, the same panel falls back to copy-to-chat. The runtime never asks which platform it is on.

@@ -118,7 +118,7 @@ Projection rules in 0.3.8: original inputs are not mutated. Missing/unlabeled KG
 | `processQuality.quickBoosts` / `.nextSteps` | `pq.boosts` / `pq.next` |
 | `significance` (string) | `significance.statement` (object) |
 
-- **Map:** Leaflet loads from cdnjs (no iframe), OSM tiles; on Leaflet/tile failure a zero-network SVG vector map renders instead. Sites/comparators with `lat`/`lng` = `null` are skipped; if none have coordinates the Map tab shows a placeholder.
+- **Map:** Leaflet loads from cdnjs (no iframe), OSM tiles; on Leaflet/tile failure a zero-network SVG vector map renders instead. Sites/comparators with `lat`/`lng` = `null` are skipped; if none have coordinates the Map tab shows a placeholder. Where the page refuses images from other origins, a local tile pack passed as `host.mapTiles` keeps the Leaflet map (see **host**; unreleased).
 - **Dynamic tabs (`tabs[]`):** `type` = `table` (`{columns, rows}`) · `cards` (`{cards:[{title,subtitle,body,level,badges}]}`) · `matrix` (`{rowLabels,colLabels,cells}`) · `prose` (`{sections:[{title,body}]}`, `**bold**` supported) · `custom` (`{html}`). Cells matching an asset/site name auto-link to its tab/marker. Dynamic tabs render after the fixed tabs, before AI Query, in array order.
 - **Assessment Report / Debrief / Session-Analysis convention** (single-assessment only): these are NOT fixed tabs — emit them as dynamic `tabs[]` of `type:'prose'`, in this order, with these ids/icons so the mono and runtime agree:
   - `{ id:'report', label:'Report', icon:'📄', type:'prose', data:{ sections:[…] } }` — **always**; sections: Assessment Overview · Key Values · Integrity Snapshot · Significance Statement · Process & Methodology · (≤2 of: Context Effects / Priority Insights / Comparative Position) · optional Session Analytics / User Reflections · a final "📥 Ask in chat to export…" note.
@@ -130,7 +130,31 @@ Projection rules in 0.3.8: original inputs are not mutated. Missing/unlabeled KG
 ## host
 
 ```
-host = { complete?: (prompt: string) => Promise<string> }
+host = { complete?: (prompt: string) => Promise<string>, mapTiles?: TilePack }
 ```
 
 On Claude the shell passes `window.claude.complete` → the AI-Query tab runs live. With no `complete`, it falls back to copy-to-chat. The runtime never calls `AbortController` (DataCloneError); timeouts use `Promise.race`.
+
+### host.mapTiles — a local tile pack (unreleased: in the source, not in 0.3.8)
+
+A page that refuses images from other origins (a Claude artifact does) cannot load live map tiles, and the map falls back to the schematic one. A tile pack is a small set of raster tiles that travels with the page, so the Leaflet map stays. It is part of `host` and not of `DATA`: it is presentation material, and `DATA` stays a projection of the approved findings.
+
+```jsonc
+host.mapTiles = {
+  // one of the two:
+  "urlTemplate": "tiles/{z}/{x}/{y}.png",              // files published beside the page (a relative URL)
+  "tiles": { "12/2452/1647": "data:image/png;base64,…" }, // images embedded in the page, keyed z/x/y
+  "minZoom": 9, "maxZoom": 15,                         // the zoom levels the pack holds; read from the keys of `tiles` when omitted, required with `urlTemplate`
+  "bounds": [[32.8, 35.2], [33.5, 36.0]],              // [[south, west], [north, east]]: how far the map may pan
+  "attribution": [ { "text": "© OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright" } ]
+                                                       // required: a string, or a list of strings and { text, url } links
+}
+```
+
+- With a pack, zoom stays within `minZoom`–`maxZoom` (the fitted view, a single point's view and the zoom on a clicked site are clamped to it), panning stays within `bounds`, and the attribution is always shown on the map. No request leaves the page's origin for a tile.
+- `bounds` limits panning only. A pack usually holds, at its lower zooms, tiles that reach past `bounds`; they are drawn. Above the zoom at which all points fit, a pack usually covers one map panel around each point, and the map is blank beyond that.
+- A point outside `bounds` (a comparator in another country, say) keeps its marker but is out of reach on the map; the first view is fitted to the points inside. Always give `bounds`: without it the first view is fitted to every point, and where that view holds no tile of the pack the schematic map is shown.
+- The lowest zoom of the pack should be no higher than the zoom at which the points inside `bounds` fit one map panel.
+- A pack with no tiles, no attribution or no point inside its `bounds` is ignored, and the map behaves as it does without one: live tiles on an ordinarily served page, the schematic map where they are refused.
+- A pack whose tiles do not load (the files are missing, or the page refuses them) gives the schematic map after the tile timeout, as failed live tiles do.
+- The tiles must come from a source whose terms allow fetching them in advance and passing them on with a page. The OpenStreetMap tile servers do not allow it. The attribution the source requires goes in `attribution`.

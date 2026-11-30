@@ -1,5 +1,12 @@
 # atar-runtime changes
 
+## Unreleased
+
+- Map: accept a local tile pack as `host.mapTiles`, either files beside the page (`urlTemplate`) or images embedded in it (`tiles`). With a pack the Leaflet map stays interactive on a page that refuses images from other origins; zoom and panning are limited to what the pack holds, and its attribution is always shown. Without a pack, or with an unusable one, nothing changes. See `data-contract.md`, **host**.
+- `npm run qa:map-tiles` serves a browser check under `img-src 'self' data:; connect-src 'none'`, with tiles generated locally.
+
+Validation so far: build, syntax check, the Hebrew smoke test and the compatibility tests; the browser check in one desktop Chromium, for both pack forms and for both dashboards, with generated tiles. Not yet checked inside a real artifact, and not with tiles from a map source.
+
 ## 0.3.8 — published 2026-10-07
 
 - Separate unclassified KG nodes from inferred/interpretive labels and counts; retain original value labels and approved display mappings.

@@ -11,6 +11,7 @@
     "check": "node --check dist/atar-runtime.umd.js",
     "qa:gpt-hebrew": "npm run build && node qa/gpt-hebrew-smoke.mjs",
     "qa:compat": "npm run build && node qa/epistemic-compat.mjs",
+    "qa:map-tiles": "npm run build && node qa/map-tiles/serve.mjs",
     "prepublishOnly": "npm run build && npm run check"
   },
   "keywords": [

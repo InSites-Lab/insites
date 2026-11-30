@@ -3,6 +3,8 @@
 // styles/map.css (NOT a cross-origin <link>, which the artifact CSP may block). OSM tiles.
 // On Leaflet-load failure OR tile failure → a zero-network d3-free SVG equirectangular VectorMap,
 // so a map is ALWAYS rendered.
+// Where the page blocks images from other origins (the Claude artifact CSP does), the host can pass
+// a local tile pack as host.mapTiles: tiles that travel with the page. See readTilePack below.
 import { escapeHtml } from './escape.js';
 
 const LEAFLET_JS = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
@@ -37,6 +39,8 @@ export function createMap(container, cfg, env) {
 
   if (!points.length) { return handle; }
 
+  var pack = readTilePack(env && env.host && env.host.mapTiles, points);
+
   if (typeof container.__atarMapToken === 'undefined') container.__atarMapToken = 0;
   var token = ++container.__atarMapToken;
 
@@ -55,7 +59,7 @@ export function createMap(container, cfg, env) {
       // (tiles render for the wrong area). Waiting for a real size makes the map correct from birth.
       whenSized(container, function () {
         if (container.__atarMapToken !== token) return;
-        buildLeaflet(L, container, points, cfg, env, handle, token);
+        buildLeaflet(L, container, points, cfg, env, handle, token, pack);
       });
     })
     .catch(function () {
@@ -95,18 +99,90 @@ function finishReady(handle, cfg) {
   if (typeof cfg.afterReady === 'function') { try { cfg.afterReady(handle); } catch (e) {} }
 }
 
-function buildLeaflet(L, container, points, cfg, env, handle, token) {
+// ── Local tile pack (host.mapTiles) ──
+// Tiles that travel with the page, in one of two forms:
+//   urlTemplate: 'tiles/{z}/{x}/{y}.png'        files published beside the page (a relative URL)
+//   tiles: { 'z/x/y': 'data:image/png;base64,…' }  images embedded in the page
+// with minZoom / maxZoom (the zoom levels the pack holds; read from the keys of `tiles` when omitted),
+// bounds [[south, west], [north, east]] (how far the map may pan) and attribution (required: a string,
+// or a list of strings and { text, url } links).
+// Returns null when there is no usable pack — nothing passed, no tiles, no attribution, or no point
+// inside its bounds — and the map then behaves exactly as it does without one.
+// A point outside the bounds (a comparator in another country, say) keeps its marker but is out of
+// reach; the first view is fitted to the points inside.
+function readTilePack(raw, points) {
+  if (!raw || typeof raw !== 'object') return null;
+  var dict = (raw.tiles && typeof raw.tiles === 'object' && Object.keys(raw.tiles).length) ? raw.tiles : null;
+  var template = (!dict && typeof raw.urlTemplate === 'string' && raw.urlTemplate) ? raw.urlTemplate : null;
+  if (!dict && !template) return null;
+
+  var attribution = attributionHtml(raw.attribution);
+  if (!attribution) return null;
+
+  var minZoom = raw.minZoom != null ? Number(raw.minZoom) : NaN;
+  var maxZoom = raw.maxZoom != null ? Number(raw.maxZoom) : NaN;
+  if (dict && (!isFinite(minZoom) || !isFinite(maxZoom))) {
+    var zs = Object.keys(dict).map(function (k) { return parseInt(k, 10); }).filter(isFinite);
+    if (!zs.length) return null;
+    if (!isFinite(minZoom)) minZoom = Math.min.apply(null, zs);
+    if (!isFinite(maxZoom)) maxZoom = Math.max.apply(null, zs);
+  }
+  if (!isFinite(minZoom) || !isFinite(maxZoom) || minZoom > maxZoom) return null;
+
+  var bounds = null, viewPoints = points, b = raw.bounds;
+  if (Array.isArray(b) && b.length === 2 && Array.isArray(b[0]) && Array.isArray(b[1])) {
+    var s = Math.min(+b[0][0], +b[1][0]), n = Math.max(+b[0][0], +b[1][0]);
+    var w = Math.min(+b[0][1], +b[1][1]), e = Math.max(+b[0][1], +b[1][1]);
+    if (![s, n, w, e].every(isFinite)) return null;
+    viewPoints = points.filter(function (p) { return p.lat >= s && p.lat <= n && p.lng >= w && p.lng <= e; });
+    if (!viewPoints.length) return null; // a pack made for another place
+    bounds = [[s, w], [n, e]];
+  }
+  return { dict: dict, template: template, minZoom: minZoom, maxZoom: maxZoom, bounds: bounds, viewPoints: viewPoints, attribution: attribution };
+}
+
+function attributionHtml(a) {
+  var items = Array.isArray(a) ? a : (a ? [a] : []);
+  return items.map(function (it) {
+    if (typeof it === 'string') return escapeHtml(it);
+    if (!it || !it.text) return '';
+    var url = /^https?:\/\//i.test(it.url || '') ? it.url : '';
+    return url ? '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(it.text) + '</a>' : escapeHtml(it.text);
+  }).filter(Boolean).join(', ');
+}
+
+function tileKey(c) { return c.z + '/' + c.x + '/' + c.y; }
+
+// The only part that knows the pack holds raster images. The pack's bounds limit panning only: at
+// its lower zooms a pack usually holds tiles that reach past them, and those are still drawn.
+function localTileLayer(L, pack) {
+  var opts = { minZoom: pack.minZoom, maxZoom: pack.maxZoom, attribution: pack.attribution };
+  if (pack.template) return L.tileLayer(pack.template, opts);
+  var layer = L.tileLayer('', opts);
+  layer.getTileUrl = function (coords) { return pack.dict[tileKey(coords)] || L.Util.emptyImageUrl; };
+  return layer;
+}
+
+function buildLeaflet(L, container, points, cfg, env, handle, token, pack) {
   handle.mode = 'leaflet';
   container.innerHTML = '';
   container.classList.add('atar-map-leaflet');
 
-  var map = L.map(container, {
+  var mapOpts = {
     zoomControl: true, attributionControl: true, scrollWheelZoom: true,
     fadeAnimation: false, zoomAnimation: false, markerZoomAnimation: false // transform-based anims; off for the same reason as any3d
-  });
+  };
+  // With a local pack the map stays where its tiles are.
+  if (pack) {
+    mapOpts.minZoom = pack.minZoom; mapOpts.maxZoom = pack.maxZoom;
+    if (pack.bounds) { mapOpts.maxBounds = pack.bounds; mapOpts.maxBoundsViscosity = 1; }
+  }
+  function fitZoom(z) { return pack ? Math.max(pack.minZoom, Math.min(pack.maxZoom, z)) : z; }
+
+  var map = L.map(container, mapOpts);
   container.__atarLeafletMap = map; // debug/inspection hook
 
-  var latlngs = points.map(function (p) { return [p.lat, p.lng]; });
+  var latlngs = (pack ? pack.viewPoints : points).map(function (p) { return [p.lat, p.lng]; });
 
   // SET THE VIEW BEFORE ADDING THE TILE LAYER. Order matters: if tiles are added while the map has
   // no/default view and the view is set afterwards, the initial-view tiles linger as orphans and the
@@ -114,14 +190,15 @@ function buildLeaflet(L, container, points, cfg, env, handle, token) {
   // target tiles, one clean grid. getBoundsZoom works here because whenSized guaranteed a real size.
   if (cfg.fit !== false && latlngs.length > 1) {
     var b = L.latLngBounds(latlngs).pad(0.12);
-    map.setView(b.getCenter(), Math.min(12, map.getBoundsZoom(b)), { animate: false });
+    map.setView(b.getCenter(), fitZoom(Math.min(12, map.getBoundsZoom(b))), { animate: false });
   } else {
-    map.setView(latlngs[0] || cfg.center || [31.5, 35], cfg.zoom || (latlngs.length === 1 ? 13 : 7), { animate: false });
+    map.setView(latlngs[0] || cfg.center || [31.5, 35], fitZoom(cfg.zoom || (latlngs.length === 1 ? 13 : 7)), { animate: false });
   }
 
-  var tiles = L.tileLayer(OSM_URL, { maxZoom: 19, attribution: OSM_ATTR, crossOrigin: true });
+  var tiles = pack ? localTileLayer(L, pack) : L.tileLayer(OSM_URL, { maxZoom: 19, attribution: OSM_ATTR, crossOrigin: true });
   var tileLoaded = 0, tileErrors = 0;
-  tiles.on('tileload', function () { tileLoaded++; });
+  // An embedded pack answers a tile it does not hold with an empty image; that is not a loaded tile.
+  tiles.on('tileload', function (ev) { if (!pack || !pack.dict || pack.dict[tileKey(ev.coords)]) tileLoaded++; });
   tiles.on('tileerror', function () { tileErrors++; });
   tiles.addTo(map);
 
@@ -146,7 +223,7 @@ function buildLeaflet(L, container, points, cfg, env, handle, token) {
   };
   handle._focus = function (id) {
     var entry = handle._markers[id]; if (!entry) return;
-    map.setView(entry.marker.getLatLng(), 14);
+    map.setView(entry.marker.getLatLng(), fitZoom(14));
     entry.marker.openPopup();
   };
   handle._invalidate = function () { try { map.invalidateSize(); } catch (e) {} };
