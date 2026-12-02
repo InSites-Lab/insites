@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
-"""InSites session export — v0.2.
+"""InSites session export — v0.3.
 
 Copies an InSites assessment conversation out of the saved session file,
-mechanically, without the model retyping anything. Produces:
-  <name>-transcript.md   the whole conversation, verbatim (text turns)
-  <name>-record.json     every stage section with all its printed versions,
-                         the knowledge-graph / dashboard DATA, and warnings
-  <name>-record.html     the stages as printed, readable, printable to PDF
+mechanically, without the model retyping anything. Produces <name>.zip:
+  index.html        the stages as printed, readable, printable to PDF, with
+                    links to everything else in the package
+  transcript.html   the whole conversation, one anchor per turn
+  transcript.md     the same, as plain text for processing
+  record.json       every stage section with all its printed versions, the
+                    knowledge-graph / dashboard DATA, the run details, the
+                    tool calls per turn, the package listing and warnings
+  sources/          the files the user attached
+  artifacts/        the pages published as artifacts, as they stand
+  files/            files sent to the user in the conversation
+  images/           images the model looked at
+and <name>-record.html, a copy of index.html to view on its own.
 
 Usage:
   python3 -I insites_export.py [--session PATH] [--name NAME] [--out DIR]
@@ -20,9 +28,9 @@ text it updates, labelled with its turn.
 
 Python 3 standard library only.
 """
-import argparse, datetime, glob, hashlib, html, json, os, re, subprocess, sys
+import argparse, base64, datetime, glob, hashlib, html, json, os, re, shutil, subprocess, sys, zipfile
 
-SCHEMA = "insites-record/0.2"
+SCHEMA = "insites-record/0.3"
 STAGE_HEAD = re.compile(r"^(#{2,3})[ \t]*(?:[^\w\s#][^\w\s]*[ \t]*)?([0-6])\.(\d+)\b[^\n]*$", re.M)
 STATUS_SEP = re.compile(r"^\s*─{3,}\s*$", re.M)
 STATUS_LINE = re.compile(r"([0-6])️?⃣\s*(?:Stage|שלב)\s*([0-6])/6", re.I)
@@ -66,14 +74,22 @@ UI = {
                revised_pl="This stage may have been revised later in the conversation, in turns {t}. The text below is as printed; check those turns in the transcript.",
                prov="Copied verbatim from the session file", exported="Exported", turns="turns",
                more="Earlier versions, warnings and the graph and dashboard data are in the record JSON.",
-               missing="Not found in the conversation.", table="Table"),
+               missing="Not found in the conversation.", table="Table",
+               package="In this package", transcript="Transcript", data="Record (JSON)", kg="Knowledge graph",
+               dashboard="Dashboard", after="After the assessment", artifacts="Published artifacts", files="Files sent in the conversation",
+               sources="Sources", images="Images the model looked at", not_kept="not in the package: the file was no longer in the workspace",
+               online="opens on claude.ai", back="Stage record", model="Model", plugin="InSites plugin"),
     "he": dict(record="דוח שלבים", stage="שלב", print="הדפסה / שמירה כ-PDF", contents="תוכן העניינים",
                key="סימון", update="עדכון", turn="תורה", printed="כפי שהודפס בשיחה.",
                revised="ייתכן שהשלב תוקן בהמשך השיחה, בתורה {t}. הנוסח כאן הוא כפי שהודפס; כדאי לבדוק את התורה הזו בתמליל.",
                revised_pl="ייתכן שהשלב תוקן בהמשך השיחה, בתורות {t}. הנוסח כאן הוא כפי שהודפס; כדאי לבדוק את התורות האלה בתמליל.",
                prov="הועתק כלשונו מקובץ השיחה", exported="יוצא", turns="תורות",
                more="גרסאות קודמות, אזהרות ונתוני הגרף והדשבורד נמצאים בקובץ ה-JSON.",
-               missing="לא נמצא בשיחה.", table="טבלה"),
+               missing="לא נמצא בשיחה.", table="טבלה",
+               package="בחבילה הזו", transcript="תמליל", data="רשומה (JSON)", kg="גרף ידע",
+               dashboard="דשבורד", after="אחרי ההערכה", artifacts="ארטיפקטים שפורסמו", files="קבצים שנשלחו בשיחה",
+               sources="מקורות", images="תמונות שהמודל צפה בהן", not_kept="לא בחבילה: הקובץ כבר לא היה בסביבת העבודה",
+               online="נפתח ב-claude.ai", back="דוח שלבים", model="מודל", plugin="פלאגין InSites"),
 }
 KEY = {
     "en": [("", "no mark", "stated in the sources"), ("〰️", "〰️", "inferred from two or more pieces of evidence"),
@@ -111,45 +127,133 @@ def clean(text):
 
 
 # ---------------------------------------------------------------- turns + file replay
+USER_PATH = re.compile(r"""/mnt/user-data/(?:uploads|attachments)/[^\s"'`<>|)\]]+""")
+IMAGE_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".tif", ".tiff", ".bmp")
+
+
+def short(v, n=300):
+    """A tool input value, cut to a readable length for the record."""
+    if isinstance(v, str):
+        return v if len(v) <= n else v[:n] + f"… [{len(v):,} chars]"
+    if isinstance(v, list):
+        return [short(x, n) for x in v[:20]] + ([f"… [{len(v)} items]"] if len(v) > 20 else [])
+    if isinstance(v, dict):
+        return {k: short(x, n) for k, x in v.items()}
+    return v
+
+
 def walk(rows, warnings):
-    """Return (turns, data, title). Turns = [{role, text, tools, ts}]."""
-    turns, title, compact = [], None, 0
-    data = {"files": {}, "ok": [], "failed": [], "published": {}}
+    """Return (turns, data, title, run). Turns = [{role, text, tools, ts}].
+    Tool calls made before a reply's text belong to that reply, not to the user turn before it."""
+    turns, title, compact, pending = [], None, 0, []
+    data = {"files": {}, "ok": [], "failed": [], "published": {}, "log": {}, "results": {},
+            "sources": {}, "images": {}, "sent": {}, "blobs": []}
+    run = {"models": {}, "model_identity": None, "harness_versions": [], "session_ids": [], "started": None, "ended": None}
+
+    def here():
+        # The turn a tool call or attachment belongs to: the open assistant reply, else the next turn.
+        return len(turns) - 1 if turns and turns[-1]["role"] == "assistant" else len(turns)
+
+    def user_turn():
+        # An attachment belongs to the user turn it came with: the open one, else the next.
+        return len(turns) - 1 if turns and turns[-1]["role"] == "user" else len(turns)
+
+    def source(path, how):
+        if path and path not in data["sources"]:
+            data["sources"][path] = {"path": path, "turn": user_turn() if how == "attached" else here(), "how": how}
+
     for o in rows:
         t = o.get("type")
         if t == "ai-title" and o.get("aiTitle"):
             title = o["aiTitle"]
+        if t == "attachment":
+            a = o.get("attachment") or {}
+            if a.get("type") == "model" and (a.get("identity") or {}).get("modelId"):
+                run["model_identity"] = a["identity"]
+            if a.get("type") == "file" and a.get("filename"):
+                source(a["filename"], "attached")
+            for m in a.get("mentions") or []:
+                source(m, "attached")
+            continue
         if t not in ("user", "assistant") or o.get("isSidechain") or o.get("isMeta"):
             continue
+        if o.get("timestamp"):
+            run["started"] = run["started"] or o["timestamp"]
+            run["ended"] = o["timestamp"]
+        if o.get("version") and o["version"] not in run["harness_versions"]:
+            run["harness_versions"].append(o["version"])
+        if o.get("sessionId") and o["sessionId"] not in run["session_ids"]:
+            run["session_ids"].append(o["sessionId"])
         if o.get("isCompactSummary"):
             compact += 1
             continue
         msg = o.get("message") or {}
+        if t == "assistant" and msg.get("model"):
+            run["models"][msg["model"]] = run["models"].get(msg["model"], 0) + 1
         cont = msg.get("content")
         blocks = [{"type": "text", "text": cont}] if isinstance(cont, str) else (cont or [])
         texts, tools = [], []
         for b in blocks:
             if not isinstance(b, dict):
                 continue
-            if b.get("type") == "text":
+            kind = b.get("type")
+            if kind == "text":
                 texts.append(b.get("text", ""))
-            elif b.get("type") == "tool_use" and t == "assistant":
-                tools.append(b.get("name", "?"))
-                replay(b, data, len(turns), o.get("cwd"), warnings)
+                if t == "user":
+                    for m in USER_PATH.finditer(b.get("text", "")):
+                        source(m.group(0), "attached")
+            elif kind in ("image", "document") and t == "user":
+                src = b.get("source") or {}
+                if src.get("type") == "base64" and src.get("data"):
+                    data["blobs"].append({"turn": user_turn(), "kind": kind, "media_type": src.get("media_type"),
+                                          "data": src["data"], "name": (b.get("title") or b.get("name"))})
+            elif kind == "tool_result" and t == "user":
+                c = b.get("content")
+                txt = c if isinstance(c, str) else " ".join(x.get("text", "") for x in (c or []) if isinstance(x, dict))
+                data["results"][b.get("tool_use_id")] = txt
+            elif kind == "tool_use" and t == "assistant":
+                name, inp = b.get("name", "?"), b.get("input") or {}
+                tools.append(name)
+                idx = here()
+                data["log"].setdefault(idx, []).append({"id": b.get("id"), "tool": name, "input": short(inp)})
+                for v in inp.values() if isinstance(inp, dict) else []:
+                    for m in USER_PATH.finditer(v if isinstance(v, str) else json.dumps(v)):
+                        source(m.group(0), "read by the model")
+                p = inp.get("file_path") if isinstance(inp, dict) else None
+                if name == "Read" and p and p.lower().endswith(IMAGE_EXT) and not USER_PATH.match(p):
+                    full = p if os.path.isabs(p) else os.path.join(o.get("cwd") or "", p)
+                    data["images"].setdefault(full, idx)
+                if name == "SendUserFile":
+                    for f in inp.get("files") or []:
+                        full = f if os.path.isabs(f) else os.path.join(o.get("cwd") or "", f)
+                        data["sent"].setdefault(full, idx)
+                replay(b, data, idx, o.get("cwd"), warnings)
         text = clean("\n".join(texts))
         if not text and not tools:
+            continue
+        if t == "assistant" and not text:
+            if turns and turns[-1]["role"] == "assistant":
+                turns[-1]["tools"] += tools
+            else:
+                pending += tools
             continue
         if turns and turns[-1]["role"] == t:
             if text:
                 turns[-1]["text"] = (turns[-1]["text"] + "\n\n" + text).strip()
             turns[-1]["tools"] += tools
         elif text:
-            turns.append({"role": t, "text": text, "tools": tools, "ts": o.get("timestamp")})
-        elif turns:
-            turns[-1]["tools"] += tools
+            if t == "user" and pending and turns:
+                turns[-1]["tools"] += pending  # tool calls with no reply text after them
+                pending = []
+            turns.append({"role": t, "text": text, "tools": (pending if t == "assistant" else []) + tools,
+                          "ts": o.get("timestamp")})
+            if t == "assistant":
+                pending = []
+    if pending and turns:
+        turns[-1]["tools"] += pending
     if compact:
         warnings.append(f"{compact} compaction summary message(s) skipped; original turns before them are kept in the file and exported.")
-    return turns, data, title
+    return turns, data, title, run
 
 
 def replay(block, data, turn_idx, cwd, warnings):
@@ -159,7 +263,7 @@ def replay(block, data, turn_idx, cwd, warnings):
     path = inp.get("file_path")
     if name == "Artifact" and path:
         full = path if os.path.isabs(path) else os.path.join(cwd or "", path)
-        data["published"][full] = turn_idx
+        data["published"][full] = {"turn": turn_idx, "id": block.get("id")}
     if name == "Write" and path:
         files[path] = inp.get("content", "")
     elif name == "Edit" and path:
@@ -191,7 +295,8 @@ def replay(block, data, turn_idx, cwd, warnings):
 def read_published(data):
     """The files published as artifacts, as they stand on disk now. A dashboard or
     graph built by a script holds its computed DATA only here."""
-    for full, turn in data["published"].items():
+    for full, pub in data["published"].items():
+        turn = pub["turn"]
         try:
             src = open(full, encoding="utf-8").read()
         except Exception:
@@ -397,8 +502,8 @@ def kind_of(obj=None, raw="", origin=""):
 def scan_data(src, origin, turn_idx, data, source):
     for m in re.finditer(r"\bDATA\s*=\s*\{", src):
         lit = extract_object(src, m.end() - 1)
-        if not lit:
-            continue
+        if not lit or ":" not in lit:
+            continue  # not an object with data, e.g. part of a sed or grep pattern
         obj = to_json(lit)
         kind = kind_of(obj, lit, origin)
         ev = {"kind": kind, "turn": turn_idx, "origin": origin, "source": source}
@@ -612,7 +717,7 @@ def md_html(md, lang, ctx):
         h = HEADING.match(line)
         if h:
             flush()
-            level = min(6, max(3, len(h.group(1)) + 1))
+            level = (3 if len(h.group(1)) <= 3 else 4) if ctx.get("flat") else min(6, max(3, len(h.group(1)) + 1))
             text = h.group(2).strip()
             ctx["last_heading"] = re.sub(r"^[^\w]+", "", re.sub(r"[*_`]", "", text))
             out.append(f"<h{level}>{inline(text, lang)}</h{level}>")
@@ -626,7 +731,10 @@ def md_html(md, lang, ctx):
             j = i + 2
             while j < len(lines) and lines[j].lstrip().startswith("|"):
                 rows.append(cells(lines[j])); j += 1
-            label = html.escape(ctx.get("last_heading") or UI[lang]["table"], quote=True)
+            base = ctx.get("last_heading") or UI[lang]["table"]
+            seen = ctx.setdefault("labels", {})
+            seen[base] = seen.get(base, 0) + 1
+            label = html.escape(base + (f" ({seen[base]})" if seen[base] > 1 else ""), quote=True)
             wide = ' class="wide"' if len(head) >= 3 else ""
             t = [f'<div class="table-wrap" role="region" tabindex="0" aria-label="{label}"><table{wide}><thead><tr>']
             t += [f'<th scope="col">{inline(c, lang)}</th>' for c in head]
@@ -696,6 +804,7 @@ CSS = """
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15191d;--fg:#e4e8ec;--muted:#a3adb7;--line:#38414a;--soft:#1d2328;--head:#252d35;--accent:#8fb8e0;--note:#2e2716;--note-line:#8a7232;--upd:#1c2733}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+main{overflow-wrap:anywhere}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"}
 .page{max-width:52rem;margin:0 auto;padding:2rem 1rem 4rem}
 header.doc{border-bottom:2px solid var(--fg);padding-bottom:1rem;margin-bottom:1.5rem}
@@ -736,6 +845,15 @@ td:first-child{font-weight:500}
 .update{background:var(--upd);border-inline-start:4px solid var(--accent);padding:.2rem 1rem .4rem;margin:1rem 0;border-radius:4px}
 .update-label{font-size:.82rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin:.5rem 0 0}
 .missing{color:var(--muted);font-style:italic}
+.muted{color:var(--muted)}
+.links{margin:.8rem 0 0;font-size:.92rem}
+section.appendix{border-top:2px solid var(--line);padding-top:1rem;margin-top:3rem}
+section.appendix h2{font-size:1.3rem;margin:0 0 .5rem}
+section.appendix h3{font-size:1.05rem;margin:1.2rem 0 .3rem}
+article.turn{border-bottom:1px solid var(--line);padding:.6rem 0 1rem}
+article.turn>h2{font-size:1rem;margin:.6rem 0 .2rem;color:var(--muted);font-weight:600}
+article.turn.user>h2{color:var(--accent)}
+.tools{font-size:.82rem;color:var(--muted);margin:.4rem 0 0}
 footer.doc{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--muted);font-size:.85rem}
 footer.doc p{margin:.2rem 0}
 @media (max-width:40rem){.page{padding:1.2rem 1rem 3rem}header.doc h1{font-size:1.5rem}section.stage>h2{font-size:1.3rem}table.wide{min-width:40rem}}
@@ -744,7 +862,7 @@ footer.doc p{margin:.2rem 0}
 :root{--bg:#fff;--fg:#000;--muted:#444;--line:#bbb;--soft:#f4f4f4;--head:#e8e8e8;--accent:#1d3f61;--note:#fff;--note-line:#999;--upd:#fff}
 body{font-size:10.5pt;line-height:1.45}
 .page{max-width:none;padding:0}
-button.print,nav.toc{display:none}
+button.print,nav.toc,.links{display:none}
 section.stage{break-before:page;margin:0}
 section.stage:first-of-type{break-before:auto}
 h2,h3,h4{break-after:avoid}
@@ -764,6 +882,15 @@ def esc(s):
     return html.escape(s or "", quote=True)
 
 
+def turn_link(n, href=True):
+    return f'<a href="transcript.html#t{n}">{n}</a>' if href else str(n)
+
+
+def linked(template, turns):
+    a, _, b = template.partition("{t}")
+    return esc(a) + ", ".join(turn_link(n) for n in turns) + esc(b)
+
+
 def write_html(record, path):
     lang = record["language"]
     L, names = UI[lang], STAGE_NAMES[lang]
@@ -777,8 +904,7 @@ def write_html(record, path):
                 f'<h2 id="{sid}-h"><span class="num">{L["stage"]} {n} ·</span> {esc(names[n])}</h2>']
         revs = record["later_revisions"].get(k)
         if revs:
-            t = ", ".join(map(str, revs))
-            part.append(f'<p class="note" role="note">{esc((L["revised_pl"] if len(revs) > 1 else L["revised"]).format(t=t))}</p>')
+            part.append(f'<p class="note" role="note">{linked(L["revised_pl"] if len(revs) > 1 else L["revised"], revs)}</p>')
         secs = record["stages"].get(k)
         if not secs:
             part.append(f'<p class="missing">{L["missing"]}</p>')
@@ -786,7 +912,7 @@ def write_html(record, path):
             if s["text"]:
                 part.append(md_html(s["text"], lang, ctx))
             for u in s["updates"]:
-                part.append(f'<div class="update"><p class="update-label">{L["update"]} · {L["turn"]} {u["turn"]}</p>'
+                part.append(f'<div class="update"><p class="update-label">{L["update"]} · {L["turn"]} {turn_link(u["turn"])}</p>'
                             + md_html(u["text"], lang, ctx) + "</div>")
         part.append("</section>")
         body.append("\n".join(part))
@@ -808,10 +934,12 @@ def write_html(record, path):
 <p class="meta">{L['printed']} {L['exported']} {date} · {record['turn_count']} {L['turns']}</p>
 <ul class="key" aria-label="{L['key']}">{key}</ul>
 <button class="print" type="button" onclick="window.print()">{L['print']}</button>
+{package_links(record, L)}
 </header>
 <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">{L['contents']}</h2><ol start="0">{''.join(toc)}</ol></nav>
 <main>
 {chr(10).join(body)}
+{package_appendix(record, L)}
 </main>
 <footer class="doc">
 <p>{L['prov']} · sha256 {record['sha256'][:12]}… · {record['schema']} · {esc(record['exported_at'])}</p>
@@ -822,6 +950,50 @@ def write_html(record, path):
 </html>
 """
     open(path, "w", encoding="utf-8").write(doc)
+
+
+def package_links(record, L):
+    pk = record.get("package") or {}
+    items = [("transcript.html", L["transcript"]), ("record.json", L["data"])]
+    for key, label in (("kg", L["kg"]), ("dashboard", L["dashboard"])):
+        p = (pk.get("visual_pages") or {}).get(key)
+        if p:
+            items.append((p, label))
+    links = " · ".join(f'<a href="{esc(h)}">{esc(t)}</a>' for h, t in items)
+    return f'<p class="links" aria-label="{esc(L["package"])}">{links}</p>'
+
+
+def package_appendix(record, L):
+    pk = record.get("package") or {}
+    blocks = []
+    after = record.get("after_assessment") or []
+    if after:
+        rows = "".join(f'<li>{L["turn"]} {turn_link(o["turn"])}: <span dir="auto">{esc(" · ".join(o["headings"]))}</span></li>' for o in after)
+        blocks.append(f'<h3>{esc(L["after"])}</h3><ul>{rows}</ul>')
+
+    def files(key, title):
+        lst = pk.get(key) or []
+        if not lst:
+            return
+        rows = []
+        for f in lst:
+            name = esc(f["name"])
+            item = f'<a href="{esc(f["package_path"])}">{name}</a>' if f.get("package_path") else f'{name} <span class="muted">({esc(L["not_kept"])})</span>'
+            if f.get("turn") is not None:
+                item += f' · {L["turn"]} {turn_link(f["turn"])}'
+            if f.get("url"):
+                item += f' · <a href="{esc(f["url"])}">{esc(L["online"])}</a>'
+            rows.append(f"<li>{item}</li>")
+        blocks.append(f'<h3>{esc(title)}</h3><ul>{"".join(rows)}</ul>')
+
+    files("sources", L["sources"])
+    files("artifacts", L["artifacts"])
+    files("files", L["files"])
+    files("images", L["images"])
+    if not blocks:
+        return ""
+    return (f'<section class="appendix" id="package" aria-labelledby="package-h">'
+            f'<h2 id="package-h">{esc(L["package"])}</h2>' + "".join(blocks) + "</section>")
 
 
 def pick_title(visuals, stages, ai_title):
@@ -842,6 +1014,127 @@ def pick_title(visuals, stages, ai_title):
     return "InSites assessment", "default"
 
 
+def write_transcript_html(turns, path, record):
+    lang = record["language"]
+    L = UI[lang]
+    ctx, parts = {"flat": True}, []
+    for i, t in enumerate(turns):
+        who = "User" if t["role"] == "user" else "Claude"
+        ts = f' · <span class="muted">{esc(t["ts"])}</span>' if t.get("ts") else ""
+        body = md_html(t["text"], lang, ctx)
+        tools = f'<p class="tools">Tools: {esc(", ".join(t["tools"]))}</p>' if t["tools"] else ""
+        parts.append(f'<article class="turn {t["role"]}" id="t{i}" dir="auto" aria-labelledby="t{i}-h">'
+                     f'<h2 id="t{i}-h">[{i}] {who}{ts}</h2>{body}{tools}</article>')
+    doc = f"""<!doctype html>
+<html lang="{lang}" dir="{'rtl' if lang == 'he' else 'ltr'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(record['title'])} — {esc(L['transcript'])}</title>
+<style>{CSS}</style>
+</head>
+<body>
+<div class="page">
+<header class="doc">
+<p class="kicker">InSites · {esc(L['transcript'])}</p>
+<h1>{esc(record['title'])}</h1>
+<p class="meta">{len(turns)} {L['turns']} · <a href="index.html">{esc(L['back'])}</a> · <a href="transcript.md">transcript.md</a></p>
+</header>
+<main>
+{chr(10).join(parts)}
+</main>
+<footer class="doc"><p>{L['prov']} · sha256 {record['sha256'][:12]}…</p></footer>
+</div>
+</body>
+</html>
+"""
+    open(path, "w", encoding="utf-8").write(doc)
+
+
+def plugin_version():
+    here = os.path.dirname(os.path.abspath(__file__))
+    for up in ("..", os.path.join("..", ".."), os.path.join("..", "..", "..")):
+        f = os.path.join(here, up, ".claude-plugin", "plugin.json")
+        try:
+            return json.load(open(f, encoding="utf-8")).get("version")
+        except Exception:
+            continue
+    return None
+
+
+def sha_of(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+MAX_FILE = 300 * 1024 * 1024
+EXT = {"image/png": ".png", "image/jpeg": ".jpg", "image/gif": ".gif", "image/webp": ".webp", "application/pdf": ".pdf"}
+
+
+def collect_package(data, tmp):
+    """Decide which files go into the package, under which name. Nothing is changed in them."""
+    used, pk = set(), {"sources": [], "artifacts": [], "files": [], "images": [], "visual_pages": {}}
+    copies = []  # (source path on disk, path in the package)
+
+    def place(folder, src, turn, **extra):
+        name = os.path.basename(src) or "file"
+        entry = {"name": name, "turn": turn, "path": src, **extra}
+        if os.path.isfile(src) and os.path.getsize(src) <= MAX_FILE:
+            target = f"{folder}/{name}"
+            n = 2
+            while target in used:
+                stem, ext = os.path.splitext(name)
+                target = f"{folder}/{stem}-{n}{ext}"
+                n += 1
+            used.add(target)
+            entry.update(package_path=target, bytes=os.path.getsize(src), sha256=sha_of(src))
+            copies.append((src, target))
+        else:
+            entry.update(package_path=None)
+        pk[folder].append(entry)
+        return entry
+
+    for src, info in sorted(data["sources"].items(), key=lambda x: x[1]["turn"]):
+        place("sources", src, info["turn"], how=info["how"])
+    for k, b in enumerate(data["blobs"]):
+        ext = EXT.get(b.get("media_type"), "")
+        f = os.path.join(tmp, f"turn{b['turn']}-{b['kind']}{k + 1}{ext}")
+        try:
+            open(f, "wb").write(base64.b64decode(b["data"]))
+            place("sources", f, b["turn"], how="pasted into the conversation", media_type=b.get("media_type"))
+        except Exception:
+            pass
+    in_sources = {e["path"] for e in pk["sources"]}
+    for src, pub in sorted(data["published"].items(), key=lambda x: x[1]["turn"]):
+        m = re.search(r"https://claude\.ai/[^\s\"'<>)\]]*artifact/[^\s\"'<>)\]]+", data["results"].get(pub.get("id")) or "")
+        place("artifacts", src, pub["turn"], url=m.group(0) if m else None)
+    published = set(data["published"])
+    for src, turn in sorted(data["sent"].items(), key=lambda x: x[1]):
+        if src not in published:
+            place("files", src, turn)
+    for src, turn in sorted(data["images"].items(), key=lambda x: x[1]):
+        if src not in in_sources:
+            place("images", src, turn)
+    return pk, copies
+
+
+def after_assessment(turns, sections):
+    if not sections:
+        return []
+    last = max(s["turn"] for s in sections)
+    out = []
+    for i, t in enumerate(turns):
+        if i <= last or t["role"] != "assistant":
+            continue
+        heads = [re.sub(r"[*_`]", "", h).strip() for h in re.findall(r"^#{1,3}\s+(.+)$", t["text"], re.M)]
+        if heads:
+            out.append({"turn": i, "headings": heads[:3]})
+    return out
+
+
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
@@ -854,7 +1147,8 @@ def main():
     raw = open(path, "rb").read()
     rows, bad = load(path)
     warnings = [f"{bad} unreadable line(s) in the session file."] if bad else []
-    turns, data, ai_title = walk(rows, warnings)
+    turns, data, ai_title, run = walk(rows, warnings)
+    run["plugin_version"] = plugin_version()
     read_published(data)
     visuals = pick_visuals(data, warnings)
 
@@ -875,26 +1169,62 @@ def main():
         warnings.append(f"Stage {n} may have been revised after it was printed, in turn{'s' if len(t) > 1 else ''} "
                         f"{', '.join(map(str, t))}; the record shows it as printed. Check the transcript.")
 
+    name = a.name or f"insites-{datetime.date.today().isoformat()}-{os.path.basename(path)[:8]}"
+    os.makedirs(a.out, exist_ok=True)
+    tmp = os.path.join(a.out, f".{name}-pasted")
+    os.makedirs(tmp, exist_ok=True)
+    package, copies = collect_package(data, tmp)
+    for key, v in visuals.items():
+        origin = (v.get("origin") or "") if isinstance(v, dict) else ""
+        if origin.startswith("published file "):
+            fname = origin[len("published file "):]
+            hit = next((e["package_path"] for e in package["artifacts"] if e["name"] == fname and e.get("package_path")), None)
+            if hit:
+                package["visual_pages"][key] = hit
+    lost = [e["name"] for k in ("sources", "artifacts", "files", "images") for e in package[k] if not e.get("package_path")]
+    if lost:
+        warnings.append(f"{len(lost)} file(s) named in the conversation were no longer in the workspace and are listed but not packaged: "
+                        + ", ".join(lost[:8]) + ("…" if len(lost) > 8 else "") + ".")
+
     stage_text = " ".join(s["text"] for v in stages.values() for s in v)
     now = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
     sha = hashlib.sha256(raw).hexdigest()
     title, title_source = pick_title(visuals, stages, ai_title)
+    tools = {}
+    for turn, calls in sorted(data["log"].items()):
+        for c in calls:
+            url = re.search(r"https://claude\.ai/\S+", data["results"].get(c["id"]) or "") if c["tool"] == "Artifact" else None
+            tools.setdefault(str(turn), []).append({"tool": c["tool"], "input": c["input"], **({"url": url.group(0).rstrip(".,)")} if url else {})})
     record = {
         "schema": SCHEMA, "exported_at": now, "session_file": path, "sha256": sha,
         "title": title, "title_source": title_source, "conversation_title": ai_title,
         "language": lang_of(stage_text or " ".join(t["text"] for t in turns)),
-        "turn_count": len(turns), "stages_found": sorted(stages, key=int),
+        "run": run, "turn_count": len(turns), "stages_found": sorted(stages, key=int),
         "stages": stages, "later_revisions": {str(n): v for n, v in revisions.items()},
-        "visuals": visuals, "warnings": warnings,
+        "visuals": visuals, "after_assessment": after_assessment(turns, sections),
+        "package": package, "tools": tools, "warnings": warnings,
     }
-    name = a.name or f"insites-{datetime.date.today().isoformat()}-{os.path.basename(path)[:8]}"
-    os.makedirs(a.out, exist_ok=True)
-    out = {k: os.path.join(a.out, f"{name}-{k}") for k in ("transcript.md", "record.json", "record.html")}
-    write_transcript(turns, out["transcript.md"], {"title": title, "exported_at": now, "session_file": path, "sha256": sha})
-    json.dump(record, open(out["record.json"], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    write_html(record, out["record.html"])
+
+    folder = os.path.join(a.out, name)
+    os.makedirs(folder, exist_ok=True)
+    meta = {"title": title, "exported_at": now, "session_file": path, "sha256": sha}
+    write_transcript(turns, os.path.join(folder, "transcript.md"), meta)
+    write_transcript_html(turns, os.path.join(folder, "transcript.html"), record)
+    json.dump(record, open(os.path.join(folder, "record.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    write_html(record, os.path.join(folder, "index.html"))
+    zpath = os.path.join(a.out, f"{name}.zip")
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in ("index.html", "transcript.html", "transcript.md", "record.json"):
+            z.write(os.path.join(folder, f), f"{name}/{f}")
+        for src, target in copies:
+            z.write(src, f"{name}/{target}")
+    preview = os.path.join(a.out, f"{name}-record.html")
+    shutil.copyfile(os.path.join(folder, "index.html"), preview)
+    shutil.rmtree(tmp, ignore_errors=True)
 
     print(f"session file : {path} ({len(raw):,} bytes, {len(rows)} records)")
+    print(f"run          : model {', '.join(run['models']) or (run['model_identity'] or {}).get('modelId') or 'unknown'}; "
+          f"plugin {run['plugin_version'] or 'unknown'}")
     print(f"turns        : {len(turns)}  (user {sum(t['role'] == 'user' for t in turns)}, assistant {sum(t['role'] == 'assistant' for t in turns)})")
     print(f"title        : {title} (from the {title_source})")
     print(f"stages found : {', '.join(record['stages_found']) or 'none'}")
@@ -905,11 +1235,13 @@ def main():
     vis = [f"{k} from turn {v['from_turn']} ({v['origin']})" if v.get("data") is not None else f"{k}: unparsed only"
            for k, v in visuals.items() if isinstance(v, dict)]
     print("visuals      : " + (", ".join(vis) or "none"))
+    print("package      : " + ", ".join(f"{k} {sum(1 for e in package[k] if e.get('package_path'))}/{len(package[k])}"
+                                       for k in ("sources", "artifacts", "files", "images")))
     print("warnings     :" + ("" if warnings else " none"))
     for w in warnings:
         print("   - " + w)
-    for k, p in out.items():
-        print(f"wrote        : {os.path.abspath(p)}")
+    print(f"wrote        : {os.path.abspath(zpath)}  ({os.path.getsize(zpath):,} bytes)")
+    print(f"wrote        : {os.path.abspath(preview)}  (the stage record, to view on its own)")
 
 
 if __name__ == "__main__":
