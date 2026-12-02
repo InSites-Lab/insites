@@ -32,6 +32,7 @@ The version you are running is in `.claude-plugin/plugin.json`.
 | `read-collection` | `read collection` / `קריאת אוסף` | Reading across several sites, and the collection dashboard |
 | `stage-spec` | `spec` / `מפרט` | A standalone specification derived from one stage |
 | `claim-extractor` | `extract claims` | The research coding protocol from [`tools/claim-extractor/`](../../../tools/claim-extractor/) |
+| `export` | `export` / `ייצא תיעוד` | Saves the session as files: the transcript, and the final stages with the graph and dashboard data (JSON and printable HTML). A bundled script copies them from the session file; see [`tools/session-export/`](../../../tools/session-export/) |
 
 | Agent | Where it runs | Does |
 | --- | --- | --- |

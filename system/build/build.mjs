@@ -85,6 +85,10 @@ function buildPlugin() {
     if (skill.copy) {
       // A skill that already exists as a file elsewhere in the repository.
       writeFile(path.join(dir, 'SKILL.md'), read(path.join(ROOT, skill.copy)));
+      // Files the skill carries beside its SKILL.md (e.g. a script), copied as they are.
+      for (const [rel, src] of Object.entries(skill.files || {})) {
+        writeFile(path.join(dir, rel), read(path.join(ROOT, src)));
+      }
       continue;
     }
 

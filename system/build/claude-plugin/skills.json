@@ -86,6 +86,10 @@
     },
     "claim-extractor": {
       "copy": "tools/claim-extractor/SKILL.md"
+    },
+    "export": {
+      "copy": "tools/session-export/SKILL.md",
+      "files": { "scripts/insites_export.py": "tools/session-export/insites_export.py" }
     }
   }
 }
