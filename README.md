@@ -111,7 +111,7 @@ Upload a heritage document first. The system opens with Stage 0, which reports w
 | [`studies/`](studies/README.md) | The test cases and the research records |
 | [`sites-data/`](sites-data/) | Example source documents for practising with *InSites* |
 | [`tools/claim-extractor/`](tools/claim-extractor/) | The protocol that produced the coding in the Heritage 4.0 record |
-| [`tools/session-export/`](tools/session-export/) | Saves an assessment session as files: the transcript and the final stages. The plugin's `export` skill |
+| [`tools/session-export/`](tools/session-export/) | Saves an assessment session as files: the transcript and the stages as printed. The plugin's `export` skill |
 
 To adapt *InSites* to your own work, fork the repository; the specification is open under Apache-2.0. Start from [`system/README.md`](system/README.md) and [`system/modules/`](system/modules/).
 
