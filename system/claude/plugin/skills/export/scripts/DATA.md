@@ -15,7 +15,7 @@ This package was produced by the InSites export script (`insites_export.py`) fro
 | `files/` | Files the model sent to the user, wrote, or put in the outputs folder |
 | `images/` | Images the model opened that are not among the sources |
 | `agents/` | Reports returned by agents (subagents, background tasks), each verbatim under a short header the script writes |
-| `session/session.jsonl` | Only when the export was run with `--include-session`: the session file line for line, without the rows of type `prompt_snapshot` and `cowork_memory_context` (the system prompt and the user's memory) |
+| `session/session.jsonl` | Only when the export was run with `--include-session`: the session file line for line, without the rows, or attachment rows, of type `prompt_snapshot` and `cowork_memory_context` (the system prompt and the user's memory). Everything else stays, including the paths and identifiers the harness writes into ordinary rows |
 
 ## Messages
 

@@ -239,7 +239,9 @@ def walk(rows, warnings):
             tid = b.get("tool_use_id")
             data["results"][tid] = txt
             if tid in data["export_calls"]:  # an earlier export: its own outputs are not files of the session
-                data["export_outputs"].update(os.path.basename(p.strip()) for p in re.findall(r"^wrote\s*:\s*(.+?)\s+\(", txt, re.M))
+                # 0.1.10 and later print "wrote : <path>  (<size>)"; earlier versions printed the path alone.
+                data["export_outputs"].update(os.path.basename(p.strip())
+                                              for p in re.findall(r"^wrote\s*:\s*(.+?)(?:\s{2,}\(.*)?\s*$", txt, re.M))
             if data["tool_names"].get(tid) in AGENT_TOOLS and txt.strip() and not LAUNCHED.match(txt):
                 data["agents"].append({"turn": here(), "via": data["tool_names"][tid], "id": tid, "summary": None, "text": txt})
         text = clean(raw)
@@ -1263,12 +1265,15 @@ SESSION_DROP = {"prompt_snapshot", "cowork_memory_context"}  # the system prompt
 
 
 def session_copy(path, tmp):
-    """The session file line for line, without the rows that hold the system prompt or memory."""
+    """The session file line for line, without the rows that hold the system prompt or memory.
+    Such a row is either of that type or, as in claude.ai session files, an attachment of that type."""
     kept, dropped = [], {}
     with open(path, encoding="utf-8") as f:
         for line in f:
             try:
-                kind = json.loads(line).get("type")
+                o = json.loads(line)
+                a = o.get("attachment")
+                kind = a.get("type") if o.get("type") == "attachment" and isinstance(a, dict) else o.get("type")
             except Exception:
                 kind = None
             if kind in SESSION_DROP:
