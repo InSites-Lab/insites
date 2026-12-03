@@ -30,7 +30,7 @@ Python 3 standard library only.
 """
 import argparse, base64, datetime, glob, hashlib, html, json, os, re, shutil, subprocess, sys, zipfile
 
-SCHEMA = "insites-record/0.3"
+SCHEMA = "insites-record/0.4"
 STAGE_HEAD = re.compile(r"^(#{2,3})[ \t]*(?:[^\w\s#][^\w\s]*[ \t]*)?([0-6])\.(\d+)\b[^\n]*$", re.M)
 STATUS_SEP = re.compile(r"^\s*─{3,}\s*$", re.M)
 STATUS_LINE = re.compile(r"([0-6])️?⃣\s*(?:Stage|שלב)\s*([0-6])/6", re.I)
@@ -80,10 +80,10 @@ UI = {
                sources="Sources", images="Images the model looked at", not_kept="not in the package: the file was no longer in the workspace",
                online="opens on claude.ai", back="Stage record", model="Model", plugin="InSites plugin"),
     "he": dict(record="דוח שלבים", stage="שלב", print="הדפסה / שמירה כ-PDF", contents="תוכן העניינים",
-               key="סימון", update="עדכון", turn="תורה", printed="כפי שהודפס בשיחה.",
-               revised="ייתכן שהשלב תוקן בהמשך השיחה, בתורה {t}. הנוסח כאן הוא כפי שהודפס; כדאי לבדוק את התורה הזו בתמליל.",
-               revised_pl="ייתכן שהשלב תוקן בהמשך השיחה, בתורות {t}. הנוסח כאן הוא כפי שהודפס; כדאי לבדוק את התורות האלה בתמליל.",
-               prov="הועתק כלשונו מקובץ השיחה", exported="יוצא", turns="תורות",
+               key="סימון", update="עדכון", turn="הודעה", printed="כפי שהודפס בשיחה.",
+               revised="ייתכן שהשלב תוקן בהמשך השיחה, בהודעה {t}. הנוסח כאן הוא כפי שהודפס; כדאי לבדוק את ההודעה הזו בתמליל.",
+               revised_pl="ייתכן שהשלב תוקן בהמשך השיחה, בהודעות {t}. הנוסח כאן הוא כפי שהודפס; כדאי לבדוק את ההודעות האלה בתמליל.",
+               prov="הועתק כלשונו מקובץ השיחה", exported="יוצא", turns="הודעות",
                more="גרסאות קודמות, אזהרות ונתוני הגרף והדשבורד נמצאים בקובץ ה-JSON.",
                missing="לא נמצא בשיחה.", table="טבלה",
                package="בחבילה הזו", transcript="תמליל", data="רשומה (JSON)", kg="גרף ידע",
@@ -145,7 +145,7 @@ def short(v, n=300):
 def walk(rows, warnings):
     """Return (turns, data, title, run). Turns = [{role, text, tools, ts}].
     Tool calls made before a reply's text belong to that reply, not to the user turn before it."""
-    turns, title, compact, pending = [], None, 0, []
+    turns, title, compact, pending, pending_models = [], None, 0, [], []
     data = {"files": {}, "ok": [], "failed": [], "published": {}, "log": {}, "results": {},
             "sources": {}, "images": {}, "sent": {}, "blobs": []}
     run = {"models": {}, "model_identity": None, "harness_versions": [], "session_ids": [], "started": None, "ended": None}
@@ -158,9 +158,23 @@ def walk(rows, warnings):
         # An attachment belongs to the user turn it came with: the open one, else the next.
         return len(turns) - 1 if turns and turns[-1]["role"] == "user" else len(turns)
 
-    def source(path, how):
+    def source(path, how, turn):
         if path and path not in data["sources"]:
-            data["sources"][path] = {"path": path, "turn": user_turn() if how == "attached" else here(), "how": how}
+            data["sources"][path] = {"path": path, "turn": turn, "how": how}
+
+    def add_models(turn, models):
+        # The model(s) that wrote a reply, in the order first seen; one reply may span several session rows.
+        # Tool calls left without reply text can end up listed under a user turn; that turn gets no model.
+        if turn["role"] != "assistant":
+            return
+        for m in models:
+            if m not in turn["models"]:
+                turn["models"].append(m)
+
+    def names_a_file(path):
+        # A path in a tool input may be a shell pattern, a variable or a folder rather than a file.
+        name = path.rsplit("/", 1)[-1]
+        return not re.search(r"[*?\[\]${}]", path) and "." in name.strip(".")
 
     for o in rows:
         t = o.get("type")
@@ -171,9 +185,9 @@ def walk(rows, warnings):
             if a.get("type") == "model" and (a.get("identity") or {}).get("modelId"):
                 run["model_identity"] = a["identity"]
             if a.get("type") == "file" and a.get("filename"):
-                source(a["filename"], "attached")
+                source(a["filename"], "attached", user_turn())
             for m in a.get("mentions") or []:
-                source(m, "attached")
+                source(m, "attached", user_turn())
             continue
         if t not in ("user", "assistant") or o.get("isSidechain") or o.get("isMeta"):
             continue
@@ -201,7 +215,7 @@ def walk(rows, warnings):
                 texts.append(b.get("text", ""))
                 if t == "user":
                     for m in USER_PATH.finditer(b.get("text", "")):
-                        source(m.group(0), "attached")
+                        source(m.group(0), "attached", user_turn())
             elif kind in ("image", "document") and t == "user":
                 src = b.get("source") or {}
                 if src.get("type") == "base64" and src.get("data"):
@@ -218,7 +232,8 @@ def walk(rows, warnings):
                 data["log"].setdefault(idx, []).append({"id": b.get("id"), "tool": name, "input": short(inp)})
                 for v in inp.values() if isinstance(inp, dict) else []:
                     for m in USER_PATH.finditer(v if isinstance(v, str) else json.dumps(v)):
-                        source(m.group(0), "read by the model")
+                        if names_a_file(m.group(0)):
+                            source(m.group(0), "attached", idx)  # a file the user uploaded, first named here
                 p = inp.get("file_path") if isinstance(inp, dict) else None
                 if name == "Read" and p and p.lower().endswith(IMAGE_EXT) and not USER_PATH.match(p):
                     full = p if os.path.isabs(p) else os.path.join(o.get("cwd") or "", p)
@@ -231,26 +246,33 @@ def walk(rows, warnings):
         text = clean("\n".join(texts))
         if not text and not tools:
             continue
+        mdl = [msg["model"]] if t == "assistant" and msg.get("model") else []
         if t == "assistant" and not text:
             if turns and turns[-1]["role"] == "assistant":
                 turns[-1]["tools"] += tools
+                add_models(turns[-1], mdl)
             else:
                 pending += tools
+                pending_models += mdl
             continue
         if turns and turns[-1]["role"] == t:
             if text:
                 turns[-1]["text"] = (turns[-1]["text"] + "\n\n" + text).strip()
             turns[-1]["tools"] += tools
+            add_models(turns[-1], mdl)
         elif text:
             if t == "user" and pending and turns:
                 turns[-1]["tools"] += pending  # tool calls with no reply text after them
-                pending = []
+                add_models(turns[-1], pending_models)
+                pending, pending_models = [], []
             turns.append({"role": t, "text": text, "tools": (pending if t == "assistant" else []) + tools,
-                          "ts": o.get("timestamp")})
+                          "ts": o.get("timestamp"), "models": []})
+            add_models(turns[-1], (pending_models if t == "assistant" else []) + mdl)
             if t == "assistant":
-                pending = []
+                pending, pending_models = [], []
     if pending and turns:
         turns[-1]["tools"] += pending
+        add_models(turns[-1], pending_models)
     if compact:
         warnings.append(f"{compact} compaction summary message(s) skipped; original turns before them are kept in the file and exported.")
     return turns, data, title, run
@@ -658,7 +680,8 @@ def write_transcript(turns, path, meta):
              "Text turns copied verbatim; tool calls listed by name only.", ""]
     for i, t in enumerate(turns):
         who = "User" if t["role"] == "user" else "Claude"
-        lines += [f"## [{i}] {who}" + (f" · {t['ts']}" if t.get("ts") else ""), "", t["text"], ""]
+        lines += [f"## [{i}] {who}" + (f" · {t['ts']}" if t.get("ts") else "")
+                  + (f" · {'+'.join(t['models'])}" if t.get("models") else ""), "", t["text"], ""]
         if t["tools"]:
             lines += [f"*Tools: {', '.join(t['tools'])}*", ""]
     open(path, "w", encoding="utf-8").write("\n".join(lines))
@@ -1021,6 +1044,8 @@ def write_transcript_html(turns, path, record):
     for i, t in enumerate(turns):
         who = "User" if t["role"] == "user" else "Claude"
         ts = f' · <span class="muted">{esc(t["ts"])}</span>' if t.get("ts") else ""
+        if t.get("models"):
+            ts += f' · <span class="muted">{esc(" + ".join(t["models"]))}</span>'
         body = md_html(t["text"], lang, ctx)
         tools = f'<p class="tools">Tools: {esc(", ".join(t["tools"]))}</p>' if t["tools"] else ""
         parts.append(f'<article class="turn {t["role"]}" id="t{i}" dir="auto" aria-labelledby="t{i}-h">'
@@ -1199,7 +1224,9 @@ def main():
         "schema": SCHEMA, "exported_at": now, "session_file": path, "sha256": sha,
         "title": title, "title_source": title_source, "conversation_title": ai_title,
         "language": lang_of(stage_text or " ".join(t["text"] for t in turns)),
-        "run": run, "turn_count": len(turns), "stages_found": sorted(stages, key=int),
+        "run": run, "turn_count": len(turns),
+        "turn_models": {str(i): t["models"] for i, t in enumerate(turns) if t.get("models")},
+        "stages_found": sorted(stages, key=int),
         "stages": stages, "later_revisions": {str(n): v for n, v in revisions.items()},
         "visuals": visuals, "after_assessment": after_assessment(turns, sections),
         "package": package, "tools": tools, "warnings": warnings,
