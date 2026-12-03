@@ -18,6 +18,8 @@ This skill copies the conversation out; it does not assess, summarise or rewrite
 
    `<site>` is a short ASCII slug of the asset name (e.g. `ayelet-water-tower`). If unsure, leave `--name` out.
 
+   Add `--include-session` only when the user asks for the session file itself to be in the package. It copies the session file without its system-prompt and memory rows.
+
 2. Send the two files it reports to the user: the package `<name>.zip` as a download, and `<name>-record.html` to view on its own.
 
 3. In the reply, in the output language:
@@ -27,6 +29,6 @@ This skill copies the conversation out; it does not assess, summarise or rewrite
 ## Rules
 
 - **Never write, complete, correct, merge, summarise or retype any exported file**, even when the script reports a missing stage or a warning. The files hold only what the script copied.
-- The record shows each stage as it was printed. Where a section was reprinted only in part, the partial reprint follows the text it updates, labelled with its turn. Where a later turn may have revised a stage without printing it again, the stage carries a note linking to that turn. Both are for the reader to check in the transcript. Do not offer to reprint stages, and do not resolve these yourself.
+- The record shows each stage as it was printed. Where a section was reprinted only in part, the partial reprint follows the text it updates, labelled with its message. Where a later message may have revised a stage without printing it again, the stage carries a note linking to that message. Both are for the reader to check in the transcript. Do not offer to reprint stages, and do not resolve these yourself.
 - If the script stops with "no saved session file found", tell the user that this conversation cannot be exported mechanically. Do not produce a model-written copy unless the user asks for one; if they do, name it `…-model-written.md` and state at its top that it was written by the model, not copied.
 - Exporting again later in the session is fine: each run writes a new package.

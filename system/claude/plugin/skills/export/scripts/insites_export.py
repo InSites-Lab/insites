@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
-"""InSites session export — v0.3.
+"""InSites session export — record schema 0.4.
 
 Copies an InSites assessment conversation out of the saved session file,
 mechanically, without the model retyping anything. Produces <name>.zip:
   index.html        the stages as printed, readable, printable to PDF, with
                     links to everything else in the package
-  transcript.html   the whole conversation, one anchor per turn
+  transcript.html   the whole conversation, one anchor per message
   transcript.md     the same, as plain text for processing
-  record.json       every stage section with all its printed versions, the
-                    knowledge-graph / dashboard DATA, the run details, the
-                    tool calls per turn, the package listing and warnings
+  record.json       the messages table, every stage section with all its
+                    printed versions, the knowledge-graph / dashboard DATA,
+                    the run details, the tool calls per message, the package
+                    listing and warnings
+  DATA.md           what each file and field holds (copied from next to this script)
   sources/          the files the user attached
   artifacts/        the pages published as artifacts, as they stand
-  files/            files sent to the user in the conversation
+  files/            files sent to the user, written or put in the outputs folder
   images/           images the model looked at
+  agents/           the reports agents returned
+  session/          with --include-session: the session file, minus system-prompt and memory rows
 and <name>-record.html, a copy of index.html to view on its own.
 
 Usage:
-  python3 -I insites_export.py [--session PATH] [--name NAME] [--out DIR]
+  python3 -I insites_export.py [--session PATH] [--name NAME] [--out DIR] [--include-session]
 
 Nothing here interprets the assessment. Every text field is copied from the
 session file. What the script removes is fixed conversational wording that the
@@ -69,10 +73,13 @@ STAGE_NAMES = {
 }
 UI = {
     "en": dict(record="Stage record", stage="Stage", print="Print / save as PDF", contents="Contents",
-               key="Notation", update="Update", turn="turn", printed="As printed in the conversation.",
-               revised="This stage may have been revised later in the conversation, in turn {t}. The text below is as printed; check that turn in the transcript.",
-               revised_pl="This stage may have been revised later in the conversation, in turns {t}. The text below is as printed; check those turns in the transcript.",
-               prov="Copied verbatim from the session file", exported="Exported", turns="turns",
+               key="Notation", update="Update", turn="message", printed="As printed in the conversation.",
+               revised="This stage may have been revised later in the conversation, in message {t}. The text below is as printed; check that message in the transcript.",
+               revised_pl="This stage may have been revised later in the conversation, in messages {t}. The text below is as printed; check those messages in the transcript.",
+               prov="Copied verbatim from the session file", exported="Exported", turns="messages",
+               msg_line="Message {m} · after user message {u}", msg_only="Message {m}",
+               how="Each section shows the message it was printed in and the user's message before it; the links open the transcript.",
+               agents="Agent reports", session="Session file (raw)",
                more="Earlier versions, warnings and the graph and dashboard data are in the record JSON.",
                missing="Not found in the conversation.", table="Table",
                package="In this package", transcript="Transcript", data="Record (JSON)", kg="Knowledge graph",
@@ -84,6 +91,9 @@ UI = {
                revised="ייתכן שהשלב תוקן בהמשך השיחה, בהודעה {t}. הנוסח כאן הוא כפי שהודפס; כדאי לבדוק את ההודעה הזו בתמליל.",
                revised_pl="ייתכן שהשלב תוקן בהמשך השיחה, בהודעות {t}. הנוסח כאן הוא כפי שהודפס; כדאי לבדוק את ההודעות האלה בתמליל.",
                prov="הועתק כלשונו מקובץ השיחה", exported="יוצא", turns="הודעות",
+               msg_line="הודעה {m} · אחרי הודעת משתמש {u}", msg_only="הודעה {m}",
+               how="ליד כל סעיף מצוינות ההודעה שבה הודפס והודעת המשתמש שקדמה לה. הקישורים פותחים את התמליל.",
+               agents="דוחות סוכנים", session="קובץ השיחה (גולמי)",
                more="גרסאות קודמות, אזהרות ונתוני הגרף והדשבורד נמצאים בקובץ ה-JSON.",
                missing="לא נמצא בשיחה.", table="טבלה",
                package="בחבילה הזו", transcript="תמליל", data="רשומה (JSON)", kg="גרף ידע",
@@ -128,6 +138,8 @@ def clean(text):
 
 # ---------------------------------------------------------------- turns + file replay
 USER_PATH = re.compile(r"""/mnt/user-data/(?:uploads|attachments)/[^\s"'`<>|)\]]+""")
+OUTPUT_PATH = re.compile(r"""/mnt/user-data/outputs/[^\s"'`<>|)\]]+""")
+LAUNCHED = re.compile(r"^\s*Async agent launched", re.I)  # the receipt of a background agent, not its report
 IMAGE_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".tif", ".tiff", ".bmp")
 
 
@@ -142,13 +154,45 @@ def short(v, n=300):
     return v
 
 
+TAG_NAME = re.compile(r"<([a-z][a-z-]*)>")
+COMMAND_NAME = re.compile(r"<command-name>(.*?)</command-name>", re.S)
+COMMAND_ARGS = re.compile(r"<command-args>(.*?)</command-args>", re.S)
+NOTIFICATION = re.compile(r"^\s*<task-notification>.*</task-notification>\s*$", re.S)
+NOTE_FIELD = lambda tag: re.compile(rf"<{tag}>(.*?)</{tag}>", re.S)
+# Tags whose whole content the harness writes, not the person: a row made only of these is the system's.
+SYSTEM_ONLY = re.compile(r"^\s*(?:<(system-reminder|local-command-[a-z]+|task-notification)>.*?</\1>\s*)+$", re.S)
+EXPORT_TEXT = {"export", "export documentation", "export session", "ייצא תיעוד", "שמור תיעוד", "ייצוא שיחה"}
+WRITE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
+AGENT_TOOLS = {"Agent", "Task"}
+
+
 def walk(rows, warnings):
-    """Return (turns, data, title, run). Turns = [{role, text, tools, ts}].
-    Tool calls made before a reply's text belong to that reply, not to the user turn before it."""
+    """Return (turns, data, title, run).
+    A turn is one message: every user row that is not meta, not a sidechain and not only tool results
+    opens its own turn, even when cleaning leaves no text (a command, an attachment only), so no message
+    the person sent is dropped and no two replies are joined across it. Tool calls made before a reply's
+    text belong to that reply. Each turn carries its row ids, first and last timestamps, author and kind."""
     turns, title, compact, pending, pending_models = [], None, 0, [], []
     data = {"files": {}, "ok": [], "failed": [], "published": {}, "log": {}, "results": {},
-            "sources": {}, "images": {}, "sent": {}, "blobs": []}
+            "sources": {}, "images": {}, "sent": {}, "blobs": [], "written": {}, "agents": [],
+            "tool_names": {}, "diagnostics": [], "skipped": [], "row_counts": {}, "export_calls": set(), "export_outputs": set()}
     run = {"models": {}, "model_identity": None, "harness_versions": [], "session_ids": [], "started": None, "ended": None}
+    counts = data["row_counts"]
+
+    def count(key):
+        counts[key] = counts.get(key, 0) + 1
+
+    def new_turn(role, text, o, author, kind, tools=None, **extra):
+        turns.append({"role": role, "text": text, "tools": tools or [], "ts": o.get("timestamp"),
+                      "ts_last": o.get("timestamp"), "row_ids": [o["uuid"]] if o.get("uuid") else [],
+                      "session_id": o.get("sessionId"), "models": [], "author": author, "kind": kind, **extra})
+        return turns[-1]
+
+    def touch(turn, o):
+        if o.get("uuid") and o["uuid"] not in turn["row_ids"]:
+            turn["row_ids"].append(o["uuid"])
+        if o.get("timestamp"):
+            turn["ts_last"] = o["timestamp"]
 
     def here():
         # The turn a tool call or attachment belongs to: the open assistant reply, else the next turn.
@@ -176,8 +220,90 @@ def walk(rows, warnings):
         name = path.rsplit("/", 1)[-1]
         return not re.search(r"[*?\[\]${}]", path) and "." in name.strip(".")
 
+    def flush_pending():
+        # Tool calls the model made with no reply text before the next message: a reply of tool calls only.
+        nonlocal pending, pending_models, pending_row
+        if pending:
+            turn = new_turn("assistant", "", pending_row, "model", "tools only", tools=pending)
+            add_models(turn, pending_models)
+        pending, pending_models, pending_row = [], [], None
+
+    def walk_user(o, blocks):
+        count("user rows")
+        raw = "\n".join(b.get("text", "") for b in blocks if b.get("type") == "text")
+        results = [b for b in blocks if b.get("type") == "tool_result"]
+        media = [b for b in blocks if b.get("type") in ("image", "document")]
+        for b in results:
+            c = b.get("content")
+            txt = c if isinstance(c, str) else " ".join(x.get("text", "") for x in (c or []) if isinstance(x, dict))
+            tid = b.get("tool_use_id")
+            data["results"][tid] = txt
+            if tid in data["export_calls"]:  # an earlier export: its own outputs are not files of the session
+                data["export_outputs"].update(os.path.basename(p.strip()) for p in re.findall(r"^wrote\s*:\s*(.+?)\s+\(", txt, re.M))
+            if data["tool_names"].get(tid) in AGENT_TOOLS and txt.strip() and not LAUNCHED.match(txt):
+                data["agents"].append({"turn": here(), "via": data["tool_names"][tid], "id": tid, "summary": None, "text": txt})
+        text = clean(raw)
+        if results and not text and not media:
+            count("user rows: tool results only")
+            for b in results:  # the person's answer to a question the model asked with a tool
+                if data["tool_names"].get(b.get("tool_use_id")) == "AskUserQuestion":
+                    flush_pending()
+                    new_turn("user", data["results"][b["tool_use_id"]], o, "person", "answer")
+            return
+        flush_pending()
+        n = len(turns)
+        for m in USER_PATH.finditer(raw):
+            source(m.group(0), "attached", n)
+        for b in media:
+            src = b.get("source") or {}
+            if src.get("type") == "base64" and src.get("data"):
+                data["blobs"].append({"turn": n, "kind": b.get("type"), "media_type": src.get("media_type"),
+                                      "data": src["data"], "name": (b.get("title") or b.get("name"))})
+        command = COMMAND_NAME.search(raw)
+        extra = {}
+        if command:
+            name = command.group(1).strip()
+            args = COMMAND_ARGS.search(raw)
+            args = args.group(1).strip() if args else ""
+            line = (name if name.startswith("/") else "/" + name) + (" " + args if args else "")
+            text, author, kind = (line + ("\n\n" + text if text else "")), "person", "command"
+            extra["command"] = name.lstrip("/")
+        elif NOTIFICATION.match(raw):
+            text, author, kind = raw.strip(), "system", "notification"
+            result = NOTE_FIELD("result").search(raw)
+            if result and result.group(1).strip():
+                summary = NOTE_FIELD("summary").search(raw)
+                task = NOTE_FIELD("task-id").search(raw)
+                data["agents"].append({"turn": n, "via": "task-notification", "id": task.group(1).strip() if task else None,
+                                       "summary": summary.group(1).strip() if summary else None, "text": result.group(1).strip()})
+        elif SYSTEM_ONLY.match(raw) and not media:
+            author, kind = "system", "system output"   # text stays as cleaned: nothing of the system's text is copied
+        else:
+            author, kind = "person", ("text" if text else "attachment only" if media else "empty after cleaning")
+        if (command and (extra["command"].split(":")[-1] == "export")) or text.strip().lower() in EXPORT_TEXT:
+            extra["export_request"] = True
+        if not clean(raw):
+            data["diagnostics"].append({"turn": n, "ts": o.get("timestamp"), "row_id": o.get("uuid"), "kind": kind,
+                                        "tags": sorted(set(TAG_NAME.findall(raw))), "blocks": [b.get("type") for b in blocks],
+                                        "chars": len(raw)})
+        new_turn("user", text, o, author, kind, **extra)
+
+    def skipped(o, reason):
+        # A user row left out of the transcript: its shape, never its content, so a dropped message can be traced.
+        cont = (o.get("message") or {}).get("content")
+        blocks = [{"type": "text", "text": cont}] if isinstance(cont, str) else [b for b in (cont or []) if isinstance(b, dict)]
+        raw = "\n".join(b.get("text", "") for b in blocks if b.get("type") == "text")
+        count(f"user rows skipped: {reason}")
+        data["skipped"].append({"reason": reason, "ts": o.get("timestamp"), "row_id": o.get("uuid"),
+                                "tags": sorted(set(TAG_NAME.findall(raw))), "blocks": [b.get("type") for b in blocks],
+                                "chars": len(raw), "text_left_after_cleaning": bool(clean(raw))})
+
+    pending_row = None
     for o in rows:
         t = o.get("type")
+        count(f"rows of type {t}")
+        if t == "user" and (o.get("isSidechain") or o.get("isMeta") or o.get("isCompactSummary")):
+            skipped(o, "sidechain" if o.get("isSidechain") else "meta" if o.get("isMeta") else "compaction summary")
         if t == "ai-title" and o.get("aiTitle"):
             title = o["aiTitle"]
         if t == "attachment":
@@ -206,75 +332,68 @@ def walk(rows, warnings):
             run["models"][msg["model"]] = run["models"].get(msg["model"], 0) + 1
         cont = msg.get("content")
         blocks = [{"type": "text", "text": cont}] if isinstance(cont, str) else (cont or [])
+        blocks = [b for b in blocks if isinstance(b, dict)]
+        if t == "user":
+            walk_user(o, blocks)
+            continue
+        count("assistant rows")
         texts, tools = [], []
         for b in blocks:
-            if not isinstance(b, dict):
-                continue
             kind = b.get("type")
             if kind == "text":
                 texts.append(b.get("text", ""))
-                if t == "user":
-                    for m in USER_PATH.finditer(b.get("text", "")):
-                        source(m.group(0), "attached", user_turn())
-            elif kind in ("image", "document") and t == "user":
-                src = b.get("source") or {}
-                if src.get("type") == "base64" and src.get("data"):
-                    data["blobs"].append({"turn": user_turn(), "kind": kind, "media_type": src.get("media_type"),
-                                          "data": src["data"], "name": (b.get("title") or b.get("name"))})
-            elif kind == "tool_result" and t == "user":
-                c = b.get("content")
-                txt = c if isinstance(c, str) else " ".join(x.get("text", "") for x in (c or []) if isinstance(x, dict))
-                data["results"][b.get("tool_use_id")] = txt
-            elif kind == "tool_use" and t == "assistant":
+            elif kind == "tool_use":
                 name, inp = b.get("name", "?"), b.get("input") or {}
                 tools.append(name)
                 idx = here()
+                data["tool_names"][b.get("id")] = name
                 data["log"].setdefault(idx, []).append({"id": b.get("id"), "tool": name, "input": short(inp)})
-                for v in inp.values() if isinstance(inp, dict) else []:
-                    for m in USER_PATH.finditer(v if isinstance(v, str) else json.dumps(v)):
+                exporting = name == "Bash" and isinstance(inp, dict) and "insites_export" in str(inp.get("command", ""))
+                if exporting:
+                    data["export_calls"].add(b.get("id"))
+                for v in inp.values() if isinstance(inp, dict) and not exporting else []:
+                    s = v if isinstance(v, str) else json.dumps(v)
+                    for m in USER_PATH.finditer(s):
                         if names_a_file(m.group(0)):
                             source(m.group(0), "attached", idx)  # a file the user uploaded, first named here
-                p = inp.get("file_path") if isinstance(inp, dict) else None
+                    for m in OUTPUT_PATH.finditer(s):
+                        if names_a_file(m.group(0)):
+                            data["written"].setdefault(m.group(0), idx)  # a file the model put in the outputs folder
+                p = inp.get("file_path") or inp.get("notebook_path") if isinstance(inp, dict) else None
+                full = (p if os.path.isabs(p) else os.path.join(o.get("cwd") or "", p)) if p else None
                 if name == "Read" and p and p.lower().endswith(IMAGE_EXT) and not USER_PATH.match(p):
-                    full = p if os.path.isabs(p) else os.path.join(o.get("cwd") or "", p)
                     data["images"].setdefault(full, idx)
+                if name in WRITE_TOOLS and full:
+                    data["written"].setdefault(full, idx)
                 if name == "SendUserFile":
                     for f in inp.get("files") or []:
-                        full = f if os.path.isabs(f) else os.path.join(o.get("cwd") or "", f)
-                        data["sent"].setdefault(full, idx)
+                        data["sent"].setdefault(f if os.path.isabs(f) else os.path.join(o.get("cwd") or "", f), idx)
+                if name == "SendUserMessage" and isinstance(inp.get("message"), str):
+                    texts.append(inp["message"])  # what the person was shown, copied from the tool input
                 replay(b, data, idx, o.get("cwd"), warnings)
         text = clean("\n".join(texts))
         if not text and not tools:
             continue
-        mdl = [msg["model"]] if t == "assistant" and msg.get("model") else []
-        if t == "assistant" and not text:
-            if turns and turns[-1]["role"] == "assistant":
-                turns[-1]["tools"] += tools
-                add_models(turns[-1], mdl)
-            else:
-                pending += tools
-                pending_models += mdl
-            continue
-        if turns and turns[-1]["role"] == t:
+        mdl = [msg["model"]] if msg.get("model") else []
+        if turns and turns[-1]["role"] == "assistant":
+            # Same reply, continued over another row: no user row came in between.
             if text:
                 turns[-1]["text"] = (turns[-1]["text"] + "\n\n" + text).strip()
             turns[-1]["tools"] += tools
             add_models(turns[-1], mdl)
-        elif text:
-            if t == "user" and pending and turns:
-                turns[-1]["tools"] += pending  # tool calls with no reply text after them
-                add_models(turns[-1], pending_models)
-                pending, pending_models = [], []
-            turns.append({"role": t, "text": text, "tools": (pending if t == "assistant" else []) + tools,
-                          "ts": o.get("timestamp"), "models": []})
-            add_models(turns[-1], (pending_models if t == "assistant" else []) + mdl)
-            if t == "assistant":
-                pending, pending_models = [], []
-    if pending and turns:
-        turns[-1]["tools"] += pending
-        add_models(turns[-1], pending_models)
+            touch(turns[-1], o)
+        elif not text:
+            pending_row = pending_row or o
+            pending += tools
+            pending_models += mdl
+        else:
+            turn = new_turn("assistant", text, pending_row or o, "model", "text", tools=pending + tools)
+            add_models(turn, pending_models + mdl)
+            touch(turn, o)
+            pending, pending_models, pending_row = [], [], None
+    flush_pending()  # tool calls still running when the session file was read, e.g. this export
     if compact:
-        warnings.append(f"{compact} compaction summary message(s) skipped; original turns before them are kept in the file and exported.")
+        warnings.append(f"{compact} compaction summary message(s) skipped; original messages before them are kept in the file and exported.")
     return turns, data, title, run
 
 
@@ -550,11 +669,11 @@ def pick_visuals(data, warnings):
             last = later_bad[-1]
             entry = visuals.setdefault(label[kind], {"data": None, "from_turn": None, "origin": None, "versions": 0})
             entry["unparsed"] = {"raw": last["raw"], "turn": last["turn"], "origin": last["origin"]}
-            warnings.append(f"{label[kind].capitalize()} DATA in {last['origin']} (turn {last['turn']}) could not be read as data; "
+            warnings.append(f"{label[kind].capitalize()} DATA in {last['origin']} (message {last['turn']}) could not be read as data; "
                             "its text is kept unparsed in the record" + (", next to the last version that could be read." if best else "."))
     unknown = [e for e in data["failed"] if not e["kind"]]
     for e in unknown:
-        warnings.append(f"A DATA object of unknown type in {e['origin']} (turn {e['turn']}) could not be read; it is kept unparsed in the record.")
+        warnings.append(f"A DATA object of unknown type in {e['origin']} (message {e['turn']}) could not be read; it is kept unparsed in the record.")
     if unknown:
         visuals["unparsed_other"] = [{"raw": e["raw"], "turn": e["turn"], "origin": e["origin"]} for e in unknown]
     return visuals
@@ -607,6 +726,10 @@ def build_stages(sections):
         base = full[-1] if full else 0
         b = vs[base]
         text = strip_wording(b["text"])
+        for i, v in enumerate(vs):  # the part each printed version plays in the record (rule, not judgement)
+            v["role"] = "superseded" if i < base else "base" if i == base else "update"
+            if i >= base and not strip_wording(v["text"]):
+                v["role"] = "empty"
         updates = [{"turn": v["turn"], "heading": v["heading"], "text": strip_wording(v["text"])} for v in vs[base + 1:]]
         updates = [u for u in updates if u["text"]]
         if not text and not updates:
@@ -634,13 +757,15 @@ def later_revisions(turns, sections):
     last_stage_turn = max(s["turn"] for s in sections)
 
     def tools_of(idx):
-        # Tool calls made before a reply's text are filed under the user turn before it.
-        prev = turns[idx - 1]["tools"] if idx and turns[idx - 1]["role"] == "user" else []
+        # A reply's own tool calls, and those of a tool-calls-only message just before it.
+        prev = turns[idx - 1]["tools"] if idx and turns[idx - 1].get("kind") == "tools only" else []
         return set(turns[idx]["tools"]) | set(prev)
 
-    # The assessment is over once, after the last stage, another tool is invoked or the debrief starts.
-    end = next((i for i in range(last_stage_turn + 1, len(turns)) if turns[i]["role"] == "assistant"
-                and ("Skill" in tools_of(i) or DEBRIEF.search(turns[i]["text"]))), len(turns))
+    # The assessment is over once, after the last stage, the user runs a command, another tool is
+    # invoked or the debrief starts.
+    end = next((i for i in range(last_stage_turn + 1, len(turns))
+                if turns[i].get("kind") == "command" or (turns[i]["role"] == "assistant"
+                and ("Skill" in tools_of(i) or DEBRIEF.search(turns[i]["text"])))), len(turns))
     found = {}
     for idx, t in enumerate(turns[:end]):
         if t["role"] != "assistant" or tools_of(idx) & VISUAL_TOOLS:
@@ -650,22 +775,21 @@ def later_revisions(turns, sections):
             continue
         cur = int(st.group(2))
         here = printed.get(idx, set())
-        # (a) the stage still open: revised between its print and the next stage's print
-        if cur in first and idx > first[cur] and cur not in here and all(idx < first[n] for n in first if n > cur):
-            if REVISED_EN.search(t["text"]) or REVISED_HE.search(t["text"]):
-                found.setdefault(cur, set()).add(idx)
-        # (b) an earlier stage, named in a sentence that reports a change already made
-        if idx > last_stage_turn:
-            continue
+        open_hit = False
         for sent in sentences(t["text"]):
-            if CONDITIONAL.search(sent):
+            named = {int(m.group(1)) for m in re.finditer(r"(?:Stage|שלב)\s*([0-6])\b", sent)}
+            # A revision sentence that names no stage, or names the open one, is about the open stage.
+            if (REVISED_EN.search(sent) or REVISED_HE.search(sent)) and (not named or cur in named):
+                open_hit = True
+            # (b) an earlier stage, named in a sentence that reports a change already made
+            if CONDITIONAL.search(sent) or not (DONE_CHANGE.search(sent) or REVISED_HE.search(sent)):
                 continue
-            if not (DONE_CHANGE.search(sent) or REVISED_HE.search(sent)):
-                continue
-            for m in re.finditer(r"(?:Stage|שלב)\s*([0-6])\b", sent):
-                n = int(m.group(1))
+            for n in named:
                 if n < cur and n not in here and n in first and idx > first[n]:
                     found.setdefault(n, set()).add(idx)
+        # (a) the stage still open: revised between its print and the next stage's print
+        if open_hit and cur in first and idx > first[cur] and cur not in here and all(idx < first[n] for n in first if n > cur):
+            found.setdefault(cur, set()).add(idx)
     return {n: sorted(v) for n, v in found.items()}
 
 
@@ -674,14 +798,31 @@ def lang_of(text):
     return "he" if len(HEB.findall(text)) > len(LAT.findall(text)) else "en"
 
 
+def speaker(t):
+    """The heading of a turn: who wrote it, and its kind when it is not plain text. Fixed wording."""
+    who = {"person": "User", "system": "System"}.get(t.get("author"), "Claude")
+    kind = t.get("kind")
+    return who + (f" · {kind}" if kind and kind != "text" else "")
+
+
+def placeholder(t):
+    """The fixed line shown for a message with no text of its own."""
+    return {"attachment only": "[attachment only]", "tools only": "[tool calls only]",
+            "system output": "[system output, not copied]",
+            "empty after cleaning": "[no text after cleaning; see diagnostics in record.json]"}.get(t.get("kind"), "")
+
+
 def write_transcript(turns, path, meta):
     lines = [f"# {meta['title'] or 'InSites session'} — transcript", "",
              f"Exported {meta['exported_at']} from `{meta['session_file']}` (sha256 {meta['sha256'][:12]}…). "
-             "Text turns copied verbatim; tool calls listed by name only.", ""]
+             "Text copied verbatim; tool calls listed by name only. Each heading gives the message number, "
+             "who wrote it (User, Claude or System) and, when it is not plain text, its kind. See DATA.md.", ""]
+    attached = meta.get("attached") or {}
     for i, t in enumerate(turns):
-        who = "User" if t["role"] == "user" else "Claude"
-        lines += [f"## [{i}] {who}" + (f" · {t['ts']}" if t.get("ts") else "")
-                  + (f" · {'+'.join(t['models'])}" if t.get("models") else ""), "", t["text"], ""]
+        lines += [f"## [{i}] {speaker(t)}" + (f" · {t['ts']}" if t.get("ts") else "")
+                  + (f" · {'+'.join(t['models'])}" if t.get("models") else ""), "", t["text"] or f"*{placeholder(t)}*", ""]
+        if attached.get(i):
+            lines += [f"*Attached: {', '.join(attached[i])}*", ""]
         if t["tools"]:
             lines += [f"*Tools: {', '.join(t['tools'])}*", ""]
     open(path, "w", encoding="utf-8").write("\n".join(lines))
@@ -868,6 +1009,7 @@ td:first-child{font-weight:500}
 .update{background:var(--upd);border-inline-start:4px solid var(--accent);padding:.2rem 1rem .4rem;margin:1rem 0;border-radius:4px}
 .update-label{font-size:.82rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin:.5rem 0 0}
 .missing{color:var(--muted);font-style:italic}
+.src{font-size:.82rem;color:var(--muted);margin:-.2rem 0 .6rem}
 .muted{color:var(--muted)}
 .links{margin:.8rem 0 0;font-size:.92rem}
 section.appendix{border-top:2px solid var(--line);padding-top:1rem;margin-top:3rem}
@@ -909,6 +1051,13 @@ def turn_link(n, href=True):
     return f'<a href="transcript.html#t{n}">{n}</a>' if href else str(n)
 
 
+def where(L, m, u):
+    """'Message 11 · after user message 10', both numbers linked to the transcript."""
+    template = L["msg_only"] if u is None else L["msg_line"]
+    return "".join(turn_link({"{m}": m, "{u}": u}[p]) if p in ("{m}", "{u}") else esc(p)
+                   for p in re.split(r"(\{[mu]\})", template))
+
+
 def linked(template, turns):
     a, _, b = template.partition("{t}")
     return esc(a) + ", ".join(turn_link(n) for n in turns) + esc(b)
@@ -931,11 +1080,19 @@ def write_html(record, path):
         secs = record["stages"].get(k)
         if not secs:
             part.append(f'<p class="missing">{L["missing"]}</p>')
+        shown = None
         for s in secs or []:
+            # The line is repeated only when it changes: sections printed together share one.
+            src = "" if (s["turn"], s.get("after_user")) == shown else f'<p class="src">{where(L, s["turn"], s.get("after_user"))}</p>'
+            shown = (s["turn"], s.get("after_user"))
             if s["text"]:
-                part.append(md_html(s["text"], lang, ctx))
+                first, _, rest = s["text"].partition("\n")
+                if HEADING.match(first):  # the line goes under the section's own heading
+                    part.append(md_html(first, lang, ctx) + src + md_html(rest, lang, ctx))
+                else:
+                    part.append(src + md_html(s["text"], lang, ctx))
             for u in s["updates"]:
-                part.append(f'<div class="update"><p class="update-label">{L["update"]} · {L["turn"]} {turn_link(u["turn"])}</p>'
+                part.append(f'<div class="update"><p class="update-label">{L["update"]} · {where(L, u["turn"], u.get("after_user"))}</p>'
                             + md_html(u["text"], lang, ctx) + "</div>")
         part.append("</section>")
         body.append("\n".join(part))
@@ -956,6 +1113,7 @@ def write_html(record, path):
 <h1>{esc(record['title'])}</h1>
 <p class="meta">{L['printed']} {L['exported']} {date} · {record['turn_count']} {L['turns']}</p>
 <ul class="key" aria-label="{L['key']}">{key}</ul>
+<p class="meta">{esc(L['how'])}</p>
 <button class="print" type="button" onclick="window.print()">{L['print']}</button>
 {package_links(record, L)}
 </header>
@@ -1013,6 +1171,10 @@ def package_appendix(record, L):
     files("artifacts", L["artifacts"])
     files("files", L["files"])
     files("images", L["images"])
+    files("agents", L["agents"])
+    if pk.get("session"):
+        blocks.append(f'<h3>{esc(L["session"])}</h3><ul><li><a href="{esc(pk["session"]["package_path"])}">'
+                      f'{esc(pk["session"]["package_path"])}</a></li></ul>')
     if not blocks:
         return ""
     return (f'<section class="appendix" id="package" aria-labelledby="package-h">'
@@ -1037,16 +1199,18 @@ def pick_title(visuals, stages, ai_title):
     return "InSites assessment", "default"
 
 
-def write_transcript_html(turns, path, record):
+def write_transcript_html(turns, path, record, attached):
     lang = record["language"]
     L = UI[lang]
     ctx, parts = {"flat": True}, []
     for i, t in enumerate(turns):
-        who = "User" if t["role"] == "user" else "Claude"
+        who = esc(speaker(t))
         ts = f' · <span class="muted">{esc(t["ts"])}</span>' if t.get("ts") else ""
         if t.get("models"):
             ts += f' · <span class="muted">{esc(" + ".join(t["models"]))}</span>'
-        body = md_html(t["text"], lang, ctx)
+        body = md_html(t["text"], lang, ctx) if t["text"] else f'<p class="muted"><em>{esc(placeholder(t))}</em></p>'
+        if attached.get(i):
+            body += '<p class="tools">Attached: ' + ", ".join(f'<a href="{esc(p)}">{esc(p)}</a>' for p in attached[i]) + "</p>"
         tools = f'<p class="tools">Tools: {esc(", ".join(t["tools"]))}</p>' if t["tools"] else ""
         parts.append(f'<article class="turn {t["role"]}" id="t{i}" dir="auto" aria-labelledby="t{i}-h">'
                      f'<h2 id="t{i}-h">[{i}] {who}{ts}</h2>{body}{tools}</article>')
@@ -1095,13 +1259,35 @@ def sha_of(path):
     return h.hexdigest()
 
 
+SESSION_DROP = {"prompt_snapshot", "cowork_memory_context"}  # the system prompt and the user's memory
+
+
+def session_copy(path, tmp):
+    """The session file line for line, without the rows that hold the system prompt or memory."""
+    kept, dropped = [], {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            try:
+                kind = json.loads(line).get("type")
+            except Exception:
+                kind = None
+            if kind in SESSION_DROP:
+                dropped[kind] = dropped.get(kind, 0) + 1
+                continue
+            kept.append(line)
+    out = os.path.join(tmp, "session.jsonl")
+    with open(out, "w", encoding="utf-8", newline="") as f:
+        f.write("".join(kept))
+    return out, len(kept), dropped
+
+
 MAX_FILE = 300 * 1024 * 1024
 EXT = {"image/png": ".png", "image/jpeg": ".jpg", "image/gif": ".gif", "image/webp": ".webp", "application/pdf": ".pdf"}
 
 
 def collect_package(data, tmp):
     """Decide which files go into the package, under which name. Nothing is changed in them."""
-    used, pk = set(), {"sources": [], "artifacts": [], "files": [], "images": [], "visual_pages": {}}
+    used, pk = set(), {"sources": [], "artifacts": [], "files": [], "images": [], "agents": [], "visual_pages": {}}
     copies = []  # (source path on disk, path in the package)
 
     def place(folder, src, turn, **extra):
@@ -1126,7 +1312,7 @@ def collect_package(data, tmp):
         place("sources", src, info["turn"], how=info["how"])
     for k, b in enumerate(data["blobs"]):
         ext = EXT.get(b.get("media_type"), "")
-        f = os.path.join(tmp, f"turn{b['turn']}-{b['kind']}{k + 1}{ext}")
+        f = os.path.join(tmp, f"message{b['turn']}-{b['kind']}{k + 1}{ext}")
         try:
             open(f, "wb").write(base64.b64decode(b["data"]))
             place("sources", f, b["turn"], how="pasted into the conversation", media_type=b.get("media_type"))
@@ -1137,12 +1323,26 @@ def collect_package(data, tmp):
         m = re.search(r"https://claude\.ai/[^\s\"'<>)\]]*artifact/[^\s\"'<>)\]]+", data["results"].get(pub.get("id")) or "")
         place("artifacts", src, pub["turn"], url=m.group(0) if m else None)
     published = set(data["published"])
+    own = data["export_outputs"]  # what an earlier export wrote: not a file of the session
     for src, turn in sorted(data["sent"].items(), key=lambda x: x[1]):
-        if src not in published:
-            place("files", src, turn)
+        if src not in published and os.path.basename(src) not in own:
+            place("files", src, turn, how="sent")
+    for src, turn in sorted(data["written"].items(), key=lambda x: x[1]):
+        if (src not in published and src not in data["sent"] and src not in in_sources and src not in data["images"]
+                and os.path.basename(src) not in own):
+            place("files", src, turn, how="written")
     for src, turn in sorted(data["images"].items(), key=lambda x: x[1]):
         if src not in in_sources:
             place("images", src, turn)
+    for k, a in enumerate(data["agents"], 1):
+        f = os.path.join(tmp, f"agent-{k:02d}-message{a['turn']}.md")
+        head = [f"# Agent report {k}", "", f"- message: {a['turn']}", f"- via: {a['via']}"]
+        head += [f"- id: {a['id']}"] if a.get("id") else []
+        head += [f"- summary: {a['summary']}"] if a.get("summary") else []
+        head += ["", "The lines above are written by the export script. Everything below the rule is the report, "
+                 "copied verbatim from the session file.", "", "---", ""]
+        open(f, "w", encoding="utf-8").write("\n".join(head) + a["text"] + "\n")
+        place("agents", f, a["turn"], via=a["via"], id=a.get("id"), summary=a.get("summary"), chars=len(a["text"]))["path"] = None
     return pk, copies
 
 
@@ -1160,12 +1360,69 @@ def after_assessment(turns, sections):
     return out
 
 
+# How each derived field was obtained. DATA.md defines the four labels.
+FIELD_BASIS = {
+    "messages.text (transcript)": "copied", "messages.row_ids": "copied", "messages.ts": "copied", "messages.models": "copied",
+    "messages.author": "rule", "messages.kind": "rule", "messages.command": "copied", "messages.export_request": "rule",
+    "messages.in_export": "position", "messages.stage_context": "position", "messages.after_assessment": "position",
+    "stages.text": "copied", "stages.updates": "rule", "stage_versions.printed_in": "copied",
+    "stage_versions.role": "rule", "stage_versions.partial": "heuristic", "stage_versions.preceded_by_user": "position",
+    "later_revisions": "heuristic", "title": "rule", "package.sources.how": "rule", "visuals": "copied",
+    "package.agents": "copied", "after_assessment": "position",
+}
+
+
+def prev_person(turns, idx):
+    """The nearest message before idx that the person wrote. Order only: it says nothing about cause."""
+    return next((j for j in range(idx - 1, -1, -1) if turns[j].get("author") == "person"), None)
+
+
+def uid(conv, t):
+    return f"{conv}:{t['row_ids'][0]}" if conv and t.get("row_ids") else None
+
+
+def messages_table(turns, conv, sections, attached):
+    last = max((s["turn"] for s in sections), default=None)
+    printed = {}
+    for s in sections:
+        printed.setdefault(s["turn"], []).append(s["stage"])
+    out, stage_ctx, exporting = [], None, False
+    for i, t in enumerate(turns):
+        if t.get("author") == "person":
+            exporting = bool(t.get("export_request"))
+        if i in printed:
+            stage_ctx = max(printed[i])
+        out.append({"n": i, "message_uid": uid(conv, t), "row_ids": t["row_ids"], "role": t["role"],
+                    "author": t.get("author"), "kind": t.get("kind"), "ts": t.get("ts"), "ts_last": t.get("ts_last"),
+                    "session_id": t.get("session_id"), "models": t.get("models") or [], "chars": len(t["text"]),
+                    "command": t.get("command"), "export_request": bool(t.get("export_request")),
+                    "in_export": exporting and t.get("author") != "person",
+                    "after_assessment": last is not None and i > last, "stage_context": stage_ctx,
+                    "attachments": attached.get(i, [])})
+    return out
+
+
+def stage_versions_table(turns, conv, sections):
+    out = []
+    for s in sections:
+        p = prev_person(turns, s["turn"])
+        out.append({"section": s["id"], "stage": s["stage"], "heading": s["heading"],
+                    "printed_in": {"n": s["turn"], "message_uid": uid(conv, turns[s["turn"]])},
+                    "partial": s["partial"], "role": s.get("role"), "chars": len(s["text"]),
+                    "preceded_by_user": None if p is None else {
+                        "n": p, "message_uid": uid(conv, turns[p]), "kind": turns[p].get("kind"),
+                        "relation": "nearest_preceding_user_message", "basis": "position"}})
+    return out
+
+
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--session")
     ap.add_argument("--name")
     ap.add_argument("--out", default="insites-export")
+    ap.add_argument("--include-session", action="store_true",
+                    help="also package the session file itself, without its system-prompt and memory rows")
     a = ap.parse_args()
 
     path = find_session(a.session)
@@ -1185,13 +1442,13 @@ def main():
     for k in sorted(stages, key=int):
         for s in stages[k]:
             if s["updates"]:
-                warnings.append(f"Section {s['id']} was reprinted in part (turn{'s' if len(s['updates']) > 1 else ''} "
-                                f"{', '.join(str(u['turn']) for u in s['updates'])}); the record shows the text of turn {s['turn']} "
+                warnings.append(f"Section {s['id']} was reprinted in part (message{'s' if len(s['updates']) > 1 else ''} "
+                                f"{', '.join(str(u['turn']) for u in s['updates'])}); the record shows the text of message {s['turn']} "
                                 "followed by each partial reprint, not a merged version.")
     revisions = later_revisions(turns, sections)
     for n in sorted(revisions):
         t = revisions[n]
-        warnings.append(f"Stage {n} may have been revised after it was printed, in turn{'s' if len(t) > 1 else ''} "
+        warnings.append(f"Stage {n} may have been revised after it was printed, in message{'s' if len(t) > 1 else ''} "
                         f"{', '.join(map(str, t))}; the record shows it as printed. Check the transcript.")
 
     name = a.name or f"insites-{datetime.date.today().isoformat()}-{os.path.basename(path)[:8]}"
@@ -1210,6 +1467,37 @@ def main():
     if lost:
         warnings.append(f"{len(lost)} file(s) named in the conversation were no longer in the workspace and are listed but not packaged: "
                         + ", ".join(lost[:8]) + ("…" if len(lost) > 8 else "") + ".")
+    if a.include_session:
+        f, kept, dropped = session_copy(path, tmp)
+        copies.append((f, "session/session.jsonl"))
+        package["session"] = {"package_path": "session/session.jsonl", "rows_kept": kept, "rows_removed": dropped}
+    here_dir = os.path.dirname(os.path.abspath(__file__))
+    if os.path.isfile(os.path.join(here_dir, "DATA.md")):
+        copies.append((os.path.join(here_dir, "DATA.md"), "DATA.md"))
+        package["data_dictionary"] = "DATA.md"
+    else:
+        warnings.append("DATA.md, the description of the package's fields, was not found next to the script and is not in the package.")
+
+    rc = data["row_counts"]
+    empty = {}
+    for t in turns:
+        if t["role"] == "user" and not t["text"].strip():
+            empty[t["kind"]] = empty.get(t["kind"], 0) + 1
+    if empty:
+        warnings.append(f"{sum(empty.values())} user message(s) have no text after cleaning ("
+                        + ", ".join(f"{k} {v}" for k, v in sorted(empty.items()))
+                        + "); each is kept as a message of its own, with a fixed label in the transcript.")
+
+    conv = (run["session_ids"] or [None])[0]
+    attached = {}
+    for e in package["sources"]:
+        if e.get("turn") is not None and e["turn"] < len(turns) and turns[e["turn"]]["role"] == "user":
+            attached.setdefault(e["turn"], []).append(e.get("package_path") or e["name"])
+    for k in stages:
+        for s in stages[k]:
+            s["after_user"] = prev_person(turns, s["turn"])
+            for u in s["updates"]:
+                u["after_user"] = prev_person(turns, u["turn"])
 
     stage_text = " ".join(s["text"] for v in stages.values() for s in v)
     now = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
@@ -1224,19 +1512,24 @@ def main():
         "schema": SCHEMA, "exported_at": now, "session_file": path, "sha256": sha,
         "title": title, "title_source": title_source, "conversation_title": ai_title,
         "language": lang_of(stage_text or " ".join(t["text"] for t in turns)),
-        "run": run, "turn_count": len(turns),
+        "run": run, "conversation_id": conv, "turn_count": len(turns),
         "turn_models": {str(i): t["models"] for i, t in enumerate(turns) if t.get("models")},
+        "messages": messages_table(turns, conv, sections, attached),
         "stages_found": sorted(stages, key=int),
-        "stages": stages, "later_revisions": {str(n): v for n, v in revisions.items()},
+        "stages": stages, "stage_versions": stage_versions_table(turns, conv, sections),
+        "later_revisions": {str(n): v for n, v in revisions.items()},
         "visuals": visuals, "after_assessment": after_assessment(turns, sections),
-        "package": package, "tools": tools, "warnings": warnings,
+        "package": package, "tools": tools, "field_basis": FIELD_BASIS,
+        "diagnostics": {"row_counts": data["row_counts"], "user_rows_empty_after_cleaning": data["diagnostics"],
+                        "user_rows_skipped": data["skipped"]},
+        "warnings": warnings,
     }
 
     folder = os.path.join(a.out, name)
     os.makedirs(folder, exist_ok=True)
-    meta = {"title": title, "exported_at": now, "session_file": path, "sha256": sha}
+    meta = {"title": title, "exported_at": now, "session_file": path, "sha256": sha, "attached": attached}
     write_transcript(turns, os.path.join(folder, "transcript.md"), meta)
-    write_transcript_html(turns, os.path.join(folder, "transcript.html"), record)
+    write_transcript_html(turns, os.path.join(folder, "transcript.html"), record, attached)
     json.dump(record, open(os.path.join(folder, "record.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     write_html(record, os.path.join(folder, "index.html"))
     zpath = os.path.join(a.out, f"{name}.zip")
@@ -1252,18 +1545,23 @@ def main():
     print(f"session file : {path} ({len(raw):,} bytes, {len(rows)} records)")
     print(f"run          : model {', '.join(run['models']) or (run['model_identity'] or {}).get('modelId') or 'unknown'}; "
           f"plugin {run['plugin_version'] or 'unknown'}")
-    print(f"turns        : {len(turns)}  (user {sum(t['role'] == 'user' for t in turns)}, assistant {sum(t['role'] == 'assistant' for t in turns)})")
+    print(f"messages     : {len(turns)}  (user {sum(t['role'] == 'user' for t in turns)}, assistant {sum(t['role'] == 'assistant' for t in turns)})")
+    skip = {k[len("user rows skipped: "):]: v for k, v in rc.items() if k.startswith("user rows skipped: ")}
+    print(f"user rows    : {rc.get('user rows', 0) - rc.get('user rows: tool results only', 0)} as messages, "
+          f"{rc.get('user rows: tool results only', 0)} tool results only, {sum(skip.values())} left out"
+          + (" (" + ", ".join(f"{k} {v}" for k, v in sorted(skip.items())) + ")" if skip else ""))
     print(f"title        : {title} (from the {title_source})")
     print(f"stages found : {', '.join(record['stages_found']) or 'none'}")
     for n in record["stages_found"]:
         print(f"   stage {n}: " + "; ".join(
-            f"{s['id']} (turn {s['turn']}" + (f", then partial reprints in {', '.join(str(u['turn']) for u in s['updates'])}" if s["updates"] else "") + ")"
+            f"{s['id']} (message {s['turn']}" + (f", then partial reprints in {', '.join(str(u['turn']) for u in s['updates'])}" if s["updates"] else "") + ")"
             for s in stages[n]))
-    vis = [f"{k} from turn {v['from_turn']} ({v['origin']})" if v.get("data") is not None else f"{k}: unparsed only"
+    vis = [f"{k} from message {v['from_turn']} ({v['origin']})" if v.get("data") is not None else f"{k}: unparsed only"
            for k, v in visuals.items() if isinstance(v, dict)]
     print("visuals      : " + (", ".join(vis) or "none"))
     print("package      : " + ", ".join(f"{k} {sum(1 for e in package[k] if e.get('package_path'))}/{len(package[k])}"
-                                       for k in ("sources", "artifacts", "files", "images")))
+                                       for k in ("sources", "artifacts", "files", "images", "agents"))
+          + (", session file" if package.get("session") else ""))
     print("warnings     :" + ("" if warnings else " none"))
     for w in warnings:
         print("   - " + w)
