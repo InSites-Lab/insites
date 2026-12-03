@@ -89,7 +89,8 @@
     },
     "export": {
       "copy": "tools/session-export/SKILL.md",
-      "files": { "scripts/insites_export.py": "tools/session-export/insites_export.py" }
+      "files": { "scripts/insites_export.py": "tools/session-export/insites_export.py",
+                 "scripts/DATA.md": "tools/session-export/DATA.md" }
     }
   }
 }
