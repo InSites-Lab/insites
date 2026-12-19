@@ -89,7 +89,7 @@ The findings reported in the Heritage 4.0 paper belong to **one run of one versi
 
 ## Running an edition
 
-[Download InSites Web 11.6 for ChatGPT (ZIP)](https://raw.githubusercontent.com/InSites-Lab/insites/main/system/chatgpt/downloads/insites-web-11.6.zip) · [Installation and sample document](system/chatgpt/README.md) · [Install for Claude](system/claude/plugin/README.md)
+[Download InSites Web 11.6 for ChatGPT (ZIP)](https://raw.githubusercontent.com/InSites-Lab/insites/main/system/chatgpt/downloads/insites-web-11.6.zip) · [ChatGPT installation](system/chatgpt/README.md) · [Install for Claude](system/claude/plugin/README.md)
 
 | Platform | Go to | What you load | First words |
 |---|---|---|---|
