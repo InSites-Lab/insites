@@ -11,7 +11,7 @@ flowchart LR
   M["system/modules/<br/>35 sections"] --> B["build.mjs<br/>joins and copies text"]
   B --> F["Single file<br/>for a Claude Project"]
   B --> P["Claude plugin<br/>8 skills + 1 agent"]
-  B --> GM["Gemini Skill (self-contained SKILL.md / ZIP)<br/>+ single file for Gems"]
+  B --> GM["Gemini Skill ZIP<br/>self-contained SKILL.md"]
   P --> K["Marketplace<br/>InSites-Lab/insites"]
   K --> U["Your Claude account<br/>chat · Cowork · Claude Code"]
   M --> C["chatgpt-plugin/build.py"]
@@ -38,11 +38,10 @@ The knowledge graph and the dashboards are drawn by `atar-runtime`, a pinned pac
 |---|---|---|---|
 | **Claude Project** (single file) | One file pasted into the Project's instructions | The whole specification, every turn | A new file, replaced by hand in each Project |
 | **Claude plugin** | Installed once to your account from the marketplace | The core, plus the stage or product currently in use | A version bump in the repository; installed copies pick it up through **Check for updates** |
-| **Gemini Skill** | A self-contained `SKILL.md` (or ZIP) uploaded once under **Customize → Skills** (`insites`); a development version | The full Gemini-adapted specification in one `SKILL.md` (avoids Gemini Web's `missing_files` bug on external `references/`) | Re-upload `SKILL.md` or the ZIP |
-| **Gemini Gem** (single file) | One file pasted into a Gem's instructions | The whole specification | Replaced by hand |
+| **Gemini Skill** | One ZIP uploaded under **Customize → Skills** (`insites`); a development version | Self-contained `SKILL.md` (all stages and workflows inline) | Re-upload the ZIP |
 | **[InSites Web for ChatGPT](../system/chatgpt/README.md)** | Import the ZIP where Plugins supports file uploads | Eight skills with interactive HTML graphs and dashboards | Import the new ZIP |
 
-The two Claude editions, the two Gemini v11.6 editions and InSites Web are built from the modules.
+The two Claude editions, the Gemini Skill and InSites Web are built from the modules.
 
 The editions are ports of one architecture to different platforms. **They have not been compared, and nothing here claims that one runs an assessment better than another.**
 

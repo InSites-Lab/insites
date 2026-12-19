@@ -95,7 +95,7 @@ The findings reported in the Heritage 4.0 paper belong to **one run of one versi
 |---|---|---|---|
 | **Claude** | [`system/claude/`](system/claude/) | A plugin installed to your account, or a single file in a Project | **begin assessment** (plugin) · **start** (file) |
 | **ChatGPT** | [`system/chatgpt/`](system/chatgpt/) | Import the InSites Web 11.6 ZIP in Plugins where available | **Begin assessment** |
-| **Google Gemini** | [`system/gemini/`](system/gemini/) | A self-contained Gemini Skill (`SKILL.md` / ZIP) uploaded under Customize → Skills (development), or a single file in a Gem | **`/insites` + start** (skill) · **start** (file) |
+| **Google Gemini** | [`system/gemini/`](system/gemini/) | One Gemini Skill ZIP uploaded under Customize → Skills (development) | **`/insites start`** |
 | **DeepSeek** | [`system/deepseek/`](system/deepseek/README.md) | The BNBU Digitising Heritage course edition, with a student guide | as the guide says |
 
 Upload a heritage document first. The system opens with Stage 0, which reports what the documentation lacks, and then waits for you. Example source material: [`sites-data/`](sites-data/), the Ayelet water tower in Hebrew and other examples in English.
@@ -107,7 +107,7 @@ Upload a heritage document first. The system opens with Stage 0, which reports w
 | [`docs/`](docs/README.md) | Written for a reader: the architecture, the notation, the extensions, the session report, and how the editions are built |
 | [`system/`](system/README.md) | The live specification, with one folder for each platform edition |
 | [`system/modules/`](system/modules/) | The specification source, one module per section. The Claude, Gemini and ChatGPT plugin editions are built from it |
-| [`system/build/`](system/build/) | `node system/build/build.mjs` builds the Claude plugin (`--gemini` for Gemini Skill/ZIP/file, `--all` for both, `--check` to confirm modules equal the single file) |
+| [`system/build/`](system/build/) | `node system/build/build.mjs` builds the Claude plugin (`--gemini` for the Gemini Skill ZIP, `--all` for both, `--check` to confirm modules equal the single file) |
 | [`system/chatgpt/plugin/`](system/chatgpt/plugin/) | InSites Web 11.6 for ChatGPT, with interactive HTML views |
 | [`system/atar-runtime/`](system/atar-runtime/) | The code that renders the knowledge graph and the dashboards, published on npm |
 | [`studies/`](studies/README.md) | The test cases and the research records |

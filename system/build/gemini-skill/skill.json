@@ -2,9 +2,7 @@
   "name": "insites",
   "version": "0.2.0",
   "runtimeVersion": "0.3.8",
-  "mode": "self-contained",
   "head": "SKILL-head.md",
-  "monolithHead": "monolith-head.md",
   "inlineExtras": [
     {
       "id": "claim-extractor",

@@ -120,13 +120,7 @@ system/gpt/insites-plugin-prototype-*.zip
 !/system/claude/V-11.6/InSites-claude-v11.6.md
 /system/gemini/*
 !/system/gemini/README.md
-!/system/gemini/skill/
-!/system/gemini/downloads/
-/system/gemini/downloads/*
-!/system/gemini/downloads/insites-gemini-skill-v11.6.zip
-!/system/gemini/V-11.6/
-/system/gemini/V-11.6/*
-!/system/gemini/V-11.6/InSites-gemini-v11.6.md
+!/system/gemini/insites-gemini-skill-v11.6.zip
 
 # Packaged plugin archives are build products, never committed.
 *.plugin
