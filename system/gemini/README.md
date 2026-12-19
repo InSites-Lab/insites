@@ -55,8 +55,6 @@ Use this if your Google Workspace account still uses **Gems** rather than **Skil
 2. Paste [`V-11.6/InSites-gemini-v11.6.md`](V-11.6/InSites-gemini-v11.6.md) into the Gem's instructions.
 3. Upload your heritage documents and type **`start`**.
 
-*(The earlier standalone port [`V-11.4/InSites-CAA-GEM-v11.4.md`](V-11.4/InSites-CAA-GEM-v11.4.md) is kept for reference and is no longer updated.)*
-
 ---
 
 ## מדריך הפעלה מהיר בעברית

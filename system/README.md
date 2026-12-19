@@ -39,7 +39,7 @@ The implementations are ports of the same architecture. The version number recor
 |---|---|---|---|
 | Claude | v11.6 | November 2026 | One file. The Tuba-Zangariyye study ran on an earlier version archived in [`../studies/heritage4.0-tuba-2026/system/`](../studies/heritage4.0-tuba-2026/system/) — not on the file here |
 | DeepSeek | V2 | September 2026 | One file; English/Chinese course edition. Epistemic marks remain in assessment/readings, not the KG |
-| Gemini | v11.6 | December 2026 | Gemini Skill ZIP (development) or single file (v11.4 kept in `gemini/V-11.4/`) |
+| Gemini | v11.6 | December 2026 | Gemini Skill (`SKILL.md` / ZIP, development) or single file |
 | ChatGPT | v11.6 | December 2026 | InSites Web plugin ZIP |
 
 V11.4 removes the requirement to produce a bidirectional context-effect finding. It tests each direction independently and accepts two-way, one-way, and “no supported effect identified” outcomes. Previous working versions are kept locally, not in this repository.
