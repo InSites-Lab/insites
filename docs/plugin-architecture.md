@@ -4,13 +4,14 @@ InSites is a **specification**: written instructions that a language model carri
 
 > **Development version.** It has been run on one assessment. It is not yet validated for formal assessments; use it at your own discretion.
 
-## One source, three built editions
+## One source, built across platforms
 
 ```mermaid
 flowchart LR
   M["system/modules/<br/>35 sections"] --> B["build.mjs<br/>joins and copies text"]
   B --> F["Single file<br/>for a Claude Project"]
-  B --> P["Claude plugin<br/>7 skills + 1 agent"]
+  B --> P["Claude plugin<br/>8 skills + 1 agent"]
+  B --> GM["Gemini Skill (self-contained SKILL.md / ZIP)<br/>+ single file for Gems"]
   P --> K["Marketplace<br/>InSites-Lab/insites"]
   K --> U["Your Claude account<br/>chat · Cowork · Claude Code"]
   M --> C["chatgpt-plugin build<br/>npm"]
@@ -37,11 +38,12 @@ The knowledge graph and the dashboards are drawn by `atar-runtime`, a pinned pac
 |---|---|---|---|
 | **Claude Project** (single file) | One file pasted into the Project's instructions | The whole specification, every turn | A new file, replaced by hand in each Project |
 | **Claude plugin** | Installed once to your account from the marketplace | The core, plus the stage or product currently in use | A version bump in the repository; installed copies pick it up through **Check for updates** |
-| **Gemini Gem** | One file in the Gem's instructions | The whole specification | Replaced by hand |
+| **Gemini Skill** | A self-contained `SKILL.md` (or ZIP) uploaded once under **Customize → Skills** (`insites`); a development version | The full Gemini-adapted specification in one `SKILL.md` (avoids Gemini Web's `missing_files` bug on external `references/`) | Re-upload `SKILL.md` or the ZIP |
+| **Gemini Gem** (single file) | One file pasted into a Gem's instructions | The whole specification | Replaced by hand |
 | **Custom GPT** | `instructions.md` plus eight knowledge files, split because of the instruction field's size limit | The instructions, with the rest consulted as knowledge | Files re-uploaded by hand |
 | **ChatGPT Desktop plugin** | A ZIP imported once with Plugin Creator in a personal account; a development version | Eight skills, each loaded on its task, and an MCP viewer for the knowledge graph and dashboards | A new ZIP, imported by hand |
 
-The two Claude editions and the ChatGPT Desktop plugin are built from the modules. The Gemini and Custom GPT editions are maintained as separate ports; the modules are kept platform-neutral so that those editions can later be built from the same source too.
+The two Claude editions, the two Gemini v11.6 editions and the ChatGPT Desktop plugin are built from the modules. The Custom GPT files are maintained as a separate port; the modules are kept platform-neutral so that they can later be built from the same source too.
 
 The editions are ports of one architecture to different platforms. **They have not been compared, and nothing here claims that one runs an assessment better than another.**
 

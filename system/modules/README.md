@@ -10,9 +10,10 @@ This folder is the **source** of the *InSites* specification, held as one module
 |---|---|---|
 | Claude, single file | `node system/build/build.mjs --monolith <path>` | [`../claude/V-11.6/InSites-claude-v11.6.md`](../claude/V-11.6/InSites-claude-v11.6.md) |
 | Claude plugin | `node system/build/build.mjs` | [`../claude/plugin/`](../claude/plugin/), with the wrappers in [`../build/claude-plugin/`](../build/claude-plugin/) |
+| Gemini Skill, ZIP, and single file | `node system/build/build.mjs --gemini` (or `--all`) | [`../gemini/skill/`](../gemini/skill/), [`../gemini/downloads/insites-gemini-skill-v11.6.zip`](../gemini/downloads/insites-gemini-skill-v11.6.zip), and [`../gemini/V-11.6/InSites-gemini-v11.6.md`](../gemini/V-11.6/InSites-gemini-v11.6.md), with the adapters in [`../build/gemini-skill/`](../build/gemini-skill/) |
 | ChatGPT Desktop plugin | its own npm build, in [`../chatgpt/plugin/`](../chatgpt/plugin/README.md) | a packaged ZIP |
 
-The Gemini edition and the Custom GPT files are maintained as separate ports, not built from here. The modules are kept platform-neutral so that they can be.
+The Custom GPT files are maintained as a separate port, not built from here. The modules are kept platform-neutral so that they can be.
 
 ## How the modules are grouped
 

@@ -1,0 +1,16 @@
+{
+  "name": "insites",
+  "version": "0.2.0",
+  "runtimeVersion": "0.3.8",
+  "mode": "self-contained",
+  "head": "SKILL-head.md",
+  "monolithHead": "monolith-head.md",
+  "inlineExtras": [
+    {
+      "id": "claim-extractor",
+      "heading": "\n---\n\n# ═══════════════════════════════════════\n# PART 5: Claim Extraction Protocol ([CLAIM-EXTRACTOR])\n# Trigger: \"extract claims\", \"claim analysis\", \"count claims\", \"חלץ טענות\"\n# ═══════════════════════════════════════\n\n",
+      "source": "tools/claim-extractor/SKILL.md",
+      "transform": "claimExtractor"
+    }
+  ]
+}

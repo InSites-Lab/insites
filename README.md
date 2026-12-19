@@ -93,7 +93,7 @@ The findings reported in the Heritage 4.0 paper belong to **one run of one versi
 |---|---|---|---|
 | **Claude** | [`system/claude/`](system/claude/) | A plugin installed to your account, or a single file in a Project | **begin assessment** (plugin) · **start** (file) |
 | **ChatGPT** | [`system/chatgpt/`](system/chatgpt/) | A Custom GPT you build from the files there, or a ChatGPT Desktop plugin (development) | **start** (Custom GPT) · **Begin assessment** (plugin) |
-| **Google Gemini** | [`system/gemini/V-11.4/`](system/gemini/V-11.4/InSites-CAA-GEM-v11.4.md) | One file in a Gem's instructions | **start** |
+| **Google Gemini** | [`system/gemini/`](system/gemini/) | A self-contained Gemini Skill (`SKILL.md` / ZIP) uploaded under Customize → Skills (development), or a single file in a Gem | **`/insites` + start** (skill) · **start** (file) |
 | **DeepSeek** | [`system/deepseek/`](system/deepseek/README.md) | The BNBU Digitising Heritage course edition, with a student guide | as the guide says |
 
 Upload a heritage document first. The system opens with Stage 0, which reports what the documentation lacks, and then waits for you. Example source material: [`sites-data/`](sites-data/), the Ayelet water tower in Hebrew and other examples in English.
@@ -104,8 +104,8 @@ Upload a heritage document first. The system opens with Stage 0, which reports w
 |---|---|
 | [`docs/`](docs/README.md) | Written for a reader: the architecture, the notation, the extensions, the session report, and how the editions are built |
 | [`system/`](system/README.md) | The live specification, with one folder for each platform edition |
-| [`system/modules/`](system/modules/) | The specification source, one module per section. The Claude editions and the ChatGPT plugin are built from it |
-| [`system/build/`](system/build/) | `node system/build/build.mjs` builds the Claude plugin; `--check` confirms that the modules equal the single file |
+| [`system/modules/`](system/modules/) | The specification source, one module per section. The Claude, Gemini and ChatGPT plugin editions are built from it |
+| [`system/build/`](system/build/) | `node system/build/build.mjs` builds the Claude plugin (`--gemini` for Gemini Skill/ZIP/file, `--all` for both, `--check` to confirm modules equal the single file) |
 | [`system/chatgpt/plugin/`](system/chatgpt/plugin/) | Source of the ChatGPT plugin and its MCP server |
 | [`system/atar-runtime/`](system/atar-runtime/) | The code that renders the knowledge graph and the dashboards, published on npm |
 | [`studies/`](studies/README.md) | The test cases and the research records |
