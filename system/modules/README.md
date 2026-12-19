@@ -11,7 +11,7 @@ This folder is the **source** of the *InSites* specification, held as one module
 | Claude, single file | `node system/build/build.mjs --monolith <path>` | [`../claude/V-11.6/InSites-claude-v11.6.md`](../claude/V-11.6/InSites-claude-v11.6.md) |
 | Claude plugin | `node system/build/build.mjs` | [`../claude/plugin/`](../claude/plugin/), with the wrappers in [`../build/claude-plugin/`](../build/claude-plugin/) |
 | Gemini Skill | `node system/build/build.mjs --gemini` (or `--all`) | [`../gemini/insites-gemini-skill-v11.6.zip`](../gemini/insites-gemini-skill-v11.6.zip), with the adapters in [`../build/gemini-skill/`](../build/gemini-skill/) |
-| InSites Web for ChatGPT | `python system/build/chatgpt-plugin/build.py` | [Plugin](../chatgpt/plugin/) and [ZIP](../chatgpt/downloads/) |
+| InSites Web for ChatGPT | `python system/build/chatgpt-plugin/build.py` | [InSites Web ZIP](../chatgpt/downloads/) and [installation guide](../chatgpt/README.md) |
 
 The modules are kept platform-neutral.
 

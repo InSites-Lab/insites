@@ -1,5 +1,7 @@
-# InSites Web 11.6
+# InSites Web 11.6 for ChatGPT
 
-InSites CBSA 11.6 for heritage assessments, with interactive knowledge graphs, assessment and collection dashboards. Use public sample material only.
+Select **@InSites Web**, attach a public heritage document and type **Start**.
 
-Attach a heritage document, ask to begin an assessment, then review Stage 0. Request a graph or dashboard after confirming the relevant stages. The HTML uses public libraries. The AI Query panel uses copy mode. The user pastes the question into the current chat and names the selected item if needed. Answer from the approved record without advancing the stage. No automatic delivery.
+בחרו **@InSites Web**, צרפו מסמך ציבורי על אתר מורשת וכתבו **התחל**.
+
+Open graphs and dashboards in Preview or save the HTML and open it online. Copy questions from the view into the chat. Research preview for public material only.

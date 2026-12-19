@@ -255,7 +255,7 @@ Same skill files work for both Claude and Gemini. When deploying to Gemini:
 
 ## §6.1 — Report Tab `[CA-RPT]`
 
-For the current Web dashboard, see the [dashboard skill](chatgpt/plugin/skills/dashboard/SKILL.md). The following report tab design is historical.
+For the current Web dashboard, see `skills/dashboard/SKILL.md` inside the [InSites Web ZIP](chatgpt/README.md). The following report tab design is historical.
 
 - **Position**: after Significance and before optional Debrief/Session tabs; AI Query remains last
 - **Content**: structured on-screen assessment report pulling from all dashboard data, with an 800–1,200-word target
