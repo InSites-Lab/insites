@@ -1,0 +1,20 @@
+{
+  "name": "insites-lab",
+  "interface": {
+    "displayName": "InSites Lab"
+  },
+  "plugins": [
+    {
+      "name": "insites-web",
+      "source": {
+        "source": "local",
+        "path": "./system/chatgpt/marketplace/insites-web"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

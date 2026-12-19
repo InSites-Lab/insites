@@ -9,7 +9,7 @@ This folder holds the specification itself. How the system works is described in
 | Folder or file | What it is |
 |---|---|
 | [`claude/`](claude/README.md) | The two Claude editions: the single file [`claude/V-11.6/InSites-claude-v11.6.md`](claude/V-11.6/InSites-claude-v11.6.md), and a [plugin](claude/plugin/) installed to your account (**development version: not yet validated for formal assessments; use at your own discretion**) |
-| [`chatgpt/`](chatgpt/README.md) | The two ChatGPT editions: a Custom GPT built from [`chatgpt/custom-gpt/en/instructions.md`](chatgpt/custom-gpt/en/instructions.md) and the knowledge files beside it, and a ChatGPT Desktop plugin (development), with its [source](chatgpt/plugin/) and its [packaged archive](chatgpt/downloads/) |
+| [`chatgpt/`](chatgpt/README.md) | [InSites Web 11.6](chatgpt/marketplace/insites-web/), a Custom GPT built from [`chatgpt/custom-gpt/en/instructions.md`](chatgpt/custom-gpt/en/instructions.md) and the knowledge files beside it, and a ChatGPT Desktop plugin (development), with its [source](chatgpt/plugin/) and its [packaged archive](chatgpt/downloads/) |
 | `gemini/` | The Google Gemini edition, one file: [`gemini/V-11.4/InSites-CAA-GEM-v11.4.md`](gemini/V-11.4/InSites-CAA-GEM-v11.4.md) |
 | [`deepseek/`](deepseek/README.md) | The DeepSeek course edition, one file, [`deepseek/InSites-deepseek-V2.md`](deepseek/InSites-deepseek-V2.md), with a student guide |
 | [`modules/`](modules/README.md) | The source of the Claude specification, one module per section, in the order [`modules/manifest.json`](modules/manifest.json) gives |
@@ -19,7 +19,7 @@ This folder holds the specification itself. How the system works is described in
 
 ## Running an edition
 
-**Load the appropriate files, upload a heritage document, and type `start`.** For Claude and ChatGPT, start from their pages, [`claude/`](claude/README.md) and [`chatgpt/`](chatgpt/README.md), which set each platform's two editions side by side; for DeepSeek, follow the [student guide](deepseek/README.md). The system runs Stage 0, reports what the documentation base lacks, and pauses for your review.
+**Load the appropriate files, upload a heritage document, and type `start`.** For Claude and ChatGPT, start from their pages, [`claude/`](claude/README.md) and [`chatgpt/`](chatgpt/README.md), which describe each platform’s editions; for DeepSeek, follow the [student guide](deepseek/README.md). The system runs Stage 0, reports what the documentation base lacks, and pauses for your review.
 
 On Claude and on ChatGPT, use one edition or the other, never both in one conversation.
 

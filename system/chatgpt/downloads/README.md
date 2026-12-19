@@ -1,4 +1,8 @@
-# *InSites* for ChatGPT Desktop
+# InSites Web 11.6
+
+[Download the Web ZIP](https://raw.githubusercontent.com/InSites-Lab/insites/main/system/chatgpt/downloads/insites-web-11.6.zip) and follow the [ChatGPT installation guide](../README.md#insites-web-116). Use **insites-web-11.6.zip** for the web demo. This edition has no MCP dependency.
+
+## InSites for ChatGPT Desktop with MCP
 
 Early development version, not yet for use in formal assessments. Use
 non-confidential trial material.
