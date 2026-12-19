@@ -114,9 +114,7 @@ system/gpt/insites-plugin-prototype-*.zip
 /system/claude/*
 !/system/claude/README.md
 !/system/claude/plugin/
-!/system/claude/V-11.6/
-/system/claude/V-11.6/*
-!/system/claude/V-11.6/InSites-claude-v11.6.md
+!/system/claude/InSites-single-file.md
 /system/gemini/*
 !/system/gemini/README.md
 !/system/gemini/insites-gemini-skill-v11.6.zip

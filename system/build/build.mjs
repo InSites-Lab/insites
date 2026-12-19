@@ -7,8 +7,9 @@
 //   node system/build/build.mjs --check      also verify that the modules, joined
 //                                            in manifest order, equal the source
 //                                            file named in the manifest
-//   node system/build/build.mjs --monolith <out.md>
-//                                            write the joined single-file Claude edition
+//   node system/build/build.mjs --monolith [out.md]
+//                                            write the Claude single file to the
+//                                            manifest source path or a custom path
 //
 // No dependencies. Node 18+.
 
@@ -201,17 +202,19 @@ if (wantGemini) {
   buildGemini();
 }
 
+const mi = args.indexOf('--monolith');
+if (mi !== -1) {
+  const requested = args[mi + 1];
+  const out = requested && !requested.startsWith('--')
+    ? path.resolve(requested)
+    : path.join(ROOT, manifest.source);
+  writeFile(out, monolith());
+  console.log(`monolith → ${out}`);
+}
+
 if (args.includes('--check')) {
   const src = path.join(ROOT, manifest.source);
   const same = read(src) === monolith();
   console.log(`check   → modules ${same ? 'equal' : 'DIFFER FROM'} ${manifest.source}`);
   if (!same) process.exitCode = 1;
-}
-
-const mi = args.indexOf('--monolith');
-if (mi !== -1) {
-  const out = args[mi + 1];
-  if (!out) throw new Error('--monolith needs an output path');
-  writeFile(path.resolve(out), monolith());
-  console.log(`monolith → ${out}`);
 }

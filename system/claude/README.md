@@ -1,6 +1,8 @@
 # InSites 11.6 for Claude
 
-## The plugin
+<a name="the-plugin"></a>
+
+## Plugin (Recommended)
 
 1. Open [Customize](https://claude.ai/customize) → **Plugins → Add → Add marketplace**.
 2. Choose **Add from a repository**, enter `InSites-Lab/insites` and add **insites**.
@@ -26,10 +28,12 @@
 
 Development version. Not yet validated for formal assessments.
 
-## The single file
+<a name="the-single-file"></a>
 
-[Open the 11.6 specification](https://raw.githubusercontent.com/InSites-Lab/insites/main/system/claude/V-11.6/InSites-claude-v11.6.md)
+## Single file (Alternative)
 
-For a Claude Project, use the file as project instructions. Use only one edition per chat.
+[Open InSites-single-file.md](https://raw.githubusercontent.com/InSites-Lab/insites/main/system/claude/InSites-single-file.md)
+
+To use InSites without installing the plugin, add the specification to your Claude Project instructions. Use one edition per chat.
 
 [Updates](plugin/README.md#updates) · [Adapt the plugin](../../docs/plugin-architecture.md) · [Source](../modules/README.md)

@@ -8,7 +8,7 @@ This folder holds the specification itself. How the system works is described in
 
 | Folder or file | What it is |
 |---|---|
-| [`claude/`](claude/README.md) | The two Claude editions: the single file [`claude/V-11.6/InSites-claude-v11.6.md`](claude/V-11.6/InSites-claude-v11.6.md), and a [plugin](claude/plugin/) installed to your account (**development version: not yet validated for formal assessments; use at your own discretion**) |
+| [`claude/`](claude/README.md) | [Plugin](claude/README.md#plugin-recommended) (recommended, in development and not yet validated for formal assessments) or [single file](claude/InSites-single-file.md) for a Claude Project |
 | [`chatgpt/`](chatgpt/README.md) | InSites Web 11.6 for ChatGPT. [Download the plugin ZIP](https://raw.githubusercontent.com/InSites-Lab/insites/main/system/chatgpt/downloads/insites-web-11.6.zip) |
 | [`gemini/`](gemini/README.md) | The Google Gemini Skill package (v11.6, development) for **Customize → Skills**: [`gemini/insites-gemini-skill-v11.6.zip`](gemini/insites-gemini-skill-v11.6.zip) |
 | [`deepseek/`](deepseek/README.md) | The DeepSeek course edition, one file, [`deepseek/InSites-deepseek-V2.md`](deepseek/InSites-deepseek-V2.md), with a student guide |
@@ -37,7 +37,7 @@ The implementations are ports of the same architecture. The version number recor
 
 | Platform | Version | Last changed | Form |
 |---|---|---|---|
-| Claude | v11.6 | November 2026 | One file. The Tuba-Zangariyye study ran on an earlier version archived in [`../studies/heritage4.0-tuba-2026/system/`](../studies/heritage4.0-tuba-2026/system/) — not on the file here |
+| Claude | v11.6 | November 2026 | Plugin or single file. The Tuba-Zangariyye study ran on an earlier version archived in [`../studies/heritage4.0-tuba-2026/system/`](../studies/heritage4.0-tuba-2026/system/) — not on the file here |
 | DeepSeek | V2 | September 2026 | One file; English/Chinese course edition. Epistemic marks remain in assessment/readings, not the KG |
 | Gemini | v11.6 | December 2026 | Gemini Skill ZIP (development) |
 | ChatGPT | v11.6 | December 2026 | InSites Web plugin ZIP |
@@ -52,7 +52,7 @@ The architecture is a file. It carries no dependency on a particular model, and 
 
 ## How the editions are built
 
-The Claude specification is edited as modules in [`modules/`](modules/), one per section. Joined in the order of the manifest they equal `claude/V-11.6/InSites-claude-v11.6.md` exactly, and `node system/build/build.mjs --check` confirms it.
+The Claude specification is edited as modules in [`modules/`](modules/), one per section. Joined in the order of the manifest they equal `claude/InSites-single-file.md` exactly, and `node system/build/build.mjs --check` confirms it.
 
 The build script assembles the editions from the modules: the [Claude plugin](claude/plugin/), where each part becomes a skill read when its task arrives; the joined single file (`--monolith`); and the [Gemini Skill ZIP](gemini/README.md) (`--gemini` or `--all`). It joins and copies text and nothing it produces runs as code, so the specification is still what runs. Edit the modules and the adapters in [`build/claude-plugin/`](build/claude-plugin/) or [`build/gemini-skill/`](build/gemini-skill/), then rebuild.
 

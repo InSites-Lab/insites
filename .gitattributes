@@ -4,4 +4,4 @@
 system/modules/**            text eol=lf
 system/build/**              text eol=lf
 system/claude/plugin/**      text eol=lf
-system/claude/V-11.6/*.md    text eol=lf
+system/claude/InSites-single-file.md text eol=lf

@@ -13,7 +13,7 @@ A project of the **[InSites Knowledge Lab](https://insites-lab.github.io/)**, Fa
 | To see | Go to |
 |---|---|
 | How it works | [`docs/architecture.md`](docs/architecture.md), the central document, and the rest of [`docs/`](docs/README.md) |
-| The specification itself | By part, as the [Claude plugin](system/claude/plugin/) holds it: one file for each stage and one skill for each extension, linked from the sections below. Or whole, as [one file](system/claude/V-11.6/InSites-claude-v11.6.md). The text is the same in both. |
+| The specification itself | By part, as the [Claude plugin](system/claude/plugin/) holds it: one file for each stage and one skill for each extension, linked from the sections below. Or whole, as [one file](system/claude/InSites-single-file.md). The text is the same in both. |
 | Cases and studies | [`studies/`](studies/README.md): the test cases, and the research records behind the papers |
 
 ## The process
@@ -89,7 +89,7 @@ The findings reported in the Heritage 4.0 paper belong to **one run of one versi
 
 ## Running an edition
 
-[Download InSites Web 11.6 for ChatGPT (ZIP)](https://raw.githubusercontent.com/InSites-Lab/insites/main/system/chatgpt/downloads/insites-web-11.6.zip) · [ChatGPT installation](system/chatgpt/README.md) · [Install for Claude](system/claude/plugin/README.md) · [Install for Gemini](system/gemini/README.md)
+[Download InSites Web 11.6 for ChatGPT (ZIP)](https://raw.githubusercontent.com/InSites-Lab/insites/main/system/chatgpt/downloads/insites-web-11.6.zip) · [ChatGPT installation](system/chatgpt/README.md) · [Install for Claude](system/claude/README.md#plugin-recommended) · [Install for Gemini](system/gemini/README.md)
 
 | Platform | Go to | What you load | First words |
 |---|---|---|---|
