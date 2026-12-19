@@ -89,10 +89,12 @@ The findings reported in the Heritage 4.0 paper belong to **one run of one versi
 
 ## Running an edition
 
+[Download InSites Web 11.6 for ChatGPT (ZIP)](https://raw.githubusercontent.com/InSites-Lab/insites/main/system/chatgpt/downloads/insites-web-11.6.zip) · [Installation and sample document](system/chatgpt/README.md) · [Install for Claude](system/claude/plugin/README.md)
+
 | Platform | Go to | What you load | First words |
 |---|---|---|---|
 | **Claude** | [`system/claude/`](system/claude/) | A plugin installed to your account, or a single file in a Project | **begin assessment** (plugin) · **start** (file) |
-| **ChatGPT** | [`system/chatgpt/`](system/chatgpt/) | A Custom GPT you build from the files there, or a ChatGPT Desktop plugin (development) | **start** (Custom GPT) · **Begin assessment** (plugin) |
+| **ChatGPT** | [`system/chatgpt/`](system/chatgpt/) | Import the InSites Web 11.6 ZIP in Plugins where available | **Begin assessment** |
 | **Google Gemini** | [`system/gemini/`](system/gemini/) | A self-contained Gemini Skill (`SKILL.md` / ZIP) uploaded under Customize → Skills (development), or a single file in a Gem | **`/insites` + start** (skill) · **start** (file) |
 | **DeepSeek** | [`system/deepseek/`](system/deepseek/README.md) | The BNBU Digitising Heritage course edition, with a student guide | as the guide says |
 
@@ -106,7 +108,7 @@ Upload a heritage document first. The system opens with Stage 0, which reports w
 | [`system/`](system/README.md) | The live specification, with one folder for each platform edition |
 | [`system/modules/`](system/modules/) | The specification source, one module per section. The Claude, Gemini and ChatGPT plugin editions are built from it |
 | [`system/build/`](system/build/) | `node system/build/build.mjs` builds the Claude plugin (`--gemini` for Gemini Skill/ZIP/file, `--all` for both, `--check` to confirm modules equal the single file) |
-| [`system/chatgpt/plugin/`](system/chatgpt/plugin/) | Source of the ChatGPT plugin and its MCP server |
+| [`system/chatgpt/plugin/`](system/chatgpt/plugin/) | InSites Web 11.6 for ChatGPT, with interactive HTML views |
 | [`system/atar-runtime/`](system/atar-runtime/) | The code that renders the knowledge graph and the dashboards, published on npm |
 | [`studies/`](studies/README.md) | The test cases and the research records |
 | [`sites-data/`](sites-data/) | Example source documents for practising with *InSites* |

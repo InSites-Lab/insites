@@ -1,0 +1,8 @@
+{
+  "assess": "Run or resume InSites CBSA heritage assessment Stages 0-6. Use on requests to begin, continue or revise an assessment, including התחל הערכה, התחל, המשך, שמור התקדמות and Resume Capsules. Apply evidence, notation and expert approval rules throughout the conversation.",
+  "dashboard": "Create an interactive HTML assessment dashboard for one heritage place on request, including dashboard or דשבורד.",
+  "knowledge-graph": "Create an interactive HTML knowledge graph from approved InSites findings when asked for kg, graph, גרף ידע or גרף.",
+  "read-assessment": "Read an uploaded completed heritage assessment or completed InSites outputs. Offer one chosen analytical or interpretive reading.",
+  "read-collection": "Read two or more heritage records, analyse an approved collection and create its interactive HTML collection dashboard on request (דשבורד אוסף).",
+  "stage-spec": "Create a standalone specification derived from a requested InSites stage without executing that stage."
+}

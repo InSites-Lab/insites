@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "insites-web",
+  "version": "0.1.11",
+  "description": "InSites CBSA 11.6 for heritage assessments, with interactive knowledge graphs, assessment and collection dashboards. Use public sample material only.",
+  "author": {
+    "name": "InSites Lab, Technion"
+  },
+  "license": "Apache-2.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "InSites Web",
+        "shortDescription": "Heritage graphs and dashboards",
+        "longDescription": "InSites CBSA 11.6 for heritage assessments, with interactive knowledge graphs, assessment and collection dashboards. Use public sample material only. Open the HTML in Preview or a browser. Questions are copied back into the chat by hand.",
+        "developerName": "InSites Lab, Technion",
+        "category": "Productivity",
+        "capabilities": [],
+        "defaultPrompt": [
+          "התחל הערכה בעברית לפי המסמך המצורף. עצור אחרי שלב 0.",
+          "Begin an assessment of my uploaded document. Stop after Stage 0."
+        ]
+      }
+    }
+  }
+}

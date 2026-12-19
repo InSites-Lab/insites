@@ -4,7 +4,7 @@
 
 **When it applies.** Only where the material is archaeological — excavation reports, survey data, stratified sites. For built heritage, objects, or general assessment it is not needed and is better left out of the deployment entirely, since an unused file still consumes the platform's file budget.
 
-**How it is loaded.** The same file on every platform, uploaded as knowledge in an archaeology-oriented deployment, with a routing rule that reaches for it when Stage 0 detects an excavation report, an archaeological survey, or an explicit request for an archaeological assessment. In a single-file edition that rule goes in the specification file; in the Custom GPT it goes in `instructions.md` beside the other knowledge-file triggers.
+**How it is loaded.** The same file on every platform, uploaded as knowledge in an archaeology-oriented deployment, with a routing rule that reaches for it when Stage 0 detects an excavation report, an archaeological survey, or an explicit request for an archaeological assessment. In a single-file edition that rule goes in the specification file.
 
 The blocks below carry the behaviour exactly as it stood in the specification before it was separated out: `[CA-EV]`, the `[SM-3]` three-state model, and the `[CA-T]` methodological change type.
 
