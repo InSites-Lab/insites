@@ -1,40 +1,45 @@
-# *InSites* for Claude · v11.6
-
-On Claude, *InSites* comes in two editions of the same specification. Use one **or** the other in a conversation, never both: two copies of the core rules can disagree as soon as one of them is updated.
-
-| | Single file | Plugin |
-|---|---|---|
-| **What you load** | [`V-11.6/InSites-claude-v11.6.md`](V-11.6/InSites-claude-v11.6.md), in a Project's instructions or at the start of a session | [`plugin/`](plugin/), installed once to your account from the marketplace `InSites-Lab/insites` |
-| **Status** | The established edition | Development version: not yet validated for formal assessments; use at your own discretion |
-| **Start** | Upload, say **start** | Upload, say **begin assessment** (**התחל הערכה**), or choose **assess** from the `/` menu |
-| **New versions** | Replace the file by hand | Through the plugin's update; see [its README](plugin/README.md) |
-
-Both are built from the same [modules](../modules/), and the text of the specification is the same in both; only the packaging differs. How the plugin is put together: [`docs/plugin-architecture.md`](../../docs/plugin-architecture.md).
-
-## The single file
-
-Load the [current specification](V-11.6/InSites-claude-v11.6.md) into your Claude session. Use a separate session for each heritage site.
-
-1. Ask Claude to follow the specification, choose your working language, and wait for source material.
-2. Upload site documents, photographs or drawings with source/page identifiers, then say **start**. Check the Stage 0 inventory and missing information.
-3. Review each stage before saying **continue**. Use **expand**, **go back to Stage 2**, or give a correction; revisions also require your approval.
-4. Request a **knowledge graph**, **dashboard**, or **read assessment** when needed. Reading an existing assessment is also supported.
-5. Save the conversation and approved outputs before ending the session.
+# InSites 11.6 for Claude
 
 ## The plugin
 
-1. **Install** once: in Claude, **Customize → Plugins → Add → Add marketplace**, enter `InSites-Lab/insites`, then add **insites**. A marketplace is a repository that offers plugins; this one is this repository.
-2. **Start**: upload the site documentation and say **begin assessment** (Hebrew: **התחל הערכה**). If it does not start, choose **assess** from the `/` menu.
-3. **Update**: new versions arrive through the plugin's **Check for updates**.
+1. Open [Customize](https://claude.ai/customize) → **Plugins → Add → Add marketplace**.
+2. Choose **Add from a repository**, enter `InSites-Lab/insites` and add **insites**.
+3. In a new chat, attach material about the place you want to assess, such as texts, photos or maps. Type **Start**.
 
-Its [README](plugin/README.md) lists the seven skills and the epistemic-auditor agent, and gives the update steps in full.
+<div dir="rtl">
 
-## In both
+1. פתחו את [Customize](https://claude.ai/customize) ובחרו <strong dir="ltr">Plugins → Add → Add marketplace</strong>.
+2. בחרו **Add from a repository**, הזינו `InSites-Lab/insites` והוסיפו את **insites**.
+3. בשיחה חדשה צרפו מסמכי מידע על מקום להערכה (טקסטים, תמונות, מפות וכדומה). כתבו **התחל**.
 
-No mark means stated in sources; 〰️ marks inference; 💭 marks interpretation open to challenge. Check citations and question unsupported conclusions. The assistant supports your judgment; your approval does not by itself establish a claim as fact.
+</div>
 
-לעבודה בעברית, בקשו בתחילת השיחה לעבוד בעברית. לאחר כל שלב אפשר לבקש הרחבה, לתקן או לאשר המשך. שמרו את המקורות ואת התוצרים שאישרתם.
+<details>
+<summary><strong>8 skills · שמונה מיומנויות</strong></summary>
 
-## Source and build
+| Skill | What it does | שימוש |
+| --- | --- | ---: |
+| [`assess`](plugin/skills/assess/SKILL.md) | Assess a place in stages, pausing for review | הערכה בשלבים עם עצירה לאישור |
+| [`knowledge-graph`](plugin/skills/knowledge-graph/SKILL.md) | Map connections between approved findings | יצירת גרף ידע מהממצאים שאושרו |
+| [`dashboard`](plugin/skills/dashboard/SKILL.md) | Explore one assessment in a dashboard | הצגת הערכה אחת בדשבורד |
+| [`read-assessment`](plugin/skills/read-assessment/SKILL.md) | Analyse a completed assessment | ניתוח הערכה קיימת |
+| [`read-collection`](plugin/skills/read-collection/SKILL.md) | Compare places and explore a collection dashboard | השוואת מקומות והצגת דשבורד לאוסף |
+| [`stage-spec`](plugin/skills/stage-spec/SKILL.md) | Create a standalone specification for one stage | הפקת מפרט עצמאי לשלב אחד |
+| [`claim-extractor`](plugin/skills/claim-extractor/SKILL.md) | Extract and classify claims from an assessment | חילוץ טענות מהערכה וסיווגן |
+| [`export`](plugin/skills/export/SKILL.md) | Export the assessment and files from a saved session | ייצוא ההערכה והקבצים משיחה שמורה |
 
-Both editions are generated; do not edit them directly. The source is [`../modules/`](../modules/), and the build is [`../build/build.mjs`](../build/build.mjs). The plugin's wrappers live in [`../build/claude-plugin/`](../build/claude-plugin/), and [`.claude-plugin/marketplace.json`](../../.claude-plugin/marketplace.json) at the repository root is what makes `InSites-Lab/insites` a marketplace. See [`docs/plugin-architecture.md`](../../docs/plugin-architecture.md).
+[Commands and auditor · פקודות ובקרת סימון](plugin/README.md#what-it-contains)
+
+</details>
+
+Development version. Not yet validated for formal assessments.<br>
+גרסת פיתוח שטרם נבדקה לשימוש בהערכות רשמיות.
+
+## The single file
+
+[Open the 11.6 specification · פתיחת המפרט המלא](https://raw.githubusercontent.com/InSites-Lab/insites/main/system/claude/V-11.6/InSites-claude-v11.6.md)
+
+For a Claude Project, use the file as project instructions. Use only one edition per chat.<br>
+בפרויקט ב־Claude אפשר להשתמש בקובץ כהוראות הפרויקט. השתמשו בגרסה אחת בלבד בכל שיחה.
+
+[Updates · עדכונים](plugin/README.md#updates) · [Adapt the plugin · התאמת התוסף](../../docs/plugin-architecture.md) · [Source · קובצי המקור](../modules/README.md)

@@ -13,7 +13,7 @@ A project of the **[InSites Knowledge Lab](https://insites-lab.github.io/)**, Fa
 | To see | Go to |
 |---|---|
 | How it works | [`docs/architecture.md`](docs/architecture.md), the central document, and the rest of [`docs/`](docs/README.md) |
-| The specification itself | By part, as the [Claude plugin](system/claude/plugin/) holds it: one file for each stage and one skill for each extension, linked from the sections below. Or whole, as [one file](system/claude/V-11.6/InSites-claude-v11.6.md). The text is the same in both. The previous version, [11.5](system/claude/V-11.5/InSites-claude-v11.5.md), stays at its path for the documents that cite it |
+| The specification itself | By part, as the [Claude plugin](system/claude/plugin/) holds it: one file for each stage and one skill for each extension, linked from the sections below. Or whole, as [one file](system/claude/V-11.6/InSites-claude-v11.6.md). The text is the same in both. |
 | Cases and studies | [`studies/`](studies/README.md): the test cases, and the research records behind the papers |
 
 ## The process
@@ -93,7 +93,7 @@ The findings reported in the Heritage 4.0 paper belong to **one run of one versi
 
 | Platform | Go to | What you load | First words |
 |---|---|---|---|
-| **Claude** | [`system/claude/`](system/claude/) | A plugin installed to your account, or a single file in a Project | **begin assessment** (plugin) · **start** (file) |
+| **Claude** | [`system/claude/`](system/claude/) | A plugin installed to your account, or a single file in a Project | **Start** |
 | **ChatGPT** | [`system/chatgpt/`](system/chatgpt/) | Import the InSites Web 11.6 ZIP in Plugins where available | **Start** |
 | **Google Gemini** | [`system/gemini/`](system/gemini/) | One Gemini Skill ZIP uploaded under Customize → Skills (development) | **`/insites start`** |
 | **DeepSeek** | [`system/deepseek/`](system/deepseek/README.md) | The BNBU Digitising Heritage course edition, with a student guide | as the guide says |
