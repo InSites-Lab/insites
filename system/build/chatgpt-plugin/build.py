@@ -180,31 +180,17 @@ def main():
     args = parser.parse_args()
     version, files = assemble()
     validate(version, files)
-    plugin = DEST / "plugin"
-    extra = {p.relative_to(plugin).as_posix() for p in plugin.rglob("*") if p.is_file()} - files.keys()
-    if extra:
-        raise ValueError(f"Review unexpected files in {plugin}: {sorted(extra)}")
-    downloads = DEST / "downloads"
-    release = downloads / f"insites-web-{version}.zip"
-    alias = downloads / "insites-chatgpt.zip"
+    release = DEST / "downloads" / f"insites-web-{version}.zip"
     if not args.check:
-        for path, text in files.items():
-            output = plugin / path
-            output.parent.mkdir(parents=True, exist_ok=True)
-            output.write_bytes(text.encode("utf-8"))
-        downloads.mkdir(parents=True, exist_ok=True)
-        payload = archive(files)
-        release.write_bytes(payload)
-        alias.write_bytes(payload)
-    if release.read_bytes() != alias.read_bytes():
-        raise ValueError("The compatibility download differs from the release")
+        release.parent.mkdir(parents=True, exist_ok=True)
+        release.write_bytes(archive(files))
     with zipfile.ZipFile(release) as z:
         if sorted(z.namelist()) != sorted("insites-web/" + p for p in files):
             raise ValueError("Unexpected ZIP contents")
         for path, text in files.items():
-            if not (text.encode("utf-8") == (plugin / path).read_bytes() == z.read("insites-web/" + path)):
-                raise ValueError(f"Outdated plugin file or download: {path}")
-    print(f"InSites Web {version}: {len(files)} files verified, both ZIPs match, Claude stages 0-6 match")
+            if z.read("insites-web/" + path) != text.encode("utf-8"):
+                raise ValueError(f"Outdated ZIP entry: {path}")
+    print(f"InSites Web {version}: {len(files)} ZIP entries verified, stages 0-6 match")
 
 
 if __name__ == "__main__":

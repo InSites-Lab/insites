@@ -9,7 +9,7 @@ This folder holds the specification itself. How the system works is described in
 | Folder or file | What it is |
 |---|---|
 | [`claude/`](claude/README.md) | The two Claude editions: the single file [`claude/V-11.6/InSites-claude-v11.6.md`](claude/V-11.6/InSites-claude-v11.6.md), and a [plugin](claude/plugin/) installed to your account (**development version: not yet validated for formal assessments; use at your own discretion**) |
-| [`chatgpt/`](chatgpt/README.md) | [InSites Web 11.6](chatgpt/plugin/) for ChatGPT. [Download the plugin ZIP](https://raw.githubusercontent.com/InSites-Lab/insites/main/system/chatgpt/downloads/insites-web-11.6.zip) |
+| [`chatgpt/`](chatgpt/README.md) | InSites Web 11.6 for ChatGPT. [Download the plugin ZIP](https://raw.githubusercontent.com/InSites-Lab/insites/main/system/chatgpt/downloads/insites-web-11.6.zip) |
 | [`gemini/`](gemini/README.md) | The two Google Gemini editions: a Gemini Skill package ([`gemini/downloads/insites-gemini-skill-v11.6.zip`](gemini/downloads/insites-gemini-skill-v11.6.zip), development) for **Customize → Skills**, and the single file [`gemini/V-11.6/InSites-gemini-v11.6.md`](gemini/V-11.6/InSites-gemini-v11.6.md) for Gems |
 | [`deepseek/`](deepseek/README.md) | The DeepSeek course edition, one file, [`deepseek/InSites-deepseek-V2.md`](deepseek/InSites-deepseek-V2.md), with a student guide |
 | [`modules/`](modules/README.md) | The source of the specification, one module per section, in the order [`modules/manifest.json`](modules/manifest.json) gives |
@@ -56,7 +56,7 @@ The Claude specification is edited as modules in [`modules/`](modules/), one per
 
 The build script assembles the editions from the modules: the [Claude plugin](claude/plugin/), where each part becomes a skill read when its task arrives; the joined single file (`--monolith`); and the [Gemini editions](gemini/README.md) (`--gemini` or `--all`), which package a self-contained `SKILL.md` (`name: insites`) and ready-to-upload ZIP plus the Gemini v11.6 single file. It joins and copies text and nothing it produces runs as code, so the specification is still what runs. Edit the modules and the adapters in [`build/claude-plugin/`](build/claude-plugin/) or [`build/gemini-skill/`](build/gemini-skill/), then rebuild.
 
-The [InSites Web build](build/chatgpt-plugin/) reads the same modules and produces the [ChatGPT plugin](chatgpt/plugin/) and its [download](chatgpt/downloads/).
+The [InSites Web build](build/chatgpt-plugin/) reads the same modules and produces the [ChatGPT plugin ZIP](chatgpt/downloads/).
 
 More: [`../docs/plugin-architecture.md`](../docs/plugin-architecture.md) on how the editions are built from one source, and [`modules/README.md`](modules/README.md) on editing and building the modules.
 
