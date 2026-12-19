@@ -1,23 +1,19 @@
-# *InSites* for Google Gemini · v11.6
+# InSites 11.6 for Google Gemini
 
-Development version built from [`../modules/`](../modules/) (`atar-runtime@0.3.8`). Not yet validated for formal assessments.
+[**Download ZIP · הורדה**](https://raw.githubusercontent.com/InSites-Lab/insites/main/system/gemini/insites-gemini-skill-v11.6.zip) · [**Google Gemini**](https://gemini.google.com/)
 
-## How to run
+Assess heritage sites and explore the findings in interactive graphs and dashboards. Research preview for public material only.
 
-1. **Download** [`insites-gemini-skill-v11.6.zip`](insites-gemini-skill-v11.6.zip).
-2. In [gemini.google.com](https://gemini.google.com/), go to **Customize → Skills → Create → Upload** and upload the ZIP. It installs as **`insites`**.
-3. Open a new chat (one chat per heritage site), attach your site documentation, and write **`/insites start`**.
-4. Review each stage before typing **`continue`**. Use **`expand`**, **`go back to Stage N`**, **`save progress`**, or at the end **`kg`** / **`dashboard`**.
+1. In Gemini on the web, go to **Customize → Skills → Create → Upload** and upload the ZIP as downloaded. It installs as **insites**.
+2. In a new chat, type **/insites** and attach material about the place you want to assess, such as texts, photos or maps.
+3. Type **Start**.
 
-## בעברית
+<div dir="rtl">
 
-1. הורידו את [`insites-gemini-skill-v11.6.zip`](insites-gemini-skill-v11.6.zip).
-2. ב-`gemini.google.com` ← **התאמה אישית ← מיומנויות (Skills) ← העלאה**, והעלו את ה-ZIP (נרשם בשם **`insites`**).
-3. פתחו שיחה חדשה, צרפו את מסמכי האתר וכתבו **`/insites התחל הערכה`**.
-4. אחרי כל שלב: **`המשך`**, **`הרחב`**, **`חזור לשלב N`**, **`שמור התקדמות`**, ובסיום **`גרף ידע`** או **`דשבורד`**.
+1. באתר Gemini פתחו **התאמה אישית ← מיומנויות (Skills) ← יצירה ← העלאה**, והעלו את קובץ ה־ZIP ללא חילוץ. המיומנות תותקן בשם **insites**.
+2. בשיחה חדשה כתבו **/insites** וצרפו מסמכי מידע על מקום להערכה (טקסטים, תמונות, מפות וכדומה).
+3. כתבו **התחל**.
 
-ללא סימון = מפורש במקורות · 〰️ = מוסק מ-2+ ראיות · 💭 = פרשנות פתוחה לערעור.
+</div>
 
----
-
-**Source & build:** generated from [`../modules/`](../modules/) and [`../build/gemini-skill/`](../build/gemini-skill/) via `node system/build/build.mjs --gemini`.
+[Specification modules](../modules/README.md) · [Gemini build adapter](../build/gemini-skill/)

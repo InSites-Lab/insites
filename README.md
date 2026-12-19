@@ -89,13 +89,13 @@ The findings reported in the Heritage 4.0 paper belong to **one run of one versi
 
 ## Running an edition
 
-[Download InSites Web 11.6 for ChatGPT (ZIP)](https://raw.githubusercontent.com/InSites-Lab/insites/main/system/chatgpt/downloads/insites-web-11.6.zip) · [ChatGPT installation](system/chatgpt/README.md) · [Install for Claude](system/claude/plugin/README.md)
+[Download InSites Web 11.6 for ChatGPT (ZIP)](https://raw.githubusercontent.com/InSites-Lab/insites/main/system/chatgpt/downloads/insites-web-11.6.zip) · [ChatGPT installation](system/chatgpt/README.md) · [Install for Claude](system/claude/plugin/README.md) · [Install for Gemini](system/gemini/README.md)
 
 | Platform | Go to | What you load | First words |
 |---|---|---|---|
 | **Claude** | [`system/claude/`](system/claude/) | A plugin installed to your account, or a single file in a Project | **begin assessment** (plugin) · **start** (file) |
 | **ChatGPT** | [`system/chatgpt/`](system/chatgpt/) | Import the InSites Web 11.6 ZIP in Plugins where available | **Start** |
-| **Google Gemini** | [`system/gemini/`](system/gemini/) | One Gemini Skill ZIP uploaded under Customize → Skills (development) | **`/insites start`** |
+| **Google Gemini** | [`system/gemini/`](system/gemini/) | Upload the InSites 11.6 Skill ZIP under Customize → Skills | **`/insites` · Start** |
 | **DeepSeek** | [`system/deepseek/`](system/deepseek/README.md) | The BNBU Digitising Heritage course edition, with a student guide | as the guide says |
 
 Upload a heritage document first. The system opens with Stage 0, which reports what the documentation lacks, and then waits for you. Example source material: [`sites-data/`](sites-data/), the Ayelet water tower in Hebrew and other examples in English.
