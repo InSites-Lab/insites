@@ -94,7 +94,7 @@ The findings reported in the Heritage 4.0 paper belong to **one run of one versi
 | Platform | Go to | What you load | First words |
 |---|---|---|---|
 | **Claude** | [`system/claude/`](system/claude/) | A plugin installed to your account, or a single file in a Project | **begin assessment** (plugin) · **start** (file) |
-| **ChatGPT** | [`system/chatgpt/`](system/chatgpt/) | InSites Web 11.6, a Custom GPT, or the separate Desktop plugin with MCP | **start** (Custom GPT) · **Begin assessment** (plugin) |
+| **ChatGPT** | [`system/chatgpt/`](system/chatgpt/) | Import the InSites Web 11.6 ZIP in Plugins where available | **Begin assessment** |
 | **Google Gemini** | [`system/gemini/V-11.4/`](system/gemini/V-11.4/InSites-CAA-GEM-v11.4.md) | One file in a Gem's instructions | **start** |
 | **DeepSeek** | [`system/deepseek/`](system/deepseek/README.md) | The BNBU Digitising Heritage course edition, with a student guide | as the guide says |
 
@@ -108,8 +108,7 @@ Upload a heritage document first. The system opens with Stage 0, which reports w
 | [`system/`](system/README.md) | The live specification, with one folder for each platform edition |
 | [`system/modules/`](system/modules/) | The specification source, one module per section. The Claude editions and the ChatGPT plugin are built from it |
 | [`system/build/`](system/build/) | `node system/build/build.mjs` builds the Claude plugin; `--check` confirms that the modules equal the single file |
-| [`system/chatgpt/marketplace/insites-web/`](system/chatgpt/marketplace/insites-web/) | InSites Web 11.6 for ChatGPT, with interactive HTML views |
-| [`system/chatgpt/plugin/`](system/chatgpt/plugin/) | Source of the separate ChatGPT Desktop plugin and its MCP server |
+| [`system/chatgpt/plugin/`](system/chatgpt/plugin/) | InSites Web 11.6 for ChatGPT, with interactive HTML views |
 | [`system/atar-runtime/`](system/atar-runtime/) | The code that renders the knowledge graph and the dashboards, published on npm |
 | [`studies/`](studies/README.md) | The test cases and the research records |
 | [`sites-data/`](sites-data/) | Example source documents for practising with *InSites* |

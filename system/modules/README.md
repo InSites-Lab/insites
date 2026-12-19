@@ -10,9 +10,9 @@ This folder is the **source** of the *InSites* specification, held as one module
 |---|---|---|
 | Claude, single file | `node system/build/build.mjs --monolith <path>` | [`../claude/V-11.6/InSites-claude-v11.6.md`](../claude/V-11.6/InSites-claude-v11.6.md) |
 | Claude plugin | `node system/build/build.mjs` | [`../claude/plugin/`](../claude/plugin/), with the wrappers in [`../build/claude-plugin/`](../build/claude-plugin/) |
-| ChatGPT Desktop plugin | its own npm build, in [`../chatgpt/plugin/`](../chatgpt/plugin/README.md) | a packaged ZIP |
+| InSites Web for ChatGPT | `python system/build/chatgpt-plugin/build.py` | [Plugin](../chatgpt/plugin/) and [ZIP](../chatgpt/downloads/) |
 
-The Gemini edition and the Custom GPT files are maintained as separate ports, not built from here. The modules are kept platform-neutral so that they can be.
+The Gemini edition is maintained as a separate port.
 
 ## How the modules are grouped
 

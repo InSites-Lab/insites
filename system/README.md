@@ -9,7 +9,7 @@ This folder holds the specification itself. How the system works is described in
 | Folder or file | What it is |
 |---|---|
 | [`claude/`](claude/README.md) | The two Claude editions: the single file [`claude/V-11.6/InSites-claude-v11.6.md`](claude/V-11.6/InSites-claude-v11.6.md), and a [plugin](claude/plugin/) installed to your account (**development version: not yet validated for formal assessments; use at your own discretion**) |
-| [`chatgpt/`](chatgpt/README.md) | [InSites Web 11.6](chatgpt/marketplace/insites-web/), a Custom GPT built from [`chatgpt/custom-gpt/en/instructions.md`](chatgpt/custom-gpt/en/instructions.md) and the knowledge files beside it, and a ChatGPT Desktop plugin (development), with its [source](chatgpt/plugin/) and its [packaged archive](chatgpt/downloads/) |
+| [`chatgpt/`](chatgpt/README.md) | [InSites Web 11.6](chatgpt/plugin/) for ChatGPT. [Download the plugin ZIP](https://raw.githubusercontent.com/InSites-Lab/insites/main/system/chatgpt/downloads/insites-web-11.6.zip) |
 | `gemini/` | The Google Gemini edition, one file: [`gemini/V-11.4/InSites-CAA-GEM-v11.4.md`](gemini/V-11.4/InSites-CAA-GEM-v11.4.md) |
 | [`deepseek/`](deepseek/README.md) | The DeepSeek course edition, one file, [`deepseek/InSites-deepseek-V2.md`](deepseek/InSites-deepseek-V2.md), with a student guide |
 | [`modules/`](modules/README.md) | The source of the Claude specification, one module per section, in the order [`modules/manifest.json`](modules/manifest.json) gives |
@@ -21,7 +21,7 @@ This folder holds the specification itself. How the system works is described in
 
 **Load the appropriate files, upload a heritage document, and type `start`.** For Claude and ChatGPT, start from their pages, [`claude/`](claude/README.md) and [`chatgpt/`](chatgpt/README.md), which describe each platform’s editions; for DeepSeek, follow the [student guide](deepseek/README.md). The system runs Stage 0, reports what the documentation base lacks, and pauses for your review.
 
-On Claude and on ChatGPT, use one edition or the other, never both in one conversation.
+On Claude, use only one edition per conversation.
 
 Worth knowing before a first run. These notes follow the Claude specification; an edition for another platform may not carry every one of them.
 
@@ -40,7 +40,7 @@ The implementations are ports of the same architecture. The version number recor
 | Claude | v11.6 | November 2026 | One file. The Tuba-Zangariyye study ran on an earlier version archived in [`../studies/heritage4.0-tuba-2026/system/`](../studies/heritage4.0-tuba-2026/system/) — not on the file here |
 | DeepSeek | V2 | September 2026 | One file; English/Chinese course edition. Epistemic marks remain in assessment/readings, not the KG |
 | Gemini | v11.4 | September 2026 | One file |
-| ChatGPT | v11.4 | September 2026 | `instructions.md` plus the knowledge files beside it |
+| ChatGPT | v11.6 | December 2026 | InSites Web plugin ZIP |
 
 V11.4 removes the requirement to produce a bidirectional context-effect finding. It tests each direction independently and accepts two-way, one-way, and “no supported effect identified” outcomes. Previous working versions are kept locally, not in this repository.
 
@@ -56,7 +56,7 @@ The Claude specification is edited as modules in [`modules/`](modules/), one per
 
 The build script assembles the editions from the modules: the [Claude plugin](claude/plugin/), where each part becomes a skill read when its task arrives, and the joined single file (`--monolith`). It joins and copies text and nothing it produces runs as code, so the specification is still what runs. The plugin folder is generated: edit the modules and the wrappers in [`build/claude-plugin/`](build/claude-plugin/), then rebuild.
 
-The [ChatGPT plugin source](chatgpt/plugin/) builds its skills from the same modules and includes the stateless MCP server and viewer. Its generated packages are kept out of Git, except the delivery archive in [`chatgpt/downloads/`](chatgpt/downloads/). The Custom GPT and Gemini files are maintained as separate ports.
+The [InSites Web build](build/chatgpt-plugin/) reads the same modules and produces the [ChatGPT plugin](chatgpt/plugin/) and its [download](chatgpt/downloads/). The Gemini files are maintained as a separate port.
 
 More: [`../docs/plugin-architecture.md`](../docs/plugin-architecture.md) on how the editions are built from one source, and [`modules/README.md`](modules/README.md) on editing and building the modules.
 
@@ -81,4 +81,4 @@ It is MIT rather than Apache-2.0; see [`../LICENSING.md`](../LICENSING.md).
 
 The version that produced the findings reported in the Heritage 4.0 paper is **not** in this folder. It is archived, unchanged, at [`../studies/heritage4.0-tuba-2026/system/`](../studies/heritage4.0-tuba-2026/system/), and it is never synchronised with the files here. This folder develops; that one is a record of a session that happened.
 
-The Cultural-InSites version is likewise not here. It is archived at [`../studies/Cultural-InSites-Paper/`](../studies/Cultural-InSites-Paper/) in the unified single-file form the Custom GPT files were later split out of, and it is never synchronised with them either.
+The Cultural-InSites version is archived at [`../studies/Cultural-InSites-Paper/`](../studies/Cultural-InSites-Paper/) in its original single-file form.

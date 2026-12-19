@@ -5,5 +5,5 @@ system/modules/**            text eol=lf
 system/build/**              text eol=lf
 system/claude/plugin/**      text eol=lf
 system/claude/V-11.6/*.md    text eol=lf
-# Keep InSites Web marketplace files byte-identical to the downloadable ZIP.
-system/chatgpt/marketplace/insites-web/** text eol=lf
+# Keep InSites Web plugin files byte-identical to the downloadable ZIP.
+system/chatgpt/plugin/** text eol=lf
